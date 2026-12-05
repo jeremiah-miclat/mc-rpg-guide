@@ -390,6 +390,20 @@ a.mat:hover { border-color: var(--bc); color: var(--text); }
 .dlf .fi b { display: block; font-size: 14px; }
 .dlf .fi span { display: block; font: 12px var(--mono); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dlf .btn { padding: 9px 14px; flex-shrink: 0; }
+.dlnew { margin: 0 0 14px; padding: 12px 14px; border: 1px solid rgba(123,227,143,.3); border-radius: 10px; background: rgba(123,227,143,.05); font-size: 13px; }
+.dlnew > b { display: block; color: #7be38f; margin-bottom: 6px; }
+.dlnew ul { margin: 0 0 8px; padding-left: 18px; color: var(--muted); }
+.dlnew li + li { margin-top: 4px; }
+.dlnew code { font-size: 12px; }
+.rel-card { margin-bottom: 18px; }
+.rel-card .dlrel { margin-bottom: 6px; }
+.rel-card p { margin: 0 0 10px; color: var(--muted); }
+.rel-card h3 { font-size: 14px; margin: 14px 0 6px; }
+.rel-card ul { margin: 0; padding-left: 20px; color: var(--muted); }
+.rel-card li + li { margin-top: 5px; }
+.linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); cursor: pointer; text-decoration: underline; }
+.whatsnew { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-size: 13px; color: var(--muted); }
+.whatsnew .chip { color: #7be38f; border-color: rgba(123,227,143,.4); background: rgba(123,227,143,.08); }
 .dlnotes { margin: 16px 0 0; padding: 0 0 0 18px; color: var(--muted); font-size: 13px; }
 .dlnotes li + li { margin-top: 5px; }
 .dlnotes code { font-size: 12px; }
@@ -471,7 +485,7 @@ a.mat:hover { border-color: var(--bc); color: var(--text); }
     </div>
   </div>
 </div>
-<footer>Apexforge Codex: a player guide to every boss and custom item. Numbers shown are the plugin's defaults; server admins can tune boss stats, recipes and drops. Server admins: <a href="#/admin">setting up boss spawn areas</a>.</footer>
+<footer>Apexforge Codex: a player guide to every boss and custom item. Numbers shown are the plugin's defaults; server admins can tune boss stats, recipes and drops. Server admins: <a href="#/admin">setting up boss spawn areas</a>. <a href="#/changes">What's new</a>.</footer>
 
 <script>
 /* ===================================================================== data: generated from the plugin source */
@@ -920,6 +934,7 @@ function pageHome() {
     <div class="sub">The Codex</div>
     <p class="lead">Six bosses, each summoned from a cauldron or met at its lair. Beat them for materials, forge their gear, socket stones and refine it to +12. Every boss, item, skill, stat and recipe is in here.</p>
     <div class="cta"><a class="btn" href="#/bosses">Meet the bosses</a><button class="btn ghost" type="button" data-dl>Download</button><a class="btn ghost" href="#/guide">How it works</a></div>
+    <a class="whatsnew" href="#/changes"><span class="chip">v${esc(LATEST.ver)}</span>What's new: ${esc(LATEST.summary)}</a>
     <div class="boss-row">${BOSSES.map(b => `
       <a class="boss-tile" style="--bc:${b.accent}" href="#/boss/${b.id}"><img src="${bossImg(b.id)}" alt="${esc(b.name)}"><span class="bt"><b>${esc(b.name)}</b><span>${esc(b.epithet)}</span></span></a>`).join('')}
     </div>
@@ -1247,6 +1262,20 @@ function pageStones() {
       <span class="mt">Every weapon and armor recipe needs one (tools and elytra don't). Every boss drops it: ${CLASSES.map(c => `<b style="color:${c.color}">${c.c}</b> ${c.core}%`).join(' · ')}.</span></span></div>`;
 }
 
+/* ----- what's new */
+function pageChanges() {
+  const seen = new Set();
+  const list = RELEASES.filter(r => !seen.has(r.ver) && seen.add(r.ver));
+  return `<div class="page-head"><div class="eyebrow">Releases</div><h1>What's new</h1>
+    <p class="lead">What changed in each version of Apexforge, newest first. Get the files from <button class="linkish" type="button" data-dl>Download</button>.</p></div>
+    ${list.map(r => `<div class="panel rel-card">
+      <div class="dlrel"><b>${esc(r.name)}</b><span class="chip">v${esc(r.ver)}</span><span class="chip">${esc(PLATFORMS[r.platform])} ${esc(r.mc)}</span><span class="date">${esc(r.date)}</span></div>
+      <p>${esc(r.summary)}</p>
+      ${r.notes.length ? `<h3>Changes</h3><ul>${r.notes.map(n => `<li>${noteHtml(n)}</li>`).join('')}</ul>` : ''}
+      ${r.admin && r.admin.length ? `<h3>For server owners</h3><ul>${r.admin.map(n => `<li>${noteHtml(n)}</li>`).join('')}</ul>` : ''}
+    </div>`).join('')}`;
+}
+
 /* ----- materials */
 function pageMaterials() {
   return `<div class="page-head"><div class="eyebrow">Spoils</div><h1>Materials</h1>
@@ -1548,13 +1577,14 @@ function route() {
     case 'material': html = pageMaterial(a); accent = MAT[a] && MAT[a].boss; nav = 'materials'; break;
     case 'guide': html = pageGuide(a); break;
     case 'admin': html = pageAdmin(a); break;
+    case 'changes': html = pageChanges(); break;
     default: html = notFound();
   }
   setAccent(accent);
   app.innerHTML = html;
   document.querySelectorAll('#nav a').forEach(l => l.classList.toggle('on', l.dataset.nav === nav));
   const titles = { boss: BOSS[a] && BOSS[a].name, item: GEAR[a] && GEAR[a].name, wings: ELY[a] && ELY[a].name, material: MAT[a] && MAT[a].name, set: SETS[a] && SETS[a].name + ' Set' };
-  const t = titles[p] || { bosses: 'Bosses', gear: 'Weapons & Tools', sets: 'Armor Sets', elytra: 'Elytra Skins', stones: 'Stones', materials: 'Materials', guide: 'Guide', admin: 'Boss spawn areas' }[p];
+  const t = titles[p] || { bosses: 'Bosses', gear: 'Weapons & Tools', sets: 'Armor Sets', elytra: 'Elytra Skins', stones: 'Stones', materials: 'Materials', guide: 'Guide', admin: 'Boss spawn areas', changes: "What's new" }[p];
   document.title = (t ? t + ' · ' : '') + 'Apexforge Codex';
   renderGearList(); renderElyList();
   if (p !== 'guide' || !a) window.scrollTo(0, 0);
@@ -1575,13 +1605,39 @@ app.addEventListener('input', e => { if (e.target.id === 'gq') { gearState.q = e
 document.getElementById('lb').addEventListener('click', () => document.getElementById('lb').classList.remove('open'));
 
 /* ===================================================================== downloads */
-// One entry per published build. Files live in the site's downloads/ folder.
+// One entry per published build, newest first (the Download dialog offers the first one that matches
+// the picked platform and Minecraft version). Files live in the site's downloads/ folder. `notes` are
+// what changed in that release, shown in the Download dialog and on the What's new page (#/changes);
+// `admin` lines are upgrade notes for server owners.
 const PLATFORMS = { paper: 'Paper' };
 const RELEASES = [
+  { platform: 'paper', mc: '26.3', name: 'Release 1.0.1', ver: '1.0.1', date: '2026-12-05', java: 25,
+    jar: { file: 'Apexforge-1.0.1-mc26.3.jar', size: '5.9 MB' },
+    pack: { file: 'Apexforge-ResourcePack-1.0.0-mc26.3.zip', size: '3.8 MB', sha1: '843824ff5cda223e11065968fce55fc9ffb17827' },
+    summary: 'Boss fight fixes and a crafting fix.',
+    notes: [
+      'Arrows, tridents and every other projectile now damage bosses. They used to pass straight through.',
+      'Melee hits land anywhere on a boss\'s visible body: arms, head, Vesskar\'s blades. You no longer have to stand closer than the model looks to reach it.',
+      'Bosses at spawn points keep their health when you walk away and come back. They used to come back with almost no health, heal slowly, and enrage at the first hit.',
+      'A crafted Nightglass Axe keeps its Attack Damage and Attack Speed. It used to come out of /af craft with neither.',
+    ],
+    admin: [
+      'Replace the plugin jar and restart. The resource pack is the same as 1.0.0, so players don\'t need a new one.',
+      'A spawn point whose boss already came back with almost no health keeps it until that boss is killed. To reset it now, open /af admin, pick the point and use Spawn now.',
+      'A Nightglass Axe crafted before this update keeps its missing stats. Craft a new one.',
+    ] },
   { platform: 'paper', mc: '26.3', name: 'Release 1', ver: '1.0.0', date: '2026-12-05', java: 25,
     jar: { file: 'Apexforge-1.0.0-mc26.3.jar', size: '5.8 MB' },
-    pack: { file: 'Apexforge-ResourcePack-1.0.0-mc26.3.zip', size: '3.8 MB', sha1: '843824ff5cda223e11065968fce55fc9ffb17827' } },
+    pack: { file: 'Apexforge-ResourcePack-1.0.0-mc26.3.zip', size: '3.8 MB', sha1: '843824ff5cda223e11065968fce55fc9ffb17827' },
+    summary: 'The first release: six bosses, their gear, and the Combine Forge.',
+    notes: [] },
 ];
+/** Newest release (the one the home page and footer point to). */
+const LATEST = RELEASES[0];
+/** A release note as HTML: escaped, with /af commands set as code. */
+function noteHtml(t) {
+  return esc(t).replace(/\/af(?: [a-z]+)?/g, m => `<code>${m}</code>`);
+}
 const dlState = { platform: null, mc: null, open: null };
 const dlEl = document.getElementById('dl');
 const ICON_JAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l8 4.6v9.2l-8 4.6-8-4.6V7.4z"/><path d="M4 7.4l8 4.6 8-4.6M12 12v9.2"/></svg>';
@@ -1613,6 +1669,7 @@ function renderDl() {
   if (!r) { out.innerHTML = `<div class="hint">Pick a platform and Minecraft version to see the files.</div>`; return; }
   out.innerHTML = `
     <div class="dlrel"><b>${esc(r.name)}</b><span class="chip rel">Release</span><span class="chip">v${esc(r.ver)}</span><span class="chip">${esc(PLATFORMS[r.platform])} ${esc(r.mc)}</span><span class="date">${esc(r.date)}</span></div>
+    ${r.notes.length ? `<div class="dlnew"><b>What's new in v${esc(r.ver)}</b><ul>${r.notes.map(n => `<li>${noteHtml(n)}</li>`).join('')}</ul><a href="#/changes" data-dlclose>All changes and upgrade notes</a></div>` : ''}
     <div class="dlf"><span class="ic">${ICON_JAR}</span><span class="fi"><b>Server plugin</b><span>${esc(r.jar.file)} · ${esc(r.jar.size)}</span></span><a class="btn" href="downloads/${esc(r.jar.file)}" download>${ICON_DOWN}Download</a></div>
     <div class="dlf"><span class="ic">${ICON_PACK}</span><span class="fi"><b>Resource pack</b><span>${esc(r.pack.file)} · ${esc(r.pack.size)}</span></span><a class="btn ghost" href="downloads/${esc(r.pack.file)}" download>${ICON_DOWN}Download</a></div>
     <ul class="dlnotes">
