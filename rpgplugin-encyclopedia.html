@@ -1435,8 +1435,8 @@ const ADMIN_GUIDE = [
       ['/af admin spawnsetter list', 'Everyone who has it, and whether they are online.'],
     ])}
     <div class="steps" style="margin-top:14px">
-      <div class="panel step"><b>What they can do</b><p>Add points, list them, teleport to a point, use Spawn now, change a point's class odds or boss, and remove points. They use the same <code>/af admin</code> panel (it opens straight to the spawn point list) and the same <code>/af admin spawn</code> commands.</p></div>
-      <div class="panel step"><b>What they can't do</b><p>Everything else: summoning or removing bosses outside spawn points, recipes, giving items, reloads, and the spawn cooldown (it's shared by every point, so only admins change it).</p></div>
+      <div class="panel step"><b>What they can do</b><p>Add points, list them, change a point's class odds or boss, and remove points. They use the same <code>/af admin</code> panel (it opens straight to the spawn point list) and the <code>/af admin spawn</code> commands <code>add</code>, <code>list</code>, <code>set</code>, <code>boss</code> and <code>remove</code>.</p></div>
+      <div class="panel step"><b>What they can't do</b><p>Teleporting to points, Spawn now (it removes a boss without loot), the spawn cooldown (shared by every point), and everything outside spawn points: summoning or removing bosses, recipes, giving items and reloads. Without a teleport, a setter adds a point by walking to the spot.</p></div>
       <div class="panel step"><b>Where it's saved</b><p>The list is kept in <code>plugins/Apexforge/spawn_setters.yml</code> and survives restarts. Change it with the commands above, not by hand.</p></div>
       <div class="panel step"><b>With a permissions plugin</b><p>You can grant the <code>apexforge.spawnpoints</code> permission instead (for example with LuckPerms). It does the same thing and also needs no restart. Operators and anyone with <code>apexforge.admin</code> already have it.</p></div>
     </div>`],
