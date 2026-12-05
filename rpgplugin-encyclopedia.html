@@ -470,7 +470,7 @@ a.mat:hover { border-color: var(--bc); color: var(--text); }
     </div>
   </div>
 </div>
-<footer>Apexforge Codex: a player guide to every boss and custom item. Numbers shown are the plugin's defaults; server admins can tune boss stats, recipes and drops.</footer>
+<footer>Apexforge Codex: a player guide to every boss and custom item. Numbers shown are the plugin's defaults; server admins can tune boss stats, recipes and drops. Server admins: <a href="#/admin">setting up boss spawn areas</a>.</footer>
 
 <script>
 /* ===================================================================== data: generated from the plugin source */
@@ -1307,7 +1307,8 @@ const GUIDE = [
       <div class="panel step"><b>Always there</b><p>These bosses never despawn. Their class is rolled from the odds set for that spot.</p></div>
       <div class="panel step"><b>Leashed</b><p>If one strays more than 64 blocks from its spot, it gives up and walks home.</p></div>
       <div class="panel step"><b>Respawn</b><p>After one is killed, a new one appears there 30 minutes later.</p></div>
-    </div>`],
+    </div>
+    <p class="note">Running a server? <a href="#/admin">Here's how to set up a boss spawn area.</a></p>`],
   ['fighting', 'Fighting and loot', () => `
     <div class="steps">
       <div class="panel step"><b>Everything gets hit</b><p>Boss attacks hit every living thing nearby: players, pets, villagers and mobs.</p></div>
@@ -1358,6 +1359,90 @@ function pageGuide(section) {
     <div>${GUIDE.map(([id, t, f]) => `<section class="gsec" id="g-${id}"><h2>${esc(t)}</h2>${f()}</section>`).join('')}</div></div>`;
 }
 
+const BOSS_IDS = ['cinder_sovereign', 'gravemaw', 'kragmar', 'nythera', 'scorchrot', 'vesskar'];
+const cmdRows = rows => `<div class="panel tablewrap"><table class="t"><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody>${rows.map(([c, d]) => `<tr><td><code>${c}</code></td><td>${d}</td></tr>`).join('')}</tbody></table></div>`;
+const ADMIN_GUIDE = [
+  ['overview', 'What a spawn area is', () => `
+    <p class="note" style="margin-top:0">A spawn area is a point you place in the world. One boss lives there at a time, with no summon item needed. Players find it, fight it, and a new one appears there after a cooldown. You choose which boss it holds (or a random one each time) and the odds for each class, D to S.</p>
+    <div class="steps">
+      <div class="panel step"><b>Who can set them up</b><p>Anyone with the <code>apexforge.admin</code> permission. Server operators have it by default.</p></div>
+      <div class="panel step"><b>Two ways to do it</b><p>The admin panel (<code>/af admin</code>) does everything with buttons and sliders. The <code>/af admin spawn</code> commands do the same from chat.</p></div>
+      <div class="panel step"><b>Any world</b><p>Points work in the Overworld, the Nether, the End and any other loaded world.</p></div>
+    </div>`],
+  ['pick', 'Choosing the spot', () => `
+    <div class="steps">
+      <div class="panel step"><b>Stand on the ground</b><p>The point is saved at the centre of the block you stand on. The boss appears there, standing on the ground below it.</p></div>
+      <div class="panel step"><b>Leave room for the body</b><p>The biggest bosses are about 2.5 blocks wide and 4.6 blocks tall, and Cinder Sovereign hovers above that. Clear at least a 5 × 5 area with 7 blocks of open air above it. Adding a point doesn't check for room, so check it yourself.</p></div>
+      <div class="panel step"><b>Plan a 64-block arena</b><p>The fight stays within 64 blocks of the point: past that, the boss gives up and goes home. Pick ground where players can move and fight in that circle.</p></div>
+      <div class="panel step"><b>Keep it away from builds</b><p>Boss attacks hit every living thing nearby: players, pets, villagers and mobs. Keep points well clear of towns, farms and player bases.</p></div>
+      <div class="panel step"><b>100 blocks apart</b><p>Points in the same world must be at least 100 blocks apart. A point closer than that is refused, and the message names the point that's too close.</p></div>
+    </div>`],
+  ['add', 'Adding the point', () => `
+    <h3 style="margin:0 0 12px">With the admin panel</h3>
+    <div class="steps">
+      <div class="panel step"><b>1. Stand on the spot</b><p>Go to the exact block where the boss should appear.</p></div>
+      <div class="panel step"><b>2. Open the panel</b><p>Run <code>/af admin</code> and click <b style="color:var(--text);display:inline">Add spawn point here</b> (the green banner). Your position is saved the moment you click.</p></div>
+      <div class="panel step"><b>3. Pick the boss</b><p>Choose one of the six bosses, or Random for a different boss each time.</p></div>
+      <div class="panel step"><b>4. Set the class odds</b><p>A window opens with a 0–100 slider for each class. It starts at D 100%. Set the odds (see below) and click Save.</p></div>
+    </div>
+    <h3 style="margin:22px 0 12px">With a command</h3>
+    <div class="panel" style="padding:16px 18px"><code>/af admin spawn add [boss|random] &lt;class odds&gt;</code>
+      <p class="note" style="margin:10px 0 0">Example: <code>/af admin spawn add kragmar D 20 C 30 B 30 A 15 S 5</code>. Leave out the boss for a random one each time: <code>/af admin spawn add D 50 C 50</code>. Boss names: ${BOSS_IDS.map(id => `<code>${id}</code>`).join(' ')}.</p></div>
+    <p class="note">Either way, the plugin names the new point (<code>p1</code>, <code>p2</code>, ...) and its first boss appears a moment later, with its entrance. It can't be hurt until the entrance ends.</p>`],
+  ['odds', 'Class odds', () => `
+    <p class="note" style="margin-top:0">Each time the point spawns a boss, it rolls the class from these odds. Higher classes are tougher and drop better loot (<a href="#/guide/classes">see the class table</a>).</p>
+    <div class="steps">
+      <div class="panel step"><b>0 to 100 each</b><p>Give a percentage for any of D, C, B, A and S. Classes you leave out never appear.</p></div>
+      <div class="panel step"><b>Under 100 is scaled up</b><p>If the total is under 100%, every value is scaled up to fill it, so a point always produces a boss.</p></div>
+      <div class="panel step"><b>Over 100 is refused</b><p>A total over 100%, or a total of 0%, is refused with a message saying why.</p></div>
+    </div>
+    <div class="panel tablewrap" style="margin-top:14px"><table class="t"><thead><tr><th>You enter</th><th>The point uses</th></tr></thead><tbody>
+      <tr><td><code>D 100</code></td><td>Always class D</td></tr>
+      <tr><td><code>S 100</code></td><td>Always class S</td></tr>
+      <tr><td><code>D 20 C 30</code></td><td>D 40% / C 60%</td></tr>
+      <tr><td><code>D 20 C 30 B 30 A 15 S 5</code></td><td>Exactly as entered (it adds up to 100%)</td></tr>
+      <tr><td><code>B 60 A 60</code></td><td>Refused: the total is 120%</td></tr>
+    </tbody></table></div>`],
+  ['life', 'How a spawn area runs', () => `
+    <div class="steps">
+      <div class="panel step"><b>Wakes up near players</b><p>A point spawns its boss only while its chunk is loaded and a player (not in spectator) is within 128 blocks. It never loads chunks on its own.</p></div>
+      <div class="panel step"><b>One boss at a time</b><p>Each point holds a single boss. It never despawns, however long nobody fights it.</p></div>
+      <div class="panel step"><b>Leashed</b><p>If the boss gets more than 64 blocks from its point, it drops its target and walks back. If it isn't home within about 10 seconds, it teleports there.</p></div>
+      <div class="panel step"><b>Saved when unloaded</b><p>When its chunk unloads, the boss is put away with its boss, class and health. It comes back exactly as it was when the chunk loads again, with no entrance. The same happens across a server restart.</p></div>
+      <div class="panel step"><b>Cooldown after a kill</b><p>Once the boss dies, the point waits 30 minutes (the default), then rolls a new boss and class. The cooldown is one setting shared by every point.</p></div>
+      <div class="panel step"><b>Admin removals count</b><p>Removing a point's boss with the live-boss tools also starts the cooldown. Use Spawn now to skip it.</p></div>
+    </div>`],
+  ['manage', 'Managing spawn areas', () => `
+    <p class="note" style="margin-top:0">In the admin panel, <b style="color:var(--text)">Spawn points</b> (the compass) lists every point. Left-click one to teleport there, right-click it for its options: Teleport, Spawn now, Edit class odds, Change boss and Remove point. <b style="color:var(--text)">Spawn cooldown</b> (the clock) sets the wait after a kill with a slider.</p>
+    ${cmdRows([
+      ['/af admin spawn list', 'Every point with its world, position, boss, odds and state. Click one to teleport.'],
+      ['/af admin spawn tp [id]', 'Teleports you to a point.'],
+      ['/af admin spawn now [id]', 'Skips the cooldown. Removes the current boss (no loot) and rolls a fresh one as soon as a player is near.'],
+      ['/af admin spawn set [id] D 50 S 50', 'Changes the class odds. Applies from the next boss.'],
+      ['/af admin spawn boss [id] &lt;boss|random&gt;', 'Changes which boss the point spawns. Applies from the next boss.'],
+      ['/af admin spawn remove [id]', 'Deletes the point and its boss (no loot).'],
+      ['/af admin spawn cooldown &lt;minutes&gt;', 'Sets the wait after a kill for every point. With no number, shows the current value.'],
+    ])}
+    <p class="note">Leave out the id and the command uses the nearest point within 100 blocks of you. The state in the list reads <i>alive</i> (with class and health), <i>next in N min</i>, <i>waiting for a player nearby</i> or <i>chunk unloaded</i>.</p>`],
+  ['file', 'The spawn_points.yml file', () => `
+    <p class="note" style="margin-top:0">Points are stored in <code>plugins/Apexforge/spawn_points.yml</code>, along with <code>cooldown-minutes</code>. The plugin writes this file itself, so make changes in game. If you do edit it by hand, run <code>/af admin reload</code> afterwards. A point deleted from the file leaves its boss in the world, no longer tied to anything: remove that boss with <code>/af admin boss remove</code> while standing near it.</p>`],
+  ['trouble', 'Troubleshooting', () => `
+    <div class="steps">
+      <div class="panel step"><b>"Too close to spawn point p3"</b><p>Another point is within 100 blocks in the same world. Move further away, or remove the other point first.</p></div>
+      <div class="panel step"><b>No boss appears</b><p>Check <code>/af admin spawn list</code>. <i>Next in N min</i> means it's on cooldown. <i>Waiting for a player nearby</i> means nobody is within 128 blocks or the chunk isn't loaded.</p></div>
+      <div class="panel step"><b>The boss is stuck in blocks</b><p>The spot is too cramped. Remove the point and add it again on open ground, or clear the space around it.</p></div>
+      <div class="panel step"><b>It wanders into a build</b><p>The boss can roam up to 64 blocks from its point. Move the point further from anything you want left alone.</p></div>
+      <div class="panel step"><b>I want a fresh boss now</b><p>Use Spawn now (<code>/af admin spawn now</code>). The current boss is removed without loot.</p></div>
+    </div>`]
+];
+function pageAdmin(section) {
+  setTimeout(() => { const el = section && document.getElementById('a-' + section); if (el) el.scrollIntoView(); }, 30);
+  return `<div class="page-head"><div class="eyebrow">Admin guide</div><h1>Boss spawn areas</h1>
+    <p class="lead">Turn a spot in your world into a boss lair: a place where a boss lives, waits for players and comes back after it's beaten.</p></div>
+    <div class="guide"><nav class="toc">${ADMIN_GUIDE.map(([id, t]) => `<a href="#/admin/${id}">${esc(t)}</a>`).join('')}</nav>
+    <div>${ADMIN_GUIDE.map(([id, t, f]) => `<section class="gsec" id="a-${id}"><h2>${esc(t)}</h2>${f()}</section>`).join('')}</div></div>`;
+}
+
 function notFound() {
   return `<div class="empty"><h1 style="font-size:32px">Lost in the void</h1><p>That page doesn't exist. <a href="#/">Back to the codex</a></p></div>`;
 }
@@ -1373,7 +1458,8 @@ const INDEX = [
   ...STONES.map(s => ({ t: s.n + ' Stone', k: 'Enchantment Stone · ' + s.fits.join(', '), img: itemImg(s.img || 'enchant_stone_' + s.id), h: '#/stones', s: s.n + ' enchantment stone', px: 1 })),
   { t: 'World Boss Heartstone', k: 'Crafting core', img: itemImg('gear_core_item'), h: '#/stones', s: 'heartstone core', px: 1 },
   { t: 'Socket Stones', k: 'Tier I to V', img: itemImg('socket_stone_tier_3'), h: '#/stones', s: 'socket stone', px: 1 },
-  ...GUIDE.map(([id, t]) => ({ t, k: 'Guide', img: itemImg('gear_core_item'), h: '#/guide/' + id, s: t + ' guide', px: 1 }))
+  ...GUIDE.map(([id, t]) => ({ t, k: 'Guide', img: itemImg('gear_core_item'), h: '#/guide/' + id, s: t + ' guide', px: 1 })),
+  ...ADMIN_GUIDE.map(([id, t]) => ({ t, k: 'Admin guide · Boss spawn areas', img: itemImg('gear_core_item'), h: '#/admin/' + id, s: t + ' admin spawn point area lair natural setup server', px: 1 }))
 ];
 const qEl = document.getElementById('q'), resEl = document.getElementById('results');
 let sel = 0, hits = [];
@@ -1445,13 +1531,14 @@ function route() {
     case 'materials': html = pageMaterials(); break;
     case 'material': html = pageMaterial(a); accent = MAT[a] && MAT[a].boss; nav = 'materials'; break;
     case 'guide': html = pageGuide(a); break;
+    case 'admin': html = pageAdmin(a); break;
     default: html = notFound();
   }
   setAccent(accent);
   app.innerHTML = html;
   document.querySelectorAll('#nav a').forEach(l => l.classList.toggle('on', l.dataset.nav === nav));
   const titles = { boss: BOSS[a] && BOSS[a].name, item: GEAR[a] && GEAR[a].name, wings: ELY[a] && ELY[a].name, material: MAT[a] && MAT[a].name, set: SETS[a] && SETS[a].name + ' Set' };
-  const t = titles[p] || { bosses: 'Bosses', gear: 'Weapons & Tools', sets: 'Armor Sets', elytra: 'Elytra Skins', stones: 'Stones', materials: 'Materials', guide: 'Guide' }[p];
+  const t = titles[p] || { bosses: 'Bosses', gear: 'Weapons & Tools', sets: 'Armor Sets', elytra: 'Elytra Skins', stones: 'Stones', materials: 'Materials', guide: 'Guide', admin: 'Boss spawn areas' }[p];
   document.title = (t ? t + ' · ' : '') + 'Apexforge Codex';
   renderGearList(); renderElyList();
   if (p !== 'guide' || !a) window.scrollTo(0, 0);
@@ -1516,6 +1603,7 @@ function renderDl() {
       <li>Needs a ${esc(PLATFORMS[r.platform])} ${esc(r.mc)} server running Java ${r.java} or newer. Put the plugin jar in the server's <code>plugins</code> folder and restart.</li>
       <li>The plugin does not send the resource pack. Host the zip somewhere players can reach and set it in <code>server.properties</code> as <code>resource-pack</code>, or have players drop it into their own <code>resourcepacks</code> folder. Its <code>resource-pack-sha1</code> is <code class="sha">${esc(r.pack.sha1)}</code>.</li>
       <li>Players without the pack still see every custom item as its plain vanilla version.</li>
+      <li>To give bosses fixed homes in your world, see <a href="#/admin" data-dlclose>Setting up boss spawn areas</a>.</li>
     </ul>`;
 }
 function openDl() { dlState.open = null; renderDl(); dlEl.classList.add('open'); dlEl.querySelector('.dlx').focus(); }
