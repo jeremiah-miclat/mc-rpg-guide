@@ -67,7 +67,7 @@ header.top {
   position: sticky; top: 0; z-index: 50; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   background: rgba(11, 8, 16, .78); border-bottom: 1px solid var(--line);
 }
-.top-inner { max-width: 1280px; margin: 0 auto; padding: 10px 22px; display: flex; align-items: center; gap: 22px; }
+.top-inner { max-width: 1280px; margin: 0 auto; padding: 10px 22px; display: flex; align-items: center; gap: 16px; }
 .brand { display: flex; align-items: center; gap: 11px; color: var(--text); flex-shrink: 0; }
 .brand svg { width: 34px; height: 34px; filter: drop-shadow(0 0 8px var(--glow)); }
 .brand b { font: 900 19px/1 var(--display); letter-spacing: .14em; background: linear-gradient(180deg, var(--gold2), var(--gold) 55%, #a8742a); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -77,7 +77,7 @@ nav.main::-webkit-scrollbar { display: none; }
 nav.main a { color: var(--muted); padding: 7px 12px; border-radius: 9px; font-weight: 600; font-size: 14px; white-space: nowrap; }
 nav.main a:hover { color: var(--text); background: rgba(255,255,255,.05); }
 nav.main a.on { color: var(--text); background: color-mix(in srgb, var(--accent) 18%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent); }
-.search { position: relative; width: 290px; flex-shrink: 0; }
+.search { position: relative; width: 240px; flex-shrink: 1; min-width: 170px; }
 .search input {
   width: 100%; padding: 9px 12px 9px 36px; border-radius: 10px; border: 1px solid var(--line2);
   background: rgba(0,0,0,.35); color: var(--text); font: 14px var(--sans); outline: none;
@@ -124,7 +124,7 @@ h3 { font-size: 18px; font-weight: 700; }
 a.chip:hover { color: #fff; }
 .cls { font: 900 13px/1 var(--display); padding: 4px 8px; border-radius: 6px; border: 1px solid currentColor; display: inline-block; min-width: 26px; text-align: center; }
 .btn {
-  display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 14px;
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 10px; font: 700 14px/1.6 var(--sans);
   background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 85%, #fff 15%), var(--accent)); color: #1a1008; border: 0; cursor: pointer;
   box-shadow: 0 6px 24px var(--glow);
 }
@@ -343,10 +343,62 @@ a.mat:hover { border-color: var(--bc); color: var(--text); }
 .cmd code { flex-shrink: 0; }
 .cmd span { color: var(--muted); font-size: 14px; }
 
+/* download */
+.dl-open { flex-shrink: 0; padding: 9px 15px; }
+.dl-open svg, .dlf .btn svg { width: 16px; height: 16px; }
+#dl { position: fixed; inset: 0; z-index: 110; background: rgba(5,3,8,.82); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: none; place-items: center; padding: 20px; }
+#dl.open { display: grid; }
+.dlbox { position: relative; width: min(560px, 100%); max-height: calc(100vh - 40px); overflow-y: auto; background: linear-gradient(180deg, var(--panel2), var(--bg2)); border: 1px solid var(--line2); border-radius: 18px; box-shadow: 0 30px 90px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.02) inset; }
+.dlhead { display: flex; align-items: center; gap: 13px; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+.dlhead svg.logo { width: 38px; height: 38px; filter: drop-shadow(0 0 8px var(--glow)); flex-shrink: 0; }
+.dlhead h3 { font-size: 20px; flex: 1; }
+.dlhead h3 small { display: block; font: 600 12px/1.4 var(--sans); letter-spacing: 0; color: var(--muted); margin-top: 3px; }
+.dlx { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line2); background: rgba(255,255,255,.04); color: var(--muted); cursor: pointer; display: grid; place-items: center; flex-shrink: 0; }
+.dlx:hover { color: var(--text); background: rgba(255,255,255,.09); }
+.dlx svg { width: 16px; height: 16px; }
+.dlbody { padding: 20px; }
+.dlsep { display: flex; align-items: center; gap: 12px; color: var(--dim); font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 14px; }
+.dlsep::before, .dlsep::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.pickers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pick { position: relative; }
+.pick > label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin: 0 0 6px 2px; }
+.pick > button { width: 100%; display: flex; align-items: center; gap: 9px; padding: 11px 13px; border-radius: 11px; border: 1px solid var(--line2); background: rgba(0,0,0,.35); color: var(--text); font: 600 14px var(--sans); cursor: pointer; text-align: left; }
+.pick > button:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--line2)); }
+.pick > button[aria-expanded="true"] { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+.pick > button .ph { color: var(--dim); font-weight: 500; }
+.pick > button span { flex: 1; }
+.pick > button svg { width: 14px; height: 14px; color: var(--muted); transition: transform .15s; }
+.pick > button[aria-expanded="true"] svg { transform: rotate(180deg); }
+.pick ul { list-style: none; margin: 0; padding: 5px; position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 5; background: #140f1b; border: 1px solid var(--line2); border-radius: 11px; box-shadow: 0 18px 50px rgba(0,0,0,.6); display: none; }
+.pick ul.open { display: block; }
+.pick li { padding: 9px 11px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 14px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.pick li:hover, .pick li:focus { background: rgba(255,255,255,.06); color: var(--text); outline: none; }
+.pick li[aria-selected="true"] { color: var(--gold2); }
+.pick li[aria-selected="true"]::after { content: "✓"; }
+.dlout { margin-top: 18px; }
+.dlout .hint { color: var(--dim); font-size: 14px; text-align: center; padding: 18px 10px; border: 1px dashed var(--line2); border-radius: 12px; }
+.dlrel { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.dlrel b { font: 700 16px var(--display); letter-spacing: .04em; }
+.dlrel .chip.rel { color: #7be38f; border-color: rgba(123,227,143,.4); background: rgba(123,227,143,.08); }
+.dlrel .date { margin-left: auto; color: var(--dim); font-size: 12px; }
+.dlf { display: flex; align-items: center; gap: 13px; padding: 13px 14px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.025); }
+.dlf + .dlf { margin-top: 9px; }
+.dlf .ic { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 14%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); flex-shrink: 0; }
+.dlf .ic svg { width: 20px; height: 20px; color: var(--gold2); }
+.dlf .fi { flex: 1; min-width: 0; }
+.dlf .fi b { display: block; font-size: 14px; }
+.dlf .fi span { display: block; font: 12px var(--mono); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dlf .btn { padding: 9px 14px; flex-shrink: 0; }
+.dlnotes { margin: 16px 0 0; padding: 0 0 0 18px; color: var(--muted); font-size: 13px; }
+.dlnotes li + li { margin-top: 5px; }
+.dlnotes code { font-size: 12px; }
+.dlnotes code.sha { display: inline-block; margin-top: 4px; word-break: break-all; user-select: all; }
+
 @media (max-width: 1100px) {
   .boss-row { grid-template-columns: repeat(3, 1fr); }
   .loop { grid-template-columns: repeat(2, 1fr); row-gap: 22px; }
   .search { width: 200px; }
+  nav.main a { padding: 7px 9px; }
 }
 @media (max-width: 860px) {
   .top-inner { flex-wrap: wrap; gap: 10px; }
@@ -366,6 +418,10 @@ a.mat:hover { border-color: var(--bc); color: var(--text); }
   .boss-row { grid-template-columns: repeat(2, 1fr); }
   main { padding: 20px 14px 50px; }
   .search kbd { display: none; }
+  .dl-open span { display: none; }
+  .pickers { grid-template-columns: 1fr; }
+  .dlf { flex-wrap: wrap; }
+  .dlf .btn { width: 100%; justify-content: center; }
 }
 </style>
 </head>
@@ -388,14 +444,32 @@ a.mat:hover { border-color: var(--bc); color: var(--text); }
     </nav>
     <div class="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Search bosses, gear, stones..." autocomplete="off" aria-label="Search the codex">
+      <input id="q" type="search" placeholder="Search the codex..." autocomplete="off" aria-label="Search the codex">
       <kbd>/</kbd>
       <div class="results" id="results" role="listbox"></div>
     </div>
+    <button class="btn dl-open" type="button" data-dl aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span>Download</span></button>
   </div>
 </header>
 <main id="app"></main>
 <div id="lb" role="dialog" aria-modal="true"><figure><img alt=""><figcaption></figcaption></figure></div>
+<div id="dl" role="dialog" aria-modal="true" aria-labelledby="dlt">
+  <div class="dlbox">
+    <div class="dlhead">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 22 L18 30 L24 10 L32 26 L40 10 L46 30 L56 22 L50 46 H14 Z" fill="url(#cg)" stroke="#5a3712" stroke-width="2" stroke-linejoin="round"/><rect x="13" y="48" width="38" height="7" rx="2" fill="url(#cg)" stroke="#5a3712" stroke-width="2"/><path d="M32 30 C27 36 28 41 32 44 C36 41 37 36 32 30 Z" fill="url(#fg)"/></svg>
+      <h3 id="dlt">Download Apexforge<small>Server plugin and resource pack</small></h3>
+      <button class="dlx" type="button" data-dlclose aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="dlbody">
+      <div class="dlsep">Choose your server</div>
+      <div class="pickers">
+        <div class="pick" data-pick="platform"></div>
+        <div class="pick" data-pick="mc"></div>
+      </div>
+      <div class="dlout" id="dlout"></div>
+    </div>
+  </div>
+</div>
 <footer>Apexforge Codex: a player guide to every boss and custom item. Numbers shown are the plugin's defaults; server admins can tune boss stats, recipes and drops.</footer>
 
 <script>
@@ -844,7 +918,7 @@ function pageHome() {
     <h1>APEXFORGE</h1>
     <div class="sub">The Codex</div>
     <p class="lead">Six bosses, each summoned from a cauldron or met at its lair. Beat them for materials, forge their gear, socket stones and refine it to +12. Every boss, item, skill, stat and recipe is in here.</p>
-    <div class="cta"><a class="btn" href="#/bosses">Meet the bosses</a><a class="btn ghost" href="#/guide">How it works</a></div>
+    <div class="cta"><a class="btn" href="#/bosses">Meet the bosses</a><button class="btn ghost" type="button" data-dl>Download</button><a class="btn ghost" href="#/guide">How it works</a></div>
     <div class="boss-row">${BOSSES.map(b => `
       <a class="boss-tile" style="--bc:${b.accent}" href="#/boss/${b.id}"><img src="${bossImg(b.id)}" alt="${esc(b.name)}"><span class="bt"><b>${esc(b.name)}</b><span>${esc(b.epithet)}</span></span></a>`).join('')}
     </div>
@@ -1335,7 +1409,7 @@ resEl.addEventListener('click', e => { if (e.target.closest('a')) { qEl.value = 
 document.addEventListener('click', e => { if (!e.target.closest('.search')) resEl.classList.remove('open'); });
 document.addEventListener('keydown', e => {
   if (e.key === '/' && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); qEl.focus(); }
-  if (e.key === 'Escape') document.getElementById('lb').classList.remove('open');
+  if (e.key === 'Escape') { document.getElementById('lb').classList.remove('open'); dlKeyEscape(); }
 });
 
 /* ===================================================================== router */
@@ -1396,6 +1470,81 @@ app.addEventListener('click', e => {
 });
 app.addEventListener('input', e => { if (e.target.id === 'gq') { gearState.q = e.target.value; renderGearList(); } });
 document.getElementById('lb').addEventListener('click', () => document.getElementById('lb').classList.remove('open'));
+
+/* ===================================================================== downloads */
+// One entry per published build. Files live in the site's downloads/ folder.
+const PLATFORMS = { paper: 'Paper' };
+const RELEASES = [
+  { platform: 'paper', mc: '26.3', name: 'Release 1', ver: '1.0.0', date: '2026-12-05', java: 25,
+    jar: { file: 'Apexforge-1.0.0-mc26.3.jar', size: '5.8 MB' },
+    pack: { file: 'Apexforge-ResourcePack-1.0.0-mc26.3.zip', size: '3.8 MB', sha1: '843824ff5cda223e11065968fce55fc9ffb17827' } },
+];
+const dlState = { platform: null, mc: null, open: null };
+const dlEl = document.getElementById('dl');
+const ICON_JAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l8 4.6v9.2l-8 4.6-8-4.6V7.4z"/><path d="M4 7.4l8 4.6 8-4.6M12 12v9.2"/></svg>';
+const ICON_PACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="M20.5 15.5l-5-5-9.5 10"/></svg>';
+const ICON_DOWN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>';
+const ICON_CARET = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+const cmpMc = (a, b) => b.split('.').map(Number).reduce((r, n, i) => r || n - (Number(a.split('.')[i]) || 0), 0);
+function dlOptions(kind) {
+  const rel = kind === 'mc' && dlState.platform ? RELEASES.filter(r => r.platform === dlState.platform) : RELEASES;
+  const vals = [...new Set(rel.map(r => r[kind]))];
+  return kind === 'mc' ? vals.sort(cmpMc).map(v => [v, v]) : vals.map(v => [v, PLATFORMS[v] || v]);
+}
+function renderDl() {
+  // A single choice is picked for you; a choice that no longer fits the other picker is cleared.
+  for (const kind of ['platform', 'mc']) {
+    const opts = dlOptions(kind);
+    if (!opts.some(([v]) => v === dlState[kind])) dlState[kind] = opts.length === 1 ? opts[0][0] : null;
+  }
+  const labels = { platform: ['Platform', 'Select platform'], mc: ['Minecraft version', 'Select game version'] };
+  dlEl.querySelectorAll('[data-pick]').forEach(box => {
+    const kind = box.dataset.pick, opts = dlOptions(kind), cur = opts.find(([v]) => v === dlState[kind]);
+    const open = dlState.open === kind;
+    box.innerHTML = `<label id="dl-${kind}-l">${labels[kind][0]}</label>
+      <button type="button" aria-haspopup="listbox" aria-expanded="${open}" aria-labelledby="dl-${kind}-l">${cur ? `<span>${esc(cur[1])}</span>` : `<span class="ph">${labels[kind][1]}</span>`}${ICON_CARET}</button>
+      <ul role="listbox" class="${open ? 'open' : ''}">${opts.map(([v, l]) => `<li role="option" tabindex="-1" data-v="${esc(v)}" aria-selected="${v === dlState[kind]}">${esc(l)}</li>`).join('')}</ul>`;
+  });
+  const out = document.getElementById('dlout');
+  const r = RELEASES.find(x => x.platform === dlState.platform && x.mc === dlState.mc);
+  if (!r) { out.innerHTML = `<div class="hint">Pick a platform and Minecraft version to see the files.</div>`; return; }
+  out.innerHTML = `
+    <div class="dlrel"><b>${esc(r.name)}</b><span class="chip rel">Release</span><span class="chip">v${esc(r.ver)}</span><span class="chip">${esc(PLATFORMS[r.platform])} ${esc(r.mc)}</span><span class="date">${esc(r.date)}</span></div>
+    <div class="dlf"><span class="ic">${ICON_JAR}</span><span class="fi"><b>Server plugin</b><span>${esc(r.jar.file)} · ${esc(r.jar.size)}</span></span><a class="btn" href="downloads/${esc(r.jar.file)}" download>${ICON_DOWN}Download</a></div>
+    <div class="dlf"><span class="ic">${ICON_PACK}</span><span class="fi"><b>Resource pack</b><span>${esc(r.pack.file)} · ${esc(r.pack.size)}</span></span><a class="btn ghost" href="downloads/${esc(r.pack.file)}" download>${ICON_DOWN}Download</a></div>
+    <ul class="dlnotes">
+      <li>Needs a ${esc(PLATFORMS[r.platform])} ${esc(r.mc)} server running Java ${r.java} or newer. Put the plugin jar in the server's <code>plugins</code> folder and restart.</li>
+      <li>The plugin does not send the resource pack. Host the zip somewhere players can reach and set it in <code>server.properties</code> as <code>resource-pack</code>, or have players drop it into their own <code>resourcepacks</code> folder. Its <code>resource-pack-sha1</code> is <code class="sha">${esc(r.pack.sha1)}</code>.</li>
+      <li>Players without the pack still see every custom item as its plain vanilla version.</li>
+    </ul>`;
+}
+function openDl() { dlState.open = null; renderDl(); dlEl.classList.add('open'); dlEl.querySelector('.dlx').focus(); }
+function closeDl() { dlEl.classList.remove('open'); }
+function dlKeyEscape() {
+  if (!dlEl.classList.contains('open')) return;
+  if (dlState.open) { const k = dlState.open; dlState.open = null; renderDl(); dlEl.querySelector(`[data-pick="${k}"] > button`).focus(); }
+  else closeDl();
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-dl]')) openDl(); });
+dlEl.addEventListener('click', e => {
+  if (e.target === dlEl || e.target.closest('[data-dlclose]')) { closeDl(); return; }
+  const box = e.target.closest('[data-pick]');
+  const li = e.target.closest('li[data-v]');
+  if (box && li) { dlState[box.dataset.pick] = li.dataset.v; dlState.open = null; renderDl(); box.querySelector('button').focus(); return; }
+  if (box && e.target.closest('button')) {
+    dlState.open = dlState.open === box.dataset.pick ? null : box.dataset.pick; renderDl();
+    const first = dlEl.querySelector(`[data-pick="${box.dataset.pick}"] li[aria-selected="true"], [data-pick="${box.dataset.pick}"] li`);
+    if (dlState.open && first) first.focus();
+    return;
+  }
+  if (dlState.open) { dlState.open = null; renderDl(); }
+});
+dlEl.addEventListener('keydown', e => {
+  const li = e.target.closest('li[data-v]');
+  if (!li) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const n = e.key === 'ArrowDown' ? li.nextElementSibling : li.previousElementSibling; if (n) n.focus(); }
+  else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); li.click(); }
+});
 window.addEventListener('hashchange', route);
 route();
 
