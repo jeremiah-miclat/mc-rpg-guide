@@ -821,12 +821,12 @@ const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V'];
 
 /* stat, per level, unit (flat|pct|blocks|levels), fits, cap */
 const STONES = [
-  { id: 'max_health', n: 'Max Health', v: 1, u: 'flat', fits: ['Helmet', 'Chestplate/Elytra', 'Leggings', 'Boots'], d: 'Extra max health (1 = half a heart).' },
+  { id: 'max_health', n: 'Max Health', v: 0.3, u: 'flat', fits: ['Helmet', 'Chestplate/Elytra', 'Leggings', 'Boots'], d: 'Extra max health (1 = half a heart).' },
   { id: 'armor', n: 'Armor', v: 0.3, u: 'flat', fits: ['Helmet', 'Chestplate/Elytra', 'Leggings', 'Boots'], cap: 50, d: 'Extra armor points. The cap is 50 on Apexforge servers.' },
-  { id: 'armor_toughness', n: 'Armor Toughness', v: 0.24, u: 'flat', fits: ['Helmet', 'Chestplate/Elytra', 'Leggings', 'Boots'], cap: 36, d: 'Extra toughness against big hits. The cap is 36 on Apexforge servers.' },
-  { id: 'knockback_resistance', n: 'Knockback Resistance', v: 0.012, u: 'pct', fits: ['Helmet', 'Chestplate/Elytra', 'Leggings', 'Boots', 'Shields'], cap: 1, d: 'Less knockback from hits.' },
-  { id: 'explosion_knockback_resistance', n: 'Explosion KB Resistance', v: 0.024, u: 'pct', fits: ['Helmet', 'Chestplate/Elytra', 'Leggings', 'Boots', 'Shields'], cap: 1, d: 'Less knockback from explosions and wind charges.' },
-  { id: 'melee_final_damage', img: 'enchant_stone_sharpness', n: 'Melee Final Damage', v: 2 / 25, u: 'hearts', fits: ['Swords', 'Axes'], d: 'Extra damage on every melee hit, added after armor and every other reduction. Main-hand weapon only; an uncharged swing gets a quarter.' },
+  { id: 'armor_toughness', n: 'Armor Toughness', v: 0.3, u: 'flat', fits: ['Helmet', 'Chestplate/Elytra', 'Leggings', 'Boots'], cap: 36, d: 'Extra toughness against big hits. The cap is 36 on Apexforge servers.' },
+  { id: 'knockback_resistance', n: 'Knockback Resistance', v: 0.008, u: 'pct', fits: ['Helmet', 'Chestplate/Elytra', 'Leggings', 'Boots', 'Shields'], cap: 1, d: 'Less knockback from hits.' },
+  { id: 'explosion_knockback_resistance', n: 'Explosion KB Resistance', v: 0.008, u: 'pct', fits: ['Helmet', 'Chestplate/Elytra', 'Leggings', 'Boots', 'Shields'], cap: 1, d: 'Less knockback from explosions and wind charges.' },
+  { id: 'melee_final_damage', img: 'enchant_stone_sharpness', n: 'Melee Final Damage', v: 2 / 25, u: 'hearts', fits: ['Swords', 'Axes'], d: 'Extra damage on every melee hit, added after armor and every other reduction. Main-hand weapon only. It scales with the attack meter: a swing at 20% charge gets 20% of it.' },
   { id: 'attack_speed', n: 'Attack Speed', v: 0.06, u: 'flat', fits: ['Swords', 'Axes'], d: 'Faster attack cooldown.' },
   { id: 'attack_knockback', n: 'Attack Knockback', v: 0.09, u: 'flat', fits: ['Swords', 'Axes'], d: 'Your hits push harder.' },
   { id: 'sweeping', n: 'Sweeping', v: 0.06, u: 'pct', fits: ['Swords'], cap: 2, d: 'More damage on sweep attacks. The cap is 200% on Apexforge servers.' },
