@@ -1612,12 +1612,23 @@ document.getElementById('lb').addEventListener('click', () => document.getElemen
 // `admin` lines are upgrade notes for server owners.
 const PLATFORMS = { paper: 'Paper' };
 const RELEASES = [
+  { platform: 'paper', mc: '26.3', name: 'Release 1.0.2', ver: '1.0.2', date: '2026-12-06', java: 25,
+    jar: { file: 'Apexforge-1.0.2-mc26.3.jar', size: '5.9 MB' },
+    pack: { file: 'Apexforge-ResourcePack-1.0.0-mc26.3.zip', size: '3.8 MB', sha1: '843824ff5cda223e11065968fce55fc9ffb17827' },
+    summary: 'Bosses that Bedrock players and players without the resource pack can see.',
+    notes: [
+      'Bedrock players (through Geyser) and players without the resource pack see each boss as a big vanilla mob that looks like it: a Blaze, Ravager, Piglin Brute, Evoker, Husk or Spider. Before, Bedrock players saw nothing and players without the pack saw a pile of purple-and-black cubes.',
+    ],
+    admin: [
+      'Replace the plugin jar and restart. The resource pack is the same as 1.0.0, so players don\'t need a new one.',
+      'Bedrock players are only recognised when Geyser-Spigot or Floodgate is installed on this server. With Geyser only on a proxy and no Floodgate here, they still see nothing.',
+      'Players without the pack get the lookalike mob when your server sent them the pack and it didn\'t load, or when they choose /af pack off. A player your server never sent a pack to sees the real model.',
+    ] },
   { platform: 'paper', mc: '26.3', name: 'Release 1.0.1', ver: '1.0.1', date: '2026-12-05', java: 25,
     jar: { file: 'Apexforge-1.0.1-mc26.3.jar', size: '5.9 MB' },
     pack: { file: 'Apexforge-ResourcePack-1.0.0-mc26.3.zip', size: '3.8 MB', sha1: '843824ff5cda223e11065968fce55fc9ffb17827' },
-    summary: 'Boss fight fixes, a crafting fix, and bosses that Bedrock players and players without the resource pack can see.',
+    summary: 'Boss fight fixes and a crafting fix.',
     notes: [
-      'Bedrock players (through Geyser) and players without the resource pack see each boss as a big vanilla mob that looks like it: a Blaze, Ravager, Piglin Brute, Evoker, Husk or Spider. Before, Bedrock players saw nothing and players without the pack saw a pile of purple-and-black cubes.',
       'Arrows, tridents and every other projectile now damage bosses. They used to pass straight through.',
       'Melee hits land anywhere on a boss\'s visible body: arms, head, Vesskar\'s blades. You no longer have to stand closer than the model looks to reach it.',
       'Bosses at spawn points keep their health when you walk away and come back. They used to come back with almost no health, heal slowly, and enrage at the first hit.',
@@ -1627,8 +1638,6 @@ const RELEASES = [
       'Replace the plugin jar and restart. The resource pack is the same as 1.0.0, so players don\'t need a new one.',
       'A spawn point whose boss already came back with almost no health keeps it until that boss is killed. To reset it now, open /af admin, pick the point and use Spawn now.',
       'A Nightglass Axe crafted before this update keeps its missing stats. Craft a new one.',
-      'Bedrock players are only recognised when Geyser-Spigot or Floodgate is installed on this server. With Geyser only on a proxy and no Floodgate here, they still see nothing.',
-      'Players without the pack get the lookalike mob when your server sent them the pack and it didn\'t load, or when they choose /af pack off. A player your server never sent a pack to sees the real model.',
     ] },
   { platform: 'paper', mc: '26.3', name: 'Release 1', ver: '1.0.0', date: '2026-12-05', java: 25,
     jar: { file: 'Apexforge-1.0.0-mc26.3.jar', size: '5.8 MB' },
