@@ -231,6 +231,10 @@ table.t td.num { font-family: var(--mono); font-size: 13px; }
 .ing img { width: 22px; height: 22px; }
 a.ing:hover { border-color: var(--accent); color: #fff; }
 .ing.plus { border-style: dashed; color: var(--muted); }
+.ing .nm2 { display: flex; flex-direction: column; line-height: 1.2; }
+.ing .from { font-size: 11px; font-weight: 500; color: var(--bc); }
+.needs { display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+.needs .lbl { font-size: 12px; color: var(--dim); }
 
 /* lightbox */
 #lb { position: fixed; inset: 0; z-index: 100; background: rgba(5,3,8,.9); display: none; place-items: center; padding: 30px; cursor: zoom-out; }
@@ -306,6 +310,8 @@ a.ing:hover { border-color: var(--accent); color: #fff; }
 .piece:hover { border-color: var(--accent); color: #fff; }
 .piece.cur { border-color: var(--accent); box-shadow: 0 0 16px var(--glow); }
 .piece small { font-weight: 500; color: var(--gold2); font-size: 11.5px; }
+.piece small.from { color: var(--dim); font-size: 11px; }
+.piece small.from i { font-style: normal; }
 .bonus { margin-top: 12px; padding: 12px 14px; border-radius: 11px; border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); background: color-mix(in srgb, var(--accent) 7%, transparent); }
 .bonus b { color: var(--accent); font-family: var(--display); }
 .bonus p { margin: 6px 0 0; color: var(--text); font-size: 14px; }
@@ -905,21 +911,27 @@ DATA.materials.forEach(m => MAT_USES[m.id] = { gear: [], ely: [] });
 DATA.gear.forEach(g => g.recipe.mats.forEach(m => MAT_USES[m] && !MAT_USES[m].gear.includes(g) && MAT_USES[m].gear.push(g)));
 DATA.elytra.forEach(e => e.mats.forEach(m => MAT_USES[m] && !MAT_USES[m].ely.includes(e) && MAT_USES[m].ely.push(e)));
 
+/* which bosses drop a recipe's materials, in recipe order, no repeats */
+function matBosses(mats) { return [...new Set(mats.map(m => MAT[m] && MAT[m].boss).filter(Boolean))]; }
+function bossNames(ids) { return ids.map(id => `<i style="color:${bossColor(id)}">${esc(BOSS[id].name)}</i>`).join(' + '); }
+function needsRow(mats) { return `<div class="needs"><span class="lbl">Materials drop from</span>${matBosses(mats).map(bossChip).join('')}</div>`; }
+
 /* ===================================================================== rendering helpers */
 function itemCard(g) {
   const sk = g.skill ? g.skill.split(' - ')[0] : '';
   return `<a class="item" style="--bc:${bossColor(g.boss)}" href="#/item/${g.id}">
     <span class="ic"><img class="px" src="${gearImg(g)}" alt="" loading="lazy"></span>
-    <span class="tx"><b>${esc(g.name)}</b>${sk ? `<div class="sk">${esc(sk)}</div>` : ''}<div class="mt">${esc(typeLabel(g))} · <i>${esc(BOSS[g.boss].name)}</i></div></span></a>`;
+    <span class="tx"><b>${esc(g.name)}</b>${sk ? `<div class="sk">${esc(sk)}</div>` : ''}<div class="mt">${esc(typeLabel(g))} · needs ${bossNames(matBosses(g.recipe.mats))}</div></span></a>`;
 }
 function elyCard(e) {
   return `<a class="item" style="--bc:${bossColor(e.boss)}" href="#/wings/${e.id}">
     <span class="ic"><img class="px" src="${elyImg(e)}" alt="" loading="lazy"></span>
-    <span class="tx"><b>${esc(e.name)}</b><div class="sk">Tier ${ROMAN[e.tier]} · ${esc(e.arch)}</div><div class="mt"><i>${esc(BOSS[e.boss].name)}</i></div></span></a>`;
+    <span class="tx"><b>${esc(e.name)}</b><div class="sk">Tier ${ROMAN[e.tier]} · ${esc(e.arch)}</div><div class="mt">needs ${bossNames(matBosses(e.mats))}</div></span></a>`;
 }
 function matChip(id, count) {
   const m = MAT[id];
-  return `<a class="ing" href="#/material/${id}" title="${esc(m.name)}"><img class="px" src="${itemImg(id)}" alt="">${count ? `<b>${count}×</b>` : ''}${esc(m.name)}</a>`;
+  const b = BOSS[m.boss];
+  return `<a class="ing" style="--bc:${b.accent}" href="#/material/${id}" title="${esc(m.name)}, dropped by ${esc(b.name)}"><img class="px" src="${itemImg(id)}" alt="">${count ? `<b>${count}×</b>` : ''}<span class="nm2">${esc(m.name)}<span class="from">from ${esc(b.name)}</span></span></a>`;
 }
 function vanillaChip(n, label) { return `<span class="ing"><b>${n}×</b>${esc(label)}</span>`; }
 
@@ -1050,7 +1062,7 @@ function pageBoss(id) {
   </div>
 
   <h2>Gear of ${esc(b.name)}</h2>
-  <p class="note" style="margin-top:-6px">Each recipe needs a Heartstone and two materials from two different bosses. Open an item for its exact recipe.</p>
+  <p class="note" style="margin-top:-6px">Each recipe needs a Heartstone and two materials from two different bosses, and those bosses aren't always ${esc(b.name)}. Each card names the bosses that drop them. Open an item for its exact recipe.</p>
   <div class="items">${weapons.map(itemCard).join('')}</div>
   ${sets.length ? `<h3 style="margin:24px 0 12px">Armor sets</h3><div class="items">${sets.map(s => setMiniCard(s)).join('')}</div>` : ''}
   ${ely.length ? `<h3 style="margin:24px 0 12px">Elytra skins</h3><div class="items">${ely.map(elyCard).join('')}</div>` : ''}
@@ -1081,7 +1093,7 @@ function pageGear(params) {
   const types = [['all', 'All'], ['sword', 'Swords'], ['axe', 'Axes'], ['ranged', 'Bows & crossbows'], ['tool', 'Tools']];
   return `<div class="page-head"><div class="eyebrow">Armory</div><h1>Weapons &amp; Tools</h1>
     <p class="lead">Every weapon and tool has its own skill, and every one is crafted from boss materials with <code>/af craft</code>. Armor lives under <a href="#/sets">Armor Sets</a>.</p></div>
-    <div class="filters"><span class="lbl">Boss</span>${[['all', 'All', '#e3b04b'], ...BOSSES.map(b => [b.id, b.name, b.accent])].map(([v, l, c]) => `<button class="fbtn${gearState.boss === v ? ' on' : ''}" style="--bc:${c}" data-f="boss" data-v="${v}">${esc(l)}</button>`).join('')}</div>
+    <div class="filters"><span class="lbl">Needs</span>${[['all', 'All', '#e3b04b'], ...BOSSES.map(b => [b.id, b.name, b.accent])].map(([v, l, c]) => `<button class="fbtn${gearState.boss === v ? ' on' : ''}" style="--bc:${c}" data-f="boss" data-v="${v}">${esc(l)}</button>`).join('')}</div>
     <div class="filters"><span class="lbl">Type</span>${types.map(([v, l]) => `<button class="fbtn${gearState.type === v ? ' on' : ''}" data-f="type" data-v="${v}">${esc(l)}</button>`).join('')}
       <input class="localsearch" id="gq" placeholder="Filter by name or skill..." value="${esc(gearState.q)}"></div>
     <div class="count" id="gcount"></div><div class="items" id="glist"></div>`;
@@ -1091,7 +1103,7 @@ function renderGearList() {
   if (!list) return;
   const q = gearState.q.trim().toLowerCase();
   const out = DATA.gear.filter(g => g.type !== 'armor'
-    && (gearState.boss === 'all' || g.boss === gearState.boss)
+    && (gearState.boss === 'all' || matBosses(g.recipe.mats).includes(gearState.boss))
     && (gearState.type === 'all' || g.type === gearState.type)
     && (!q || (g.name + ' ' + g.skill + ' ' + g.lines.map(l => l[1]).join(' ')).toLowerCase().includes(q)));
   document.getElementById('gcount').textContent = out.length + (out.length === 1 ? ' item' : ' items');
@@ -1129,7 +1141,8 @@ function pageItem(id) {
     <div>
       <div class="panel showcase"><img class="px" src="${gearImg(g)}" alt="${esc(g.name)}">
         <h1 style="font-size:28px;margin-top:10px">${esc(g.name)}</h1>
-        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px">${bossChip(g.boss)}<span class="chip">${esc(typeLabel(g))}</span>${g.arch ? `<span class="chip">${esc(g.arch)}</span>` : ''}</div>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px"><span class="chip">${esc(typeLabel(g))}</span>${g.arch ? `<span class="chip">${esc(g.arch)}</span>` : ''}</div>
+        ${needsRow(recipe.mats)}
         ${tip}
       </div>
     </div>
@@ -1141,7 +1154,7 @@ function pageItem(id) {
       </div>
       ${g.stats.length ? `<div class="panel"><h3>Stats</h3><div class="statlist">${g.stats.map(([k, v]) => `<div><span>${esc(k)}</span><b class="${v.startsWith('-') ? 'neg' : ''}">${esc(v)}</b></div>`).join('')}</div>
         <p class="note" style="margin:10px 0 0">${g.type === 'armor' ? 'Added while worn. Armor and toughness include the netherite base.' : 'Totals as the tooltip shows them, base included.'}${g.arch ? ` The ${esc(g.arch)} archetype sets these.` : ''}</p></div>` : ''}
-      ${set ? `<div class="panel"><h3>${esc(set.name)} Set</h3><div class="pieces">${set.pieces.map(pid => { const p = GEAR[pid]; return `<a class="piece${pid === g.id ? ' cur' : ''}" href="#/item/${pid}"><img class="px" src="${p.img}" alt="">${esc(p.name)}<small>${esc(p.skill.split(' - ')[0])}</small></a>`; }).join('')}</div>
+      ${set ? `<div class="panel"><h3>${esc(set.name)} Set</h3><div class="pieces">${set.pieces.map(pid => { const p = GEAR[pid]; return `<a class="piece${pid === g.id ? ' cur' : ''}" href="#/item/${pid}"><img class="px" src="${p.img}" alt="">${esc(p.name)}<small>${esc(p.skill.split(' - ')[0])}</small><small class="from">needs ${bossNames(matBosses(p.recipe.mats))}</small></a>`; }).join('')}</div>
         <div class="bonus"><b>${esc(set.bonusTitle)}</b>${set.bonus.map(l => `<p>${esc(l)}</p>`).join('')}</div></div>` : ''}
       <div class="panel"><h3>Crafting <span class="note" style="font-family:var(--sans);font-weight:400">in <code>/af craft</code></span></h3>
         <div class="ings">${vanillaChip(1, g.base + ' (plain)')}${recipe.core ? `<a class="ing" href="#/stones"><img class="px" src="${itemImg('gear_core_item')}" alt=""><b>1×</b>World Boss Heartstone</a>` : ''}${recipe.mats.map(m => matChip(m, 1)).join('')}${recipe.cur.map(c => vanillaChip(1, c)).join('')}</div>
@@ -1182,7 +1195,7 @@ function pageSets() {
 }
 function setPanel(s) {
   return `<div class="panel set" style="--accent:${bossColor(s.boss)}"><h3><a href="#/set/${slug(s.name)}" style="color:var(--text)">${esc(s.name)} Set</a> ${s.arch ? `<span class="chip">${esc(s.arch)}</span>` : ''}</h3>
-    <div class="pieces">${s.pieces.map(pid => { const p = GEAR[pid]; return `<a class="piece" href="#/item/${pid}"><img class="px" src="${p.img}" alt="" loading="lazy">${esc(p.name)}<small>${esc(p.skill.split(' - ')[0])}</small></a>`; }).join('')}</div>
+    <div class="pieces">${s.pieces.map(pid => { const p = GEAR[pid]; return `<a class="piece" href="#/item/${pid}"><img class="px" src="${p.img}" alt="" loading="lazy">${esc(p.name)}<small>${esc(p.skill.split(' - ')[0])}</small><small class="from">needs ${bossNames(matBosses(p.recipe.mats))}</small></a>`; }).join('')}</div>
     <div class="bonus"><b>${esc(s.bonusTitle)}</b>${s.bonus.map(l => `<p>${esc(l)}</p>`).join('')}</div></div>`;
 }
 function pageSet(key) {
@@ -1193,7 +1206,7 @@ function pageSet(key) {
     ${setPanel(s)}
     <h2>Pieces</h2>
     <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">${s.pieces.map(pid => { const p = GEAR[pid];
-      return `<a class="panel" href="#/item/${pid}" style="color:var(--text)"><div style="display:flex;gap:12px;align-items:center;margin-bottom:8px"><img class="px" src="${p.img}" alt="" style="width:48px;height:48px"><div><b>${esc(p.name)}</b><div class="note" style="color:var(--gold2)">${esc(p.skill)}</div></div></div>
+      return `<a class="panel" href="#/item/${pid}" style="color:var(--text)"><div style="display:flex;gap:12px;align-items:center;margin-bottom:8px"><img class="px" src="${p.img}" alt="" style="width:48px;height:48px"><div><b>${esc(p.name)}</b><div class="note" style="color:var(--gold2)">${esc(p.skill)}</div><div class="note">needs ${bossNames(matBosses(p.recipe.mats))}</div></div></div>
         ${skillBlocks(p.lines).map(([k, t]) => `<div class="note" style="margin-top:4px">${k ? `<b style="color:var(--accent)">${k}:</b> ` : ''}${esc(t)}</div>`).join('')}</a>`; }).join('')}</div>`;
 }
 
@@ -1226,7 +1239,8 @@ function pageWings(id) {
   <div class="ipage">
     <div class="panel showcase"><img class="px" src="${e.img}" alt="${esc(e.name)}">
       <h1 style="font-size:28px;margin-top:10px">${esc(e.name)}</h1>
-      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px">${bossChip(e.boss)}<span class="chip">Tier ${ROMAN[e.tier]}</span><span class="chip">${esc(e.arch)}</span></div>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px"><span class="chip">Tier ${ROMAN[e.tier]}</span><span class="chip">${esc(e.arch)}</span></div>
+      ${needsRow(e.mats)}
       <div class="mctip" style="--tipc:${b.accent}"><div class="nm">${esc(e.name)}</div><div class="gp"></div><div class="when">When on Body:</div>${e.stats.map(s => `<div class="${/-\d/.test(s) && !/Fall|Gravity/.test(s) ? 'neg' : 'bl'}">${esc(s)}</div>`).join('')}</div>
     </div>
     <div class="facts">
@@ -1497,7 +1511,7 @@ function notFound() {
 const INDEX = [
   ...BOSSES.map(b => ({ t: b.name, k: 'Boss · ' + b.epithet, img: bossImg(b.id), h: '#/boss/' + b.id, s: b.name + ' ' + b.epithet + ' boss ' + b.attacks.map(a => a.n).join(' ') })),
   ...BOSSES.map(b => ({ t: b.summon.name, k: 'Summon item · ' + b.name, img: itemImg(b.summon.id), h: '#/boss/' + b.id, s: b.summon.name + ' summon', px: 1 })),
-  ...DATA.gear.map(g => ({ t: g.name, k: typeLabel(g) + ' · ' + (g.skill.split(' - ')[0] || '') + ' · ' + BOSS[g.boss].name, img: g.img, h: '#/item/' + g.id, s: g.name + ' ' + g.skill + ' ' + typeLabel(g) + ' ' + (g.set || ''), px: 1 })),
+  ...DATA.gear.map(g => ({ t: g.name, k: typeLabel(g) + ' · ' + (g.skill.split(' - ')[0] || '') + ' · needs ' + matBosses(g.recipe.mats).map(id => BOSS[id].name).join(' + '), img: g.img, h: '#/item/' + g.id, s: g.name + ' ' + g.skill + ' ' + typeLabel(g) + ' ' + (g.set || ''), px: 1 })),
   ...DATA.sets.map(s => ({ t: s.name + ' Set', k: 'Armor set · ' + BOSS[s.boss].name, img: GEAR[s.pieces[1]].img, h: '#/set/' + slug(s.name), s: s.name + ' set armor ' + s.bonusTitle, px: 1 })),
   ...DATA.elytra.map(e => ({ t: e.name, k: 'Elytra · Tier ' + ROMAN[e.tier] + ' ' + e.arch, img: e.img, h: '#/wings/' + e.id, s: e.name + ' elytra wings ' + e.arch, px: 1 })),
   ...DATA.materials.map(m => ({ t: m.name, k: 'Material · ' + BOSS[m.boss].name, img: itemImg(m.id), h: '#/material/' + m.id, s: m.name + ' material', px: 1 })),
