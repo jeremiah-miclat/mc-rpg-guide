@@ -737,11 +737,11 @@ const BOSSES = [
 ];
 
 const CLASSES = [
-  { c: 'D', color: '#b8b8b8', armor: 0, hp: 0, catalyst: 'Dirt', stone: [30, '1'], mat: 25, core: 10, sock: [15, 1] },
-  { c: 'C', color: '#55ff55', armor: 3, hp: 1000, catalyst: 'Cobblestone', stone: [40, '1-2'], mat: 35, core: 20, sock: [20, 2] },
-  { c: 'B', color: '#55ffff', armor: 5, hp: 2000, catalyst: 'Iron Ingot', stone: [50, '2-3'], mat: 50, core: 30, sock: [25, 3] },
-  { c: 'A', color: '#ff66ff', armor: 10, hp: 3000, catalyst: 'Emerald', stone: [60, '3-4'], mat: 65, core: 45, sock: [30, 4] },
-  { c: 'S', color: '#ffb02e', armor: 20, hp: 10000, catalyst: 'Diamond', stone: [80, '4-5'], mat: 100, core: 75, sock: [40, 5] }
+  { c: 'D', color: '#b8b8b8', armor: 0, hp: 0, dmg: 0, catalyst: 'Dirt', stone: [30, '1'], mat: 25, core: 10, sock: [15, 1] },
+  { c: 'C', color: '#55ff55', armor: 3, hp: 1000, dmg: 10, catalyst: 'Cobblestone', stone: [40, '1-2'], mat: 35, core: 20, sock: [20, 2] },
+  { c: 'B', color: '#55ffff', armor: 5, hp: 2000, dmg: 20, catalyst: 'Iron Ingot', stone: [50, '2-3'], mat: 50, core: 30, sock: [25, 3] },
+  { c: 'A', color: '#ff66ff', armor: 10, hp: 3000, dmg: 30, catalyst: 'Emerald', stone: [60, '3-4'], mat: 65, core: 45, sock: [30, 4] },
+  { c: 'S', color: '#ffb02e', armor: 20, hp: 10000, dmg: 40, catalyst: 'Diamond', stone: [80, '4-5'], mat: 100, core: 75, sock: [40, 5] }
 ];
 const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V'];
 
@@ -880,13 +880,13 @@ function pageBosses() {
     </div>
     <h2>Difficulty classes</h2>
     ${classTable()}
-    <p class="note">A class adds to every boss's base stats. The catalyst you add to the cauldron picks the class.</p>`;
+    <p class="note">A class adds health, armor and a damage bonus to every boss's base stats. The catalyst you add to the cauldron picks the class.</p>`;
 }
 
 function classTable(b) {
-  return `<div class="panel tablewrap"><table class="t"><thead><tr><th>Class</th><th>Catalyst</th><th>Health</th><th>Armor</th><th>Enchantment Stone</th><th>Each material</th><th>Heartstone</th><th>Socket Stone</th></tr></thead><tbody>
+  return `<div class="panel tablewrap"><table class="t"><thead><tr><th>Class</th><th>Catalyst</th><th>Health</th><th>Armor</th><th>Damage</th><th>Enchantment Stone</th><th>Each material</th><th>Heartstone</th><th>Socket Stone</th></tr></thead><tbody>
     ${CLASSES.map(c => `<tr><td><span class="cls" style="color:${c.color}">${c.c}</span></td><td>${c.catalyst}</td>
-      <td class="num">${b ? num(b.hp + c.hp) : (c.hp ? '+' + num(c.hp) : '+0')}</td><td class="num">${b ? b.armor + c.armor : '+' + c.armor}</td>
+      <td class="num">${b ? num(b.hp + c.hp) : (c.hp ? '+' + num(c.hp) : '+0')}</td><td class="num">${b ? b.armor + c.armor : '+' + c.armor}</td><td class="num">+${c.dmg}%</td>
       <td class="num">${c.stone[0]}% · Lv ${c.stone[1]}</td><td class="num">${c.mat}%${c.c === 'S' ? ' · 1-2' : ''}</td><td class="num">${c.core}%</td><td class="num">${c.sock[0]}% · Tier ${ROMAN[c.sock[1]]}</td></tr>`).join('')}
     </tbody></table></div>`;
 }
@@ -929,7 +929,7 @@ function pageBoss(id) {
     </div>
   </div>
 
-  <h2>Health and armor by class</h2>
+  <h2>Health, armor and damage by class</h2>
   ${classTable(b)}
 
   <h2>Moveset</h2>
@@ -937,7 +937,7 @@ function pageBoss(id) {
     <div class="panel atk"><h3>${esc(a.n)} <span class="kind${a.p2 ? ' p2' : ''}">${esc(a.k)}</span></h3><p>${esc(a.d)}</p>
       ${a.dmg ? `<div class="dmg">${a.dmg.map((d, i) => `<span class="${i > 0 && /enraged|ascended|meltdown/.test(d) ? 'e' : ''}">${esc(d)}</span>`).join('')}</div>` : ''}</div>`).join('')}
   </div>
-  <p class="note">Damage is per hit before your armor. Ranged attacks come out when you keep your distance, or hide where the boss can't walk.</p>
+  <p class="note">Damage is per hit at class D, before your armor. Higher classes add to every hit: C +10%, B +20%, A +30%, S +40%. Ranged attacks come out when you keep your distance, or hide where the boss can't walk.</p>
 
   <div class="panel enrage" style="--p2:${b.p2};margin-top:18px">
     <img src="${bossImg(id, 'phase2')}" alt="${esc(b.name)} enraged" loading="lazy">
@@ -1225,7 +1225,7 @@ const GUIDE = [
     </tbody></table></div>
     <p class="note">Catalysts: ${CLASSES.map(c => `<b style="color:${c.color}">${c.c}</b> ${c.catalyst}`).join(' · ')}. A summoned boss leaves if nobody stays within 64 blocks for 10 seconds, with no refund.</p>`],
   ['classes', 'Boss classes', () => `
-    <p class="note" style="margin-top:0">Every boss has a class from D (easiest) to S (hardest). Higher classes are tougher and drop better loot. The class adds health and armor on top of the boss's base stats.</p>
+    <p class="note" style="margin-top:0">Every boss has a class from D (easiest) to S (hardest). Higher classes are tougher and drop better loot. The class adds health, armor and a damage bonus on top of the boss's base stats.</p>
     ${classTable()}`],
   ['wandering', 'Wandering bosses', () => `
     <div class="steps">
