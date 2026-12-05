@@ -109,6 +109,14 @@ h3 { font-size: 18px; font-weight: 700; }
 .lead { color: var(--muted); font-size: 17px; max-width: 760px; }
 .crumbs { font-size: 13px; color: var(--dim); margin-bottom: 14px; }
 .crumbs a { color: var(--muted); }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px 16px; flex-wrap: wrap; margin-bottom: 14px; }
+.topbar .crumbs { margin: 0; }
+.pager { display: flex; align-items: center; gap: 8px; }
+.pager .pc { font-size: 12px; color: var(--dim); font-family: var(--mono); white-space: nowrap; }
+.pbtn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 9px; background: rgba(0,0,0,.3); border: 1px solid var(--line2); font-size: 13px; font-weight: 600; color: var(--text); }
+.pbtn span { max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pbtn:hover { border-color: var(--accent); color: #fff; }
+@media (max-width: 640px) { .pbtn span { display: none; } }
 .page-head { margin-bottom: 26px; }
 .page-head h1 { margin: 2px 0 10px; }
 .eyebrow { font: 700 12px/1 var(--sans); letter-spacing: .28em; text-transform: uppercase; color: var(--accent); }
@@ -1098,17 +1106,41 @@ function pageGear(params) {
       <input class="localsearch" id="gq" placeholder="Filter by name or skill..." value="${esc(gearState.q)}"></div>
     <div class="count" id="gcount"></div><div class="items" id="glist"></div>`;
 }
-function renderGearList() {
-  const list = document.getElementById('glist');
-  if (!list) return;
+function gearFiltered() {
   const q = gearState.q.trim().toLowerCase();
-  const out = DATA.gear.filter(g => g.type !== 'armor'
+  return DATA.gear.filter(g => g.type !== 'armor'
     && (gearState.boss === 'all' || matBosses(g.recipe.mats).includes(gearState.boss))
     && (gearState.type === 'all' || g.type === gearState.type)
     && (!q || (g.name + ' ' + g.skill + ' ' + g.lines.map(l => l[1]).join(' ')).toLowerCase().includes(q)));
+}
+function renderGearList() {
+  const list = document.getElementById('glist');
+  if (!list) return;
+  const out = gearFiltered();
   document.getElementById('gcount').textContent = out.length + (out.length === 1 ? ' item' : ' items');
   list.innerHTML = out.length ? out.map(itemCard).join('') : '<div class="empty">Nothing matches those filters.</div>';
 }
+
+/* ----- previous / next through the list the player was browsing (wraps around) */
+function pager(seq, cur, href) {
+  const i = seq.indexOf(cur), n = seq.length;
+  if (i < 0 || n < 2) return '';
+  const prev = seq[(i - 1 + n) % n], next = seq[(i + 1) % n];
+  return `<nav class="pager" aria-label="Browse">
+    <a class="pbtn" data-pg="prev" href="${href(prev)}" title="Previous: ${esc(prev.name)} (← key)">‹ <span>${esc(prev.name)}</span></a>
+    <span class="pc">${i + 1} / ${n}</span>
+    <a class="pbtn" data-pg="next" href="${href(next)}" title="Next: ${esc(next.name)} (→ key)"><span>${esc(next.name)}</span> ›</a></nav>`;
+}
+/* weapons follow the gear list's current filters (all weapons if this one is filtered out); armor goes set by set */
+function gearSeq(g) {
+  if (g.type === 'armor') {
+    const inSets = DATA.sets.flatMap(s => s.pieces).map(pid => GEAR[pid]).filter(Boolean);
+    return [...new Set([...inSets, ...DATA.gear.filter(x => x.type === 'armor')])];
+  }
+  const filtered = gearFiltered();
+  return filtered.includes(g) ? filtered : DATA.gear.filter(x => x.type !== 'armor');
+}
+function elySeq(e) { const f = elyFiltered(); return f.includes(e) ? f : DATA.elytra; }
 
 /* ----- one gear item */
 function pageItem(id) {
@@ -1136,7 +1168,7 @@ function pageItem(id) {
     : g.type === 'ranged' ? 'Movement Speed while held, scaling up to +20% at +12.'
     : g.type === 'armor' ? '+0.1 Armor per Refine level on this piece (+1.2 at +12).'
     : 'No stat bonus for tools.';
-  return `<div class="crumbs"><a href="${g.type === 'armor' ? '#/sets' : '#/gear'}">${g.type === 'armor' ? 'Armor Sets' : 'Weapons &amp; Tools'}</a> / ${set ? `<a href="#/set/${slug(set.name)}">${esc(set.name)} Set</a> / ` : ''}${esc(g.name)}</div>
+  return `<div class="topbar"><div class="crumbs"><a href="${g.type === 'armor' ? '#/sets' : '#/gear'}">${g.type === 'armor' ? 'Armor Sets' : 'Weapons &amp; Tools'}</a> / ${set ? `<a href="#/set/${slug(set.name)}">${esc(set.name)} Set</a> / ` : ''}${esc(g.name)}</div>${pager(gearSeq(g), g, x => '#/item/' + x.id)}</div>
   <div class="ipage">
     <div>
       <div class="panel showcase"><img class="px" src="${gearImg(g)}" alt="${esc(g.name)}">
@@ -1224,10 +1256,13 @@ function pageElytra() {
     </div>
     <div class="count" id="ecount"></div><div class="items" id="elist"></div>`;
 }
+function elyFiltered() {
+  return DATA.elytra.filter(e => (elyState.tier === 'all' || String(e.tier) === elyState.tier) && (elyState.arch === 'all' || e.arch === elyState.arch));
+}
 function renderElyList() {
   const list = document.getElementById('elist');
   if (!list) return;
-  const out = DATA.elytra.filter(e => (elyState.tier === 'all' || String(e.tier) === elyState.tier) && (elyState.arch === 'all' || e.arch === elyState.arch));
+  const out = elyFiltered();
   document.getElementById('ecount').textContent = out.length + ' skins';
   list.innerHTML = out.map(elyCard).join('');
 }
@@ -1235,7 +1270,7 @@ function pageWings(id) {
   const e = ELY[id];
   if (!e) return notFound();
   const b = BOSS[e.boss];
-  return `<div class="crumbs"><a href="#/elytra">Elytra Skins</a> / ${esc(e.name)}</div>
+  return `<div class="topbar"><div class="crumbs"><a href="#/elytra">Elytra Skins</a> / ${esc(e.name)}</div>${pager(elySeq(e), e, x => '#/wings/' + x.id)}</div>
   <div class="ipage">
     <div class="panel showcase"><img class="px" src="${e.img}" alt="${esc(e.name)}">
       <h1 style="font-size:28px;margin-top:10px">${esc(e.name)}</h1>
@@ -1556,6 +1591,12 @@ document.addEventListener('click', e => { if (!e.target.closest('.search')) resE
 document.addEventListener('keydown', e => {
   if (e.key === '/' && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); qEl.focus(); }
   if (e.key === 'Escape') { document.getElementById('lb').classList.remove('open'); dlKeyEscape(); }
+  if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey
+      && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)
+      && !document.getElementById('lb').classList.contains('open') && !dlEl.classList.contains('open')) {
+    const link = app.querySelector(`[data-pg="${e.key === 'ArrowLeft' ? 'prev' : 'next'}"]`);
+    if (link) { e.preventDefault(); location.hash = link.getAttribute('href'); }
+  }
 });
 
 /* ===================================================================== router */
