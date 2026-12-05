@@ -332,6 +332,7 @@ a.mat:hover { border-color: var(--bc); color: var(--text); }
 .toc { position: sticky; top: 86px; display: flex; flex-direction: column; gap: 2px; }
 .toc a { color: var(--muted); font-size: 14px; padding: 6px 12px; border-left: 2px solid var(--line); }
 .toc a:hover { color: var(--text); border-color: var(--accent); }
+.toc a.toc-admin { margin-top: 14px; color: var(--accent); }
 .gsec { scroll-margin-top: 90px; margin-bottom: 18px; }
 .gsec h2 { margin-top: 10px; }
 .steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
@@ -1283,7 +1284,7 @@ const GUIDE = [
     </div>
     <h3 style="margin:22px 0 12px">Commands</h3>
     <div class="cmds">
-      ${[['/af', 'Opens the Apexforge menu: every feature in one place.'], ['/af guide', 'The step-by-step guide, in game.'], ['/af wiki', 'The item encyclopedia, in game.'], ['/af bosses', 'Every boss, its summon recipe and its drops.'], ['/af craft', 'Craft gear and elytra skins.'], ['/af forge', 'The Combine Forge: sockets, stones, repair, refine.'], ['/af stats', 'Your live stats, with caps and warnings.'], ['/af elytra', 'Your elytra and rocket loadout.'], ['/af pack', 'Choose how custom items look: on if you have the resource pack, off for the vanilla look, auto to let the server decide.'], ['/af help', 'Lists every command.']].map(([c, d]) => `<div class="panel cmd"><code>${c}</code><span>${d}</span></div>`).join('')}
+      ${[['/af', 'Opens the Apexforge menu: every feature in one place.'], ['/af guide', 'The step-by-step guide, in game.'], ['/af wiki', 'The item encyclopedia, in game.'], ['/af bosses', 'Every boss, its summon recipe and its drops.'], ['/af spawns', 'Every boss spawn point on the server: its world, coordinates, boss and when the next one appears.'],['/af craft', 'Craft gear and elytra skins.'], ['/af forge', 'The Combine Forge: sockets, stones, repair, refine.'], ['/af stats', 'Your live stats, with caps and warnings.'], ['/af elytra', 'Your elytra and rocket loadout.'], ['/af pack', 'Choose how custom items look: on if you have the resource pack, off for the vanilla look, auto to let the server decide.'], ['/af help', 'Lists every command.']].map(([c, d]) => `<div class="panel cmd"><code>${c}</code><span>${d}</span></div>`).join('')}
     </div>`],
   ['summoning', 'Summoning a boss', () => `
     <div class="steps">
@@ -1307,6 +1308,7 @@ const GUIDE = [
       <div class="panel step"><b>Always there</b><p>These bosses never despawn. Their class is rolled from the odds set for that spot.</p></div>
       <div class="panel step"><b>Leashed</b><p>If one strays more than 64 blocks from its spot, it gives up and walks home.</p></div>
       <div class="panel step"><b>Respawn</b><p>After one is killed, a new one appears there 30 minutes later.</p></div>
+      <div class="panel step"><b>Finding them</b><p><code>/af spawns</code> lists every spawn point with its world and coordinates, which boss lives there, its class odds, and whether a boss is there now or when the next one appears. The points in your world come first, nearest first.</p></div>
     </div>
     <p class="note">Running a server? <a href="#/admin">Here's how to set up a boss spawn area.</a></p>`],
   ['fighting', 'Fighting and loot', () => `
@@ -1355,7 +1357,7 @@ function pageGuide(section) {
   setTimeout(() => { const el = section && document.getElementById('g-' + section); if (el) el.scrollIntoView(); }, 30);
   return `<div class="page-head"><div class="eyebrow">Player guide</div><h1>How Apexforge works</h1>
     <p class="lead">From your first summon to a +12 weapon. In game, <code>/af guide</code> has the same steps.</p></div>
-    <div class="guide"><nav class="toc">${GUIDE.map(([id, t]) => `<a href="#/guide/${id}">${esc(t)}</a>`).join('')}</nav>
+    <div class="guide"><nav class="toc">${GUIDE.map(([id, t]) => `<a href="#/guide/${id}">${esc(t)}</a>`).join('')}<a class="toc-admin" href="#/admin">Admin guide</a></nav>
     <div>${GUIDE.map(([id, t, f]) => `<section class="gsec" id="g-${id}"><h2>${esc(t)}</h2>${f()}</section>`).join('')}</div></div>`;
 }
 
@@ -1365,7 +1367,7 @@ const ADMIN_GUIDE = [
   ['overview', 'What a spawn area is', () => `
     <p class="note" style="margin-top:0">A spawn area is a point you place in the world. One boss lives there at a time, with no summon item needed. Players find it, fight it, and a new one appears there after a cooldown. You choose which boss it holds (or a random one each time) and the odds for each class, D to S.</p>
     <div class="steps">
-      <div class="panel step"><b>Who can set them up</b><p>Anyone with the <code>apexforge.admin</code> permission. Server operators have it by default.</p></div>
+      <div class="panel step"><b>Who can set them up</b><p>Anyone with the <code>apexforge.admin</code> permission. Server operators have it by default. You can also let a player set up spawn points and do nothing else: see <a href="#/admin/setters">Letting a player set up spawn points</a>.</p></div>
       <div class="panel step"><b>Two ways to do it</b><p>The admin panel (<code>/af admin</code>) does everything with buttons and sliders. The <code>/af admin spawn</code> commands do the same from chat.</p></div>
       <div class="panel step"><b>Any world</b><p>Points work in the Overworld, the Nether, the End and any other loaded world.</p></div>
     </div>`],
@@ -1423,7 +1425,21 @@ const ADMIN_GUIDE = [
       ['/af admin spawn remove [id]', 'Deletes the point and its boss (no loot).'],
       ['/af admin spawn cooldown &lt;minutes&gt;', 'Sets the wait after a kill for every point. With no number, shows the current value.'],
     ])}
-    <p class="note">Leave out the id and the command uses the nearest point within 100 blocks of you. The state in the list reads <i>alive</i> (with class and health), <i>next in N min</i>, <i>waiting for a player nearby</i> or <i>chunk unloaded</i>.</p>`],
+    <p class="note">Leave out the id and the command uses the nearest point within 100 blocks of you. The state in the list reads <i>alive</i> (with class and health), <i>next in N min</i>, <i>waiting for a player nearby</i> or <i>chunk unloaded</i>.</p>
+    <p class="note">Players see every point too, without the admin tools: <code>/af spawns</code> (or <b style="color:var(--text)">Boss spawn points</b> in the <code>/af</code> menu) lists each point's world, coordinates, boss, class odds and whether a boss is there now. It has no teleport; players travel there themselves.</p>`],
+  ['setters', 'Letting a player set up spawn points', () => `
+    <p class="note" style="margin-top:0">You can let a trusted player set up boss spawn points without making them an operator. They get the spawn-point tools and nothing else. It works the moment you grant it, with no restart.</p>
+    ${cmdRows([
+      ['/af admin spawnsetter add &lt;player&gt;', 'Lets the player set up spawn points. Works at once, even if they are online; they get a message.'],
+      ['/af admin spawnsetter remove &lt;player&gt;', 'Takes it away again, at once.'],
+      ['/af admin spawnsetter list', 'Everyone who has it, and whether they are online.'],
+    ])}
+    <div class="steps" style="margin-top:14px">
+      <div class="panel step"><b>What they can do</b><p>Add points, list them, teleport to a point, use Spawn now, change a point's class odds or boss, and remove points. They use the same <code>/af admin</code> panel (it opens straight to the spawn point list) and the same <code>/af admin spawn</code> commands.</p></div>
+      <div class="panel step"><b>What they can't do</b><p>Everything else: summoning or removing bosses outside spawn points, recipes, giving items, reloads, and the spawn cooldown (it's shared by every point, so only admins change it).</p></div>
+      <div class="panel step"><b>Where it's saved</b><p>The list is kept in <code>plugins/Apexforge/spawn_setters.yml</code> and survives restarts. Change it with the commands above, not by hand.</p></div>
+      <div class="panel step"><b>With a permissions plugin</b><p>You can grant the <code>apexforge.spawnpoints</code> permission instead (for example with LuckPerms). It does the same thing and also needs no restart. Operators and anyone with <code>apexforge.admin</code> already have it.</p></div>
+    </div>`],
   ['file', 'The spawn_points.yml file', () => `
     <p class="note" style="margin-top:0">Points are stored in <code>plugins/Apexforge/spawn_points.yml</code>, along with <code>cooldown-minutes</code>. The plugin writes this file itself, so make changes in game. If you do edit it by hand, run <code>/af admin reload</code> afterwards. A point deleted from the file leaves its boss in the world, no longer tied to anything: remove that boss with <code>/af admin boss remove</code> while standing near it.</p>`],
   ['trouble', 'Troubleshooting', () => `
