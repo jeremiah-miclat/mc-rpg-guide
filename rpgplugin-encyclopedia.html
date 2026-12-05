@@ -1283,7 +1283,7 @@ const GUIDE = [
     </div>
     <h3 style="margin:22px 0 12px">Commands</h3>
     <div class="cmds">
-      ${[['/af', 'Opens the Apexforge menu: every feature in one place.'], ['/af guide', 'The step-by-step guide, in game.'], ['/af wiki', 'The item encyclopedia, in game.'], ['/af bosses', 'Every boss, its summon recipe and its drops.'], ['/af craft', 'Craft gear and elytra skins.'], ['/af forge', 'The Combine Forge: sockets, stones, repair, refine.'], ['/af stats', 'Your live stats, with caps and warnings.'], ['/af elytra', 'Your elytra and rocket loadout.'], ['/af help', 'Lists every command.']].map(([c, d]) => `<div class="panel cmd"><code>${c}</code><span>${d}</span></div>`).join('')}
+      ${[['/af', 'Opens the Apexforge menu: every feature in one place.'], ['/af guide', 'The step-by-step guide, in game.'], ['/af wiki', 'The item encyclopedia, in game.'], ['/af bosses', 'Every boss, its summon recipe and its drops.'], ['/af craft', 'Craft gear and elytra skins.'], ['/af forge', 'The Combine Forge: sockets, stones, repair, refine.'], ['/af stats', 'Your live stats, with caps and warnings.'], ['/af elytra', 'Your elytra and rocket loadout.'], ['/af pack', 'Choose how custom items look: on if you have the resource pack, off for the vanilla look, auto to let the server decide.'], ['/af help', 'Lists every command.']].map(([c, d]) => `<div class="panel cmd"><code>${c}</code><span>${d}</span></div>`).join('')}
     </div>`],
   ['summoning', 'Summoning a boss', () => `
     <div class="steps">
@@ -1601,7 +1601,7 @@ function renderDl() {
     <div class="dlf"><span class="ic">${ICON_PACK}</span><span class="fi"><b>Resource pack</b><span>${esc(r.pack.file)} · ${esc(r.pack.size)}</span></span><a class="btn ghost" href="downloads/${esc(r.pack.file)}" download>${ICON_DOWN}Download</a></div>
     <ul class="dlnotes">
       <li>Needs a ${esc(PLATFORMS[r.platform])} ${esc(r.mc)} server running Java ${r.java} or newer. Put the plugin jar in the server's <code>plugins</code> folder and restart.</li>
-      <li>The plugin does not send the resource pack. Host the zip somewhere players can reach and set it in <code>server.properties</code> as <code>resource-pack</code>, or have players drop it into their own <code>resourcepacks</code> folder. Its <code>resource-pack-sha1</code> is <code class="sha">${esc(r.pack.sha1)}</code>.</li>
+      <li>The plugin does not send the resource pack. Host the zip somewhere players can reach and set it in <code>server.properties</code> as <code>resource-pack</code>, send it with a plugin such as ForcePack, or have players drop it into their own <code>resourcepacks</code> folder. Players the server sends the pack to see custom items as plain vanilla items until it loads; anyone can pick their look with <code>/af pack</code>. Its <code>resource-pack-sha1</code> is <code class="sha">${esc(r.pack.sha1)}</code>.</li>
       <li>Players without the pack still see every custom item as its plain vanilla version.</li>
       <li>To give bosses fixed homes in your world, see <a href="#/admin" data-dlclose>Setting up boss spawn areas</a>.</li>
     </ul>`;
