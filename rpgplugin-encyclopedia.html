@@ -1362,7 +1362,7 @@ const GUIDE = [
     </div>
     <h3 style="margin:22px 0 12px">Commands</h3>
     <div class="cmds">
-      ${[['/af', 'Opens the Apexforge menu: every feature in one place.'], ['/af guide', 'The step-by-step guide, in game.'], ['/af wiki', 'The item encyclopedia, in game.'], ['/af bosses', 'Every boss, its summon recipe and its drops.'], ['/af spawns', 'Every boss spawn point on the server: its world, coordinates, boss and when the next one appears.'],['/af craft', 'Craft gear and elytra skins.'], ['/af forge', 'The Combine Forge: sockets, stones, repair, refine.'], ['/af stats', 'Your live stats, with caps and warnings.'], ['/af elytra', 'Your elytra and rocket loadout.'], ['/af pack', 'Choose how custom items look: on if you have the resource pack, off for the vanilla look, auto to let the server decide.'], ['/af help', 'Lists every command.']].map(([c, d]) => `<div class="panel cmd"><code>${c}</code><span>${d}</span></div>`).join('')}
+      ${[['/af', 'Opens the Apexforge menu: every feature in one place.'], ['/af guide', 'The step-by-step guide, in game.'], ['/af wiki', 'The item encyclopedia, in game.'], ['/af bosses', 'Every boss, its summon recipe and its drops.'], ['/af spawns', 'Every boss spawn point on the server: its world, coordinates, boss and when the next one appears.'],['/af craft', 'Craft gear and elytra skins.'], ['/af forge', 'The Combine Forge: sockets, stones, repair, refine.'], ['/af stats', 'Your live stats, with caps and warnings.'], ['/af elytra', 'Your elytra and rocket loadout.'], ['/af pack', 'Choose how custom items look: on if you have the resource pack, off for the vanilla look, auto to let the server decide.'], ['/af website', 'Sends a link to this site.'], ['/af help', 'Lists every command.']].map(([c, d]) => `<div class="panel cmd"><code>${c}</code><span>${d}</span></div>`).join('')}
     </div>`],
   ['summoning', 'Summoning a boss', () => `
     <div class="steps">
@@ -1400,11 +1400,22 @@ const GUIDE = [
     </div>`],
   ['crafting', 'Crafting gear', () => `
     <div class="steps">
-      <div class="panel step"><b>1. Open /af craft</b><p>Browse every gear item, or pick Ready to Craft to see only what your materials already cover.</p></div>
+      <div class="panel step"><b>1. Open /af craft</b><p>Browse every gear item. Each recipe lists the bosses to hunt for its materials, and ticks the ones you already have.</p></div>
+      <div class="panel step"><b>What Can I Craft?</b><p>Lists every recipe that uses a boss material you have, even just one. Items you can craft right now come first, then the ones whose boss materials you have all of. Elytra skins are included.</p></div>
+      <div class="panel step"><b>By boss</b><p>Pick a boss to see every recipe its materials are used in. Each boss button shows which of its materials you have.</p></div>
       <div class="panel step"><b>2. Gather the parts</b><p>Weapons and armor need the plain netherite item, a World Boss Heartstone, two boss materials and one to three ore items.</p></div>
       <div class="panel step"><b>3. Craft it</b><p>Pick an item and place its ingredients. The netherite item's enchantments carry over.</p></div>
       <div class="panel step"><b>Tools and elytra</b><p>Tools need the netherite tool and one material. Elytra skins need a plain elytra and materials from 2 or 4 bosses.</p></div>
     </div>`],
+  ['helpdesk', 'Free starter gear', () => `
+    <div class="steps">
+      <div class="panel step"><b>The Guild Help Desk</b><p>Look for Mirelle, the guild receptionist, behind her desk with a <b style="color:var(--text);display:inline">FREE EQUIPS HERE</b> sign on each side. Right-click her or her desk.</p></div>
+      <div class="panel step"><b>Pick your gear</b><p>Choose 1 boss weapon and 1 boss armor set (all four pieces). Each player can do this once.</p></div>
+      <div class="panel step"><b>It's a loan</b><p>The gear lasts 1 day of real time, counting while you're offline too (servers can change this). The desk and each item's tooltip show when it goes back.</p></div>
+      <div class="panel step"><b>Bound to you</b><p>Loan gear can't be dropped, stored, traded, put in frames or bundles, or used in the Combine Forge or an anvil. It stays with you when you die.</p></div>
+      <div class="panel step"><b>Then craft your own</b><p>Hunt bosses for their materials and craft gear that's yours for good with <code>/af craft</code>.</p></div>
+    </div>
+    <p class="note">Running a server? Place a desk where you stand with <code>/af admin helpdesk place</code> (she faces the way you face, with the counter in front of you). <code>/af admin helpdesk</code> lists the rest: <code>remove</code>, <code>list</code>, <code>duration &lt;time&gt;</code> (e.g. <code>1d</code>, <code>12h</code>), <code>skin &lt;player&gt;</code> and <code>reset &lt;player&gt;</code>. The time is also <code>loan-hours</code> in <code>plugins/Apexforge/helpdesk.yml</code>.</p>`],
   ['forge', 'Combine Forge', () => `
     <div class="steps">
       <div class="panel step"><b>Socket a Stone</b><p>Put a loose Enchantment Stone into an open socket on your gear. Always works.</p></div>
@@ -1667,6 +1678,24 @@ document.getElementById('lb').addEventListener('click', () => document.getElemen
 // `admin` lines are upgrade notes for server owners.
 const PLATFORMS = { paper: 'Paper' };
 const RELEASES = [
+  { platform: 'paper', mc: '26.3', name: 'Release 1.0.3', ver: '1.0.3', date: '2026-12-06', java: 25,
+    jar: { file: 'Apexforge-1.0.3-mc26.3.jar', size: '5.9 MB' },
+    pack: { file: 'Apexforge-ResourcePack-1.0.0-mc26.3.zip', size: '3.8 MB', sha1: '843824ff5cda223e11065968fce55fc9ffb17827' },
+    summary: 'Free starter gear from the Guild Help Desk, and a crafting menu that shows which bosses to hunt.',
+    notes: [
+      'New: the Guild Help Desk. Mirelle, the guild receptionist, lends each new player one boss weapon and one boss armor set for 1 day. Right-click her or her desk. Once per player; the gear is bound to you and goes back to the guild when its time is up.',
+      'Every recipe in /af craft shows which bosses drop its materials, and which of those materials you already have.',
+      'What Can I Craft? (it was Ready to Craft) lists every recipe that uses a boss material you have, even just one, with what you can craft right now first. Elytra skins are included now.',
+      'New in /af craft: pick a boss to see every recipe its materials are used in.',
+      'New command: /af website sends a link to this site. The /af menu has a Website button too.',
+    ],
+    admin: [
+      'Replace the plugin jar and restart. The resource pack is the same as 1.0.0, so players don\'t need a new one.',
+      'Place a help desk with /af admin helpdesk place. She stands where you stand, facing the way you face, behind a small counter of vanilla blocks built in front of you. /af admin helpdesk remove takes it away and puts back what was there.',
+      'Set how long the free gear lasts with /af admin helpdesk duration <time> (1d, 12h, 90m) or loan-hours in helpdesk.yml. It defaults to 1 day.',
+      'She wears Minecraft\'s built-in Alex skin. /af admin helpdesk skin <player> gives her the skin of any Minecraft account instead.',
+      'Bedrock players see and use the counter, sign and labels (they are vanilla blocks and name tags). Whether they see Mirelle herself depends on your Geyser version.',
+    ] },
   { platform: 'paper', mc: '26.3', name: 'Release 1.0.2', ver: '1.0.2', date: '2026-12-06', java: 25,
     jar: { file: 'Apexforge-1.0.2-mc26.3.jar', size: '5.9 MB' },
     pack: { file: 'Apexforge-ResourcePack-1.0.0-mc26.3.zip', size: '3.8 MB', sha1: '843824ff5cda223e11065968fce55fc9ffb17827' },
