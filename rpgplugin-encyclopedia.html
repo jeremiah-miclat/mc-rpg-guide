@@ -1303,8 +1303,8 @@ function pageStones() {
     <p class="note">Every boss drops Enchantment Stones for a random stat. Higher classes drop higher levels: D Lv 1, C Lv 1-2, B Lv 2-3, A Lv 3-4, S Lv 4-5. Grow a stone in the Combine Forge with Level a Stone.</p>
 
     <h2>Socket Stones</h2>
-    <div class="cards3">${[1, 2, 3, 4, 5].map(t => { const c = CLASSES[t - 1]; return `<div class="panel mat" style="--bc:${c.color}"><span class="ic"><img class="px" src="${itemImg('socket_stone_tier_' + t)}" alt=""></span><span><b>Tier ${ROMAN[t]} Socket Stone</b><p>Unlocks socket slot ${t} on a crafted gear item.</p><span class="mt">Drops from class <span class="cls" style="color:${c.color};padding:1px 5px;font-size:11px">${c.c}</span> bosses · ${c.sock[0]}% per player</span></span></div>`; }).join('')}</div>
-    <p class="note">Sockets open in order: a Tier N stone opens socket N, so a piece with 2 sockets needs a Tier III stone next. Use Socket Unlock in the Combine Forge.</p>
+    <div class="cards3">${[1, 2, 3, 4, 5].map(t => { const c = CLASSES[t - 1]; return `<div class="panel mat" style="--bc:${c.color}"><span class="ic"><img class="px" src="${itemImg('socket_stone_tier_' + t)}" alt=""></span><span><b>Tier ${ROMAN[t]} Socket Stone</b><p>Unlocks socket slot ${t} on a crafted gear item. ${60 - t * 10}% chance to work.</p><span class="mt">Drops from class <span class="cls" style="color:${c.color};padding:1px 5px;font-size:11px">${c.c}</span> bosses · ${c.sock[0]}% per player</span></span></div>`; }).join('')}</div>
+    <p class="note">Sockets open in order: a Tier N stone opens socket N, so a piece with 2 sockets needs a Tier III stone next. Use Socket Unlock in the Combine Forge. It works 50% of the time with a Tier I stone, 40% with Tier II, 30% with Tier III, 20% with Tier IV and 10% with Tier V. The stone is used up either way.</p>
 
     <h2>World Boss Heartstone</h2>
     <div class="panel mat" style="--bc:#ffd700"><span class="ic"><img class="px" src="${itemImg('gear_core_item')}" alt=""></span><span><b>World Boss Heartstone</b><p>A crystallized fragment of a World Boss's essence.</p>
@@ -1419,7 +1419,7 @@ const GUIDE = [
   ['forge', 'Combine Forge', () => `
     <div class="steps">
       <div class="panel step"><b>Socket a Stone</b><p>Put a loose Enchantment Stone into an open socket on your gear. Always works.</p></div>
-      <div class="panel step"><b>Socket Unlock</b><p>Feed a Socket Stone of the right tier to give your gear one more socket. Always works.</p></div>
+      <div class="panel step"><b>Socket Unlock</b><p>Feed a Socket Stone of the right tier to give your gear one more socket. Tier I works 50% of the time, down to 10% for Tier V. The stone is used up either way.</p></div>
       <div class="panel step"><b>Level a Stone</b><p>Feed a stone of the same stat to grow a loose stone: 50% chance per level of the donor.</p></div>
       <div class="panel step"><b>Remove Stone</b><p>Take a socketed stone back out, for 64 Glowstone Dust, 64 Redstone and 10 Blaze Rods.</p></div>
       <div class="panel step"><b>Repair</b><p>Fix broken gear with 1 of its own crafting materials. Broken gear gives no stone stats until repaired.</p></div>
@@ -1678,6 +1678,16 @@ document.getElementById('lb').addEventListener('click', () => document.getElemen
 // `admin` lines are upgrade notes for server owners.
 const PLATFORMS = { paper: 'Paper' };
 const RELEASES = [
+  { platform: 'paper', mc: '26.3', name: 'Release 1.0.4', ver: '1.0.4', date: '2026-12-06', java: 25,
+    jar: { file: 'Apexforge-1.0.4-mc26.3.jar', size: '5.9 MB' },
+    pack: { file: 'Apexforge-ResourcePack-1.0.0-mc26.3.zip', size: '3.8 MB', sha1: '843824ff5cda223e11065968fce55fc9ffb17827' },
+    summary: 'Socket Stones can fail now.',
+    notes: [
+      'Socket Unlock in the Combine Forge can fail. A Tier I Socket Stone works 50% of the time, Tier II 40%, Tier III 30%, Tier IV 20% and Tier V 10%. The stone is used up whether it works or not.',
+    ],
+    admin: [
+      'Replace the plugin jar and restart. The resource pack is the same as 1.0.0, so players don\'t need a new one.',
+    ] },
   { platform: 'paper', mc: '26.3', name: 'Release 1.0.3', ver: '1.0.3', date: '2026-12-06', java: 25,
     jar: { file: 'Apexforge-1.0.3-mc26.3.jar', size: '5.9 MB' },
     pack: { file: 'Apexforge-ResourcePack-1.0.0-mc26.3.zip', size: '3.8 MB', sha1: '843824ff5cda223e11065968fce55fc9ffb17827' },
