@@ -1407,15 +1407,16 @@ const GUIDE = [
       <div class="panel step"><b>3. Craft it</b><p>Pick an item and place its ingredients. The netherite item's enchantments carry over.</p></div>
       <div class="panel step"><b>Tools and elytra</b><p>Tools need the netherite tool and one material. Elytra skins need a plain elytra and materials from 2 or 4 bosses.</p></div>
     </div>`],
-  ['helpdesk', 'Free starter gear', () => `
+  ['helpdesk', 'Free trial & rentals', () => `
     <div class="steps">
-      <div class="panel step"><b>The Guild Help Desk</b><p>Look for Mirelle, the guild receptionist, behind her desk with a <b style="color:var(--text);display:inline">FREE EQUIPS HERE</b> sign on each side. Right-click her or her desk.</p></div>
-      <div class="panel step"><b>Pick your gear</b><p>Choose 1 boss weapon and 1 boss armor set (all four pieces). Each player can do this once.</p></div>
-      <div class="panel step"><b>It's a loan</b><p>The gear lasts 1 day of real time, counting while you're offline too (servers can change this). The desk and each item's tooltip show when it goes back.</p></div>
-      <div class="panel step"><b>Bound to you</b><p>Loan gear can't be dropped, stored, traded, put in frames or bundles, or used in the Combine Forge or an anvil. It stays with you when you die.</p></div>
+      <div class="panel step"><b>The Guild Help Desk</b><p>Look for Mirelle, the guild receptionist, behind her desk with a <b style="color:var(--text);display:inline">FREE TRIAL + RENTALS</b> sign on each side. Right-click her or her desk.</p></div>
+      <div class="panel step"><b>Free trial</b><p>Pick 1 boss weapon and 1 boss armor set (all four pieces) and use them free for 1 hour. Each player gets one free trial. Some servers also give one every day or every week, and can change how long it lasts.</p></div>
+      <div class="panel step"><b>Rent gear</b><p>Rent a boss sword, axe, bow or crossbow for 1 Diamond, a full armor set for 4 Diamonds, or an elytra skin for 3 Diamonds. Rentals last 10 minutes, and you can rent as often as you like. Servers can change the prices and times; the desk shows the current ones.</p></div>
+      <div class="panel step"><b>It goes back</b><p>Time counts while you're offline too. The desk and each item's tooltip show when it returns to the guild.</p></div>
+      <div class="panel step"><b>Bound to you</b><p>Guild gear can't be dropped, stored, traded, put in frames, bundles or your elytra loadout, or used in the Combine Forge or an anvil. It stays with you when you die.</p></div>
       <div class="panel step"><b>Then craft your own</b><p>Hunt bosses for their materials and craft gear that's yours for good with <code>/af craft</code>.</p></div>
     </div>
-    <p class="note">Running a server? Place a desk where you stand with <code>/af admin helpdesk place</code> (she faces the way you face, with the counter in front of you). <code>/af admin helpdesk</code> lists the rest: <code>remove</code>, <code>list</code>, <code>duration &lt;time&gt;</code> (e.g. <code>1d</code>, <code>12h</code>), <code>skin &lt;player&gt;</code> and <code>reset &lt;player&gt;</code>. The time is also <code>loan-hours</code> in <code>plugins/Apexforge/helpdesk.yml</code>.</p>`],
+    <p class="note">Running a server? Place a desk where you stand with <code>/af admin helpdesk place</code> (she faces the way you face, with the counter in front of you). <code>/af admin helpdesk</code> lists the rest: <code>remove</code>, <code>list</code>, <code>trial &lt;once|daily|weekly&gt; &lt;on|off&gt;</code>, <code>rentals &lt;on|off&gt;</code>, <code>duration &lt;what&gt; &lt;time&gt;</code> (e.g. <code>duration daily 2h</code>, <code>duration set 30m</code>; at least 1 minute), <code>price &lt;sword|axe|bow|set|elytra&gt; &lt;item:amount&gt;</code> (e.g. <code>price set diamond:4 emerald:2</code>), <code>skin &lt;player&gt;</code> and <code>reset &lt;player&gt;</code>. Everything is also in <code>plugins/Apexforge/helpdesk.yml</code>.</p>`],
   ['forge', 'Combine Forge', () => `
     <div class="steps">
       <div class="panel step"><b>Socket a Stone</b><p>Put a loose Enchantment Stone into an open socket on your gear. Always works.</p></div>
@@ -1678,6 +1679,22 @@ document.getElementById('lb').addEventListener('click', () => document.getElemen
 // `admin` lines are upgrade notes for server owners.
 const PLATFORMS = { paper: 'Paper' };
 const RELEASES = [
+  { platform: 'paper', mc: '26.3', name: 'Release 1.0.5', ver: '1.0.5', date: '2026-12-07', java: 25,
+    jar: { file: 'Apexforge-1.0.5-mc26.3.jar', size: '5.9 MB' },
+    pack: { file: 'Apexforge-ResourcePack-1.0.0-mc26.3.zip', size: '3.8 MB', sha1: '843824ff5cda223e11065968fce55fc9ffb17827' },
+    summary: 'Rent boss gear at the Guild Help Desk, and a free trial instead of a free day.',
+    notes: [
+      'New: rent boss gear at the Guild Help Desk. A sword, axe, bow or crossbow costs 1 Diamond, a full armor set 4 Diamonds and an elytra skin 3 Diamonds. Rentals last 10 minutes and you can rent as often as you like.',
+      'The free gear is now a free trial: 1 boss weapon and 1 boss armor set for 1 hour, once per player. It used to last 1 day.',
+      'Guild gear can\'t go into your elytra loadout with the sneak + rocket swap any more.',
+    ],
+    admin: [
+      'Replace the plugin jar and restart. The resource pack is the same as 1.0.0, so players don\'t need a new one.',
+      'helpdesk.yml has new settings and loan-hours is gone. An old helpdesk.yml keeps working with the defaults below. To see every new setting with its notes, delete plugins/Apexforge/helpdesk.yml and restart, then copy your name, title and skin back in.',
+      'Free trials: one-time (on, 1 hour), daily and weekly (both off, 1 hour each). Turn them on or off with /af admin helpdesk trial <once|daily|weekly> <on|off>.',
+      'Rentals: set each price with /af admin helpdesk price <sword|axe|bow|set|elytra> <item:amount> ... (any vanilla items) and each time with /af admin helpdesk duration <what> <time>. Turn rentals off with /af admin helpdesk rentals off. Every time can be as short as 1 minute.',
+      'Placed desks keep their old sign text. Remove and place a desk again to get the new FREE TRIAL + RENTALS labels and sign.',
+    ] },
   { platform: 'paper', mc: '26.3', name: 'Release 1.0.4', ver: '1.0.4', date: '2026-12-06', java: 25,
     jar: { file: 'Apexforge-1.0.4-mc26.3.jar', size: '5.9 MB' },
     pack: { file: 'Apexforge-ResourcePack-1.0.0-mc26.3.zip', size: '3.8 MB', sha1: '843824ff5cda223e11065968fce55fc9ffb17827' },
