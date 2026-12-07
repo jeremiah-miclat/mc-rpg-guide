@@ -395,6 +395,8 @@ a.mat:hover { border-color: var(--bc); color: var(--text); }
 .dlrel { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
 .dlrel b { font: 700 16px var(--display); letter-spacing: .04em; }
 .dlrel .chip.rel { color: #7be38f; border-color: rgba(123,227,143,.4); background: rgba(123,227,143,.08); }
+.dlrel .chip.beta { color: #ffc14d; border-color: rgba(255,193,77,.4); background: rgba(255,193,77,.08); }
+.dlbeta { margin-bottom: 12px; padding: 10px 13px; border: 1px solid rgba(255,193,77,.3); border-radius: 12px; background: rgba(255,193,77,.06); color: var(--dim); font-size: 13.5px; }
 .dlrel .date { margin-left: auto; color: var(--dim); font-size: 12px; }
 .dlf { display: flex; align-items: center; gap: 13px; padding: 13px 14px; border: 1px solid var(--line); border-radius: 12px; background: rgba(255,255,255,.025); }
 .dlf + .dlf { margin-top: 9px; }
@@ -954,7 +956,7 @@ function pageHome() {
     <div class="sub">The Codex</div>
     <p class="lead">Six bosses, each summoned from a cauldron or met at its lair. Beat them for materials, forge their gear, socket stones and refine it to +12. Every boss, item, skill, stat and recipe is in here.</p>
     <div class="cta"><a class="btn" href="#/bosses">Meet the bosses</a><button class="btn ghost" type="button" data-dl>Download</button><a class="btn ghost" href="#/guide">How it works</a></div>
-    <a class="whatsnew" href="#/changes"><span class="chip">v${esc(LATEST.ver)}</span>What's new: ${esc(LATEST.summary)}</a>
+    <a class="whatsnew" href="#/changes"><span class="chip">v${esc(LATEST.ver)}${LATEST.channel ? ' ' + esc(LATEST.channel) : ''}</span>What's new: ${esc(LATEST.summary)}</a>
     <div class="boss-row">${BOSSES.map(b => `
       <a class="boss-tile" style="--bc:${b.accent}" href="#/boss/${b.id}"><img src="${bossImg(b.id)}" alt="${esc(b.name)}"><span class="bt"><b>${esc(b.name)}</b><span>${esc(b.epithet)}</span></span></a>`).join('')}
     </div>
@@ -1318,7 +1320,7 @@ function pageChanges() {
   return `<div class="page-head"><div class="eyebrow">Releases</div><h1>What's new</h1>
     <p class="lead">What changed in each version of Apexforge, newest first. Get the files from <button class="linkish" type="button" data-dl>Download</button>.</p></div>
     ${list.map(r => `<div class="panel rel-card">
-      <div class="dlrel"><b>${esc(r.name)}</b><span class="chip">v${esc(r.ver)}</span><span class="chip">${esc(PLATFORMS[r.platform])} ${esc(r.mc)}</span><span class="date">${esc(r.date)}</span></div>
+      <div class="dlrel"><b>${esc(r.name)}</b>${chanChip(r)}<span class="chip">v${esc(r.ver)}</span><span class="chip">${esc(PLATFORMS[r.platform])} ${esc(r.mc)}</span><span class="date">${esc(r.date)}</span></div>
       <p>${esc(r.summary)}</p>
       ${r.notes.length ? `<h3>Changes</h3><ul>${r.notes.map(n => `<li>${noteHtml(n)}</li>`).join('')}</ul>` : ''}
       ${r.admin && r.admin.length ? `<h3>For server owners</h3><ul>${r.admin.map(n => `<li>${noteHtml(n)}</li>`).join('')}</ul>` : ''}
@@ -1679,100 +1681,19 @@ document.getElementById('lb').addEventListener('click', () => document.getElemen
 // `admin` lines are upgrade notes for server owners.
 const PLATFORMS = { paper: 'Paper' };
 const RELEASES = [
-  { platform: 'paper', mc: '26.3', name: 'Release 1.0.6', ver: '1.0.6', date: '2026-12-07', java: 25,
-    jar: { file: 'Apexforge-1.0.6-mc26.3.jar', size: '5.9 MB' },
-    pack: { file: 'Apexforge-ResourcePack-1.0.6-mc26.3.zip', size: '4.3 MB', sha1: '351dfb1876c3beba6f14254cd34a484f810059dc' },
-    summary: 'Every boss helmet is a 3D helmet now.',
-    notes: [
-      'All 14 boss helmets are 3D models when you wear them, each in its set\'s style: Aegis\'s visored knight helm with a glowing gem, Amberstone\'s stone helm with an amber crystal crest, Bastion\'s barred helm with a red plume, Dreadknight\'s pointed helm with a red eye slit and horns, Gilded Dread\'s gold-horned helm, Seraph\'s winged helm with a halo, Spectral Dread\'s horned helm, Wyrmscale\'s dragon helm, a fox mask for Trickster and hoods for the cloth sets.',
-      'In your inventory and in your hand, helmets keep their usual icons. Chestplates, leggings and boots look the same as before.',
-      'Helmets made before 1.0.6 keep the old flat look. A newly crafted helmet is 3D.',
-      'You need the 1.0.6 resource pack to see the new helmets. Without it, a boss helmet looks like a plain netherite helmet, as before.',
-    ],
-    admin: [
-      'Replace the plugin jar and restart.',
-      'New resource pack: send Apexforge-ResourcePack-1.0.6-mc26.3.zip instead of the 1.0.0 pack (server.properties resource-pack and resource-pack-sha1, or your resource pack plugin). Players who load it themselves need the new file too.',
-      'Helmets that already exist keep the flat armor look. Only helmets made from now on are 3D.',
-    ] },
-  { platform: 'paper', mc: '26.3', name: 'Release 1.0.5', ver: '1.0.5', date: '2026-12-07', java: 25,
-    jar: { file: 'Apexforge-1.0.5-mc26.3.jar', size: '5.9 MB' },
-    pack: { file: 'Apexforge-ResourcePack-1.0.0-mc26.3.zip', size: '3.8 MB', sha1: '843824ff5cda223e11065968fce55fc9ffb17827' },
-    summary: 'Rent boss gear at the Guild Help Desk, and a free trial instead of a free day.',
-    notes: [
-      'New: rent boss gear at the Guild Help Desk. A sword, axe, bow or crossbow costs 1 Diamond, a full armor set 4 Diamonds and an elytra skin 3 Diamonds. Rentals last 10 minutes and you can rent as often as you like.',
-      'The free gear is now a free trial: 1 boss weapon and 1 boss armor set for 1 hour, once per player. It used to last 1 day.',
-      'Guild gear can\'t go into your elytra loadout with the sneak + rocket swap any more.',
-    ],
-    admin: [
-      'Replace the plugin jar and restart. The resource pack is the same as 1.0.0, so players don\'t need a new one.',
-      'helpdesk.yml has new settings and loan-hours is gone. An old helpdesk.yml keeps working with the defaults below. To see every new setting with its notes, delete plugins/Apexforge/helpdesk.yml and restart, then copy your name, title and skin back in.',
-      'Free trials: one-time (on, 1 hour), daily and weekly (both off, 1 hour each). Turn them on or off with /af admin helpdesk trial <once|daily|weekly> <on|off>.',
-      'Rentals: set each price with /af admin helpdesk price <sword|axe|bow|set|elytra> <item:amount> ... (any vanilla items) and each time with /af admin helpdesk duration <what> <time>. Turn rentals off with /af admin helpdesk rentals off. Every time can be as short as 1 minute.',
-      'Placed desks keep their old sign text. Remove and place a desk again to get the new FREE TRIAL + RENTALS labels and sign.',
-    ] },
-  { platform: 'paper', mc: '26.3', name: 'Release 1.0.4', ver: '1.0.4', date: '2026-12-06', java: 25,
-    jar: { file: 'Apexforge-1.0.4-mc26.3.jar', size: '5.9 MB' },
-    pack: { file: 'Apexforge-ResourcePack-1.0.0-mc26.3.zip', size: '3.8 MB', sha1: '843824ff5cda223e11065968fce55fc9ffb17827' },
-    summary: 'Socket Stones can fail now.',
-    notes: [
-      'Socket Unlock in the Combine Forge can fail. A Tier I Socket Stone works 50% of the time, Tier II 40%, Tier III 30%, Tier IV 20% and Tier V 10%. The stone is used up whether it works or not.',
-    ],
-    admin: [
-      'Replace the plugin jar and restart. The resource pack is the same as 1.0.0, so players don\'t need a new one.',
-    ] },
-  { platform: 'paper', mc: '26.3', name: 'Release 1.0.3', ver: '1.0.3', date: '2026-12-06', java: 25,
-    jar: { file: 'Apexforge-1.0.3-mc26.3.jar', size: '5.9 MB' },
-    pack: { file: 'Apexforge-ResourcePack-1.0.0-mc26.3.zip', size: '3.8 MB', sha1: '843824ff5cda223e11065968fce55fc9ffb17827' },
-    summary: 'Free starter gear from the Guild Help Desk, and a crafting menu that shows which bosses to hunt.',
-    notes: [
-      'New: the Guild Help Desk. Mirelle, the guild receptionist, lends each new player one boss weapon and one boss armor set for 1 day. Right-click her or her desk. Once per player; the gear is bound to you and goes back to the guild when its time is up.',
-      'Every recipe in /af craft shows which bosses drop its materials, and which of those materials you already have.',
-      'What Can I Craft? (it was Ready to Craft) lists every recipe that uses a boss material you have, even just one, with what you can craft right now first. Elytra skins are included now.',
-      'New in /af craft: pick a boss to see every recipe its materials are used in.',
-      'New command: /af website sends a link to this site. The /af menu has a Website button too.',
-    ],
-    admin: [
-      'Replace the plugin jar and restart. The resource pack is the same as 1.0.0, so players don\'t need a new one.',
-      'Place a help desk with /af admin helpdesk place. She stands where you stand, facing the way you face, behind a small counter of vanilla blocks built in front of you. /af admin helpdesk remove takes it away and puts back what was there.',
-      'Set how long the free gear lasts with /af admin helpdesk duration <time> (1d, 12h, 90m) or loan-hours in helpdesk.yml. It defaults to 1 day.',
-      'She wears Minecraft\'s built-in Alex skin. /af admin helpdesk skin <player> gives her the skin of any Minecraft account instead.',
-      'Bedrock players see and use the counter, sign and labels (they are vanilla blocks and name tags). Whether they see Mirelle herself depends on your Geyser version.',
-    ] },
-  { platform: 'paper', mc: '26.3', name: 'Release 1.0.2', ver: '1.0.2', date: '2026-12-06', java: 25,
-    jar: { file: 'Apexforge-1.0.2-mc26.3.jar', size: '5.9 MB' },
-    pack: { file: 'Apexforge-ResourcePack-1.0.0-mc26.3.zip', size: '3.8 MB', sha1: '843824ff5cda223e11065968fce55fc9ffb17827' },
-    summary: 'Bosses that Bedrock players and players without the resource pack can see.',
-    notes: [
-      'Bedrock players (through Geyser) and players without the resource pack see each boss as a big vanilla mob that looks like it: a Blaze, Ravager, Piglin Brute, Evoker, Husk or Spider. Before, Bedrock players saw nothing and players without the pack saw a pile of purple-and-black cubes.',
-    ],
-    admin: [
-      'Replace the plugin jar and restart. The resource pack is the same as 1.0.0, so players don\'t need a new one.',
-      'Bedrock players are only recognised when Geyser-Spigot or Floodgate is installed on this server. With Geyser only on a proxy and no Floodgate here, they still see nothing.',
-      'Players without the pack get the lookalike mob when your server sent them the pack and it didn\'t load, or when they choose /af pack off. A player your server never sent a pack to sees the real model.',
-    ] },
-  { platform: 'paper', mc: '26.3', name: 'Release 1.0.1', ver: '1.0.1', date: '2026-12-05', java: 25,
-    jar: { file: 'Apexforge-1.0.1-mc26.3.jar', size: '5.9 MB' },
-    pack: { file: 'Apexforge-ResourcePack-1.0.0-mc26.3.zip', size: '3.8 MB', sha1: '843824ff5cda223e11065968fce55fc9ffb17827' },
-    summary: 'Boss fight fixes and a crafting fix.',
-    notes: [
-      'Arrows, tridents and every other projectile now damage bosses. They used to pass straight through.',
-      'Melee hits land anywhere on a boss\'s visible body: arms, head, Vesskar\'s blades. You no longer have to stand closer than the model looks to reach it.',
-      'Bosses at spawn points keep their health when you walk away and come back. They used to come back with almost no health, heal slowly, and enrage at the first hit.',
-      'A crafted Nightglass Axe keeps its Attack Damage and Attack Speed. It used to come out of /af craft with neither.',
-    ],
-    admin: [
-      'Replace the plugin jar and restart. The resource pack is the same as 1.0.0, so players don\'t need a new one.',
-      'A spawn point whose boss already came back with almost no health keeps it until that boss is killed. To reset it now, open /af admin, pick the point and use Spawn now.',
-      'A Nightglass Axe crafted before this update keeps its missing stats. Craft a new one.',
-    ] },
-  { platform: 'paper', mc: '26.3', name: 'Release 1', ver: '1.0.0', date: '2026-12-05', java: 25,
-    jar: { file: 'Apexforge-1.0.0-mc26.3.jar', size: '5.8 MB' },
-    pack: { file: 'Apexforge-ResourcePack-1.0.0-mc26.3.zip', size: '3.8 MB', sha1: '843824ff5cda223e11065968fce55fc9ffb17827' },
-    summary: 'The first release: six bosses, their gear, and the Combine Forge.',
+  { platform: 'paper', mc: '26.3', name: 'Beta 0.1.0', ver: '0.1.0', channel: 'Beta', date: '2026-12-07', java: 25,
+    jar: { file: 'Apexforge-0.1.0-mc26.3.jar', size: '5.9 MB' },
+    pack: { file: 'Apexforge-ResourcePack-0.1.0-mc26.3.zip', size: '4.3 MB', sha1: '121f48858554cbf8ef59f2694f8dd74c9d8bd1f0' },
+    summary: 'The first beta: six bosses, their gear, the Combine Forge and the Guild Help Desk.',
     notes: [] },
 ];
 /** Newest release (the one the home page and footer point to). */
 const LATEST = RELEASES[0];
+/** The Beta/Release chip for a release (`channel` defaults to Release). */
+function chanChip(r) {
+  const c = r.channel || 'Release';
+  return `<span class="chip ${c === 'Beta' ? 'beta' : 'rel'}">${esc(c)}</span>`;
+}
 /** A release note as HTML: escaped, with /af commands set as code. */
 function noteHtml(t) {
   return esc(t).replace(/\/af(?: [a-z]+)?/g, m => `<code>${m}</code>`);
@@ -1807,7 +1728,8 @@ function renderDl() {
   const r = RELEASES.find(x => x.platform === dlState.platform && x.mc === dlState.mc);
   if (!r) { out.innerHTML = `<div class="hint">Pick a platform and Minecraft version to see the files.</div>`; return; }
   out.innerHTML = `
-    <div class="dlrel"><b>${esc(r.name)}</b><span class="chip rel">Release</span><span class="chip">v${esc(r.ver)}</span><span class="chip">${esc(PLATFORMS[r.platform])} ${esc(r.mc)}</span><span class="date">${esc(r.date)}</span></div>
+    <div class="dlrel"><b>${esc(r.name)}</b>${chanChip(r)}<span class="chip">v${esc(r.ver)}</span><span class="chip">${esc(PLATFORMS[r.platform])} ${esc(r.mc)}</span><span class="date">${esc(r.date)}</span></div>
+    ${r.channel === 'Beta' ? `<div class="dlbeta">Apexforge is in beta and still being tested: expect bugs and balance changes, and a later beta may ask you to reset the plugin's data.</div>` : ''}
     ${r.notes.length ? `<div class="dlnew"><b>What's new in v${esc(r.ver)}</b><ul>${r.notes.map(n => `<li>${noteHtml(n)}</li>`).join('')}</ul><a href="#/changes" data-dlclose>All changes and upgrade notes</a></div>` : ''}
     <div class="dlf"><span class="ic">${ICON_JAR}</span><span class="fi"><b>Server plugin</b><span>${esc(r.jar.file)} · ${esc(r.jar.size)}</span></span><a class="btn" href="downloads/${esc(r.jar.file)}" download>${ICON_DOWN}Download</a></div>
     <div class="dlf"><span class="ic">${ICON_PACK}</span><span class="fi"><b>Resource pack</b><span>${esc(r.pack.file)} · ${esc(r.pack.size)}</span></span><a class="btn ghost" href="downloads/${esc(r.pack.file)}" download>${ICON_DOWN}Download</a></div>
