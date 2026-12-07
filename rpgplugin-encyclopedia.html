@@ -1679,6 +1679,21 @@ document.getElementById('lb').addEventListener('click', () => document.getElemen
 // `admin` lines are upgrade notes for server owners.
 const PLATFORMS = { paper: 'Paper' };
 const RELEASES = [
+  { platform: 'paper', mc: '26.3', name: 'Release 1.0.6', ver: '1.0.6', date: '2026-12-07', java: 25,
+    jar: { file: 'Apexforge-1.0.6-mc26.3.jar', size: '5.9 MB' },
+    pack: { file: 'Apexforge-ResourcePack-1.0.6-mc26.3.zip', size: '4.3 MB', sha1: '351dfb1876c3beba6f14254cd34a484f810059dc' },
+    summary: 'Every boss helmet is a 3D helmet now.',
+    notes: [
+      'All 14 boss helmets are 3D models when you wear them, each in its set\'s style: Aegis\'s visored knight helm with a glowing gem, Amberstone\'s stone helm with an amber crystal crest, Bastion\'s barred helm with a red plume, Dreadknight\'s pointed helm with a red eye slit and horns, Gilded Dread\'s gold-horned helm, Seraph\'s winged helm with a halo, Spectral Dread\'s horned helm, Wyrmscale\'s dragon helm, a fox mask for Trickster and hoods for the cloth sets.',
+      'In your inventory and in your hand, helmets keep their usual icons. Chestplates, leggings and boots look the same as before.',
+      'Helmets made before 1.0.6 keep the old flat look. A newly crafted helmet is 3D.',
+      'You need the 1.0.6 resource pack to see the new helmets. Without it, a boss helmet looks like a plain netherite helmet, as before.',
+    ],
+    admin: [
+      'Replace the plugin jar and restart.',
+      'New resource pack: send Apexforge-ResourcePack-1.0.6-mc26.3.zip instead of the 1.0.0 pack (server.properties resource-pack and resource-pack-sha1, or your resource pack plugin). Players who load it themselves need the new file too.',
+      'Helmets that already exist keep the flat armor look. Only helmets made from now on are 3D.',
+    ] },
   { platform: 'paper', mc: '26.3', name: 'Release 1.0.5', ver: '1.0.5', date: '2026-12-07', java: 25,
     jar: { file: 'Apexforge-1.0.5-mc26.3.jar', size: '5.9 MB' },
     pack: { file: 'Apexforge-ResourcePack-1.0.0-mc26.3.zip', size: '3.8 MB', sha1: '843824ff5cda223e11065968fce55fc9ffb17827' },
