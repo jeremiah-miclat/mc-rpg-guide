@@ -1456,7 +1456,8 @@ const PAGE_CHANGES = {
   'item/backstab_kris': [
     { v: '0.2.0', n: 'Text fix: the backstab bonus is +10 (one line said +5).' }],
   'guide/fighting': [
-    { v: '0.2.0', n: 'Bosses have a last stand at 20% health, and their hits give short debuffs.' }],
+    { v: '0.2.0', n: 'Bosses have a last stand at 20% health, and their hits give short debuffs.' },
+    { v: '0.2.0', n: 'Each boss drop shows its owner\'s name above it.' }],
   'admin/install': [{ v: '0.2.0', n: 'New section.', isNew: true }],
   'admin/pack': [{ v: '0.2.0', n: 'New section.', isNew: true }],
   'admin/perms': [{ v: '0.2.0', n: 'New section.', isNew: true }],
@@ -1465,7 +1466,13 @@ const PAGE_CHANGES = {
   'admin/life': [
     { v: '0.2.0', n: 'The leash distance can be changed with spawn-point-leash in bosses.yml.' },
     { v: '0.2.0', n: 'A boss walking home after its leash takes no damage.' }],
-  'guide/wandering': [{ v: '0.2.0', n: 'A boss walking home after its leash takes no damage.' }],
+  'guide/wandering': [{ v: '0.2.0', n: 'A boss walking home after its leash takes no damage.' },
+    { v: '0.2.0', n: 'Dynamic spots roll the class from your Hunter Rank.' }],
+  'guide/rank': [{ v: '0.2.0', n: 'New section.', isNew: true }],
+  'guide/start': [{ v: '0.2.0', n: 'New command: /af record.' }],
+  'admin/dynamic': [{ v: '0.2.0', n: 'New section.', isNew: true }],
+  'admin/manage': [{ v: '0.2.0', n: 'Spawn point mode (fixed or dynamic) and class limits.' }],
+  'admin/setters': [{ v: '0.2.0', n: 'Spawn setters can also change a point\'s mode and class limits.' }],
 };
 /** The "Updated in vX" (or "New in vX") badge for a page or section, linking to What's new; '' if it never changed. */
 function verBadge(key) {
@@ -1507,7 +1514,7 @@ const GUIDE = [
     </div>
     <h3 style="margin:22px 0 12px">Commands</h3>
     <div class="cmds">
-      ${[['/af', 'Opens the Apexforge menu: every feature in one place.'], ['/af guide', 'The step-by-step guide, in game.'], ['/af wiki', 'The item encyclopedia, in game.'], ['/af bosses', 'Every boss, its summon recipe and its drops.'], ['/af spawns', 'Every boss spawn point on the server: its world, coordinates, boss and when the next one appears.'],['/af craft', 'Craft gear and elytra skins.'], ['/af forge', 'The Combine Forge: sockets, stones, repair, refine.'], ['/af stats', 'Your live stats, with caps and warnings.'], ['/af elytra', 'Your elytra and rocket loadout.'], ['/af pack', 'Choose how custom items look: on if you have the resource pack, off for the vanilla look, auto to let the server decide.'], ['/af website', 'Sends a link to this site.'], ['/af help', 'Lists every command.']].map(([c, d]) => `<div class="panel cmd"><code>${c}</code><span>${d}</span></div>`).join('')}
+      ${[['/af', 'Opens the Apexforge menu: every feature in one place.'], ['/af guide', 'The step-by-step guide, in game.'], ['/af wiki', 'The item encyclopedia, in game.'], ['/af bosses', 'Every boss, its summon recipe and its drops.'], ['/af spawns', 'Every boss spawn point on the server: its world, coordinates, boss and when the next one appears.'], ['/af record', 'Your boss record and Hunter Rank.'],['/af craft', 'Craft gear and elytra skins.'], ['/af forge', 'The Combine Forge: sockets, stones, repair, refine.'], ['/af stats', 'Your live stats, with caps and warnings.'], ['/af elytra', 'Your elytra and rocket loadout.'], ['/af pack', 'Choose how custom items look: on if you have the resource pack, off for the vanilla look, auto to let the server decide.'], ['/af website', 'Sends a link to this site.'], ['/af help', 'Lists every command.']].map(([c, d]) => `<div class="panel cmd"><code>${c}</code><span>${d}</span></div>`).join('')}
     </div>`],
   ['summoning', 'Summoning a boss', () => `
     <div class="steps">
@@ -1528,12 +1535,27 @@ const GUIDE = [
   ['wandering', 'Wandering bosses', () => `
     <div class="steps">
       <div class="panel step"><b>Fixed spots</b><p>Admins place spawn points around the world. Each holds one boss at a time.</p></div>
-      <div class="panel step"><b>Always there</b><p>These bosses never despawn. Their class is rolled from the odds set for that spot.</p></div>
+      <div class="panel step"><b>Always there</b><p>These bosses never despawn. Their class is rolled from the odds set for that spot, or, at a dynamic spot, from your Hunter Rank (see below).</p></div>
       <div class="panel step"><b>Leashed</b><p>If one strays too far from its spot (64 blocks unless the server changed it), it gives up and walks home. It takes no damage until it gets there.</p></div>
       <div class="panel step"><b>Respawn</b><p>After one is killed, a new one appears there 30 minutes later.</p></div>
-      <div class="panel step"><b>Finding them</b><p><code>/af spawns</code> lists every spawn point with its world and coordinates, which boss lives there, its class odds, and whether a boss is there now or when the next one appears. The points in your world come first, nearest first.</p></div>
+      <div class="panel step"><b>Finding them</b><p><code>/af spawns</code> lists every spawn point with its world and coordinates, which boss lives there, its class odds, and whether a boss is there now or when the next one appears. For a dynamic spot it shows the odds for your Hunter Rank. The points in your world come first, nearest first.</p></div>
     </div>
     <p class="note">Running a server? <a href="#/admin">Here's how to set up a boss spawn area.</a></p>`],
+  ['rank', 'Hunter Rank', () => `
+    <p class="note" style="margin-top:0">Every boss fight goes on your boss record. Open it with <code>/af record</code>, or <b style="color:var(--text)">Boss record</b> in the <code>/af</code> menu. Bosses an admin spawns with commands don't count.</p>
+    <div class="steps">
+      <div class="panel step"><b>Your record</b><p>Kills by boss and by class, total damage, your average and best share of a kill, solo kills (90% or more of the damage), deaths to bosses and your fastest kill of each class. Natural and summoned bosses count.</p></div>
+      <div class="panel step"><b>Clears</b><p>A kill where you dealt at least 20% of the damage is a clear. A kill with less still counts as a kill, but not a clear.</p></div>
+      <div class="panel step"><b>Rank up</b><p>You start as a Novice. 15 clears of a class make you that Hunter Rank: D, then C, B, A and S. Clears of a harder class count too, so 15 class B clears make you Rank B straight away.</p></div>
+      <div class="panel step"><b>Dynamic spawn points</b><p>A dynamic spot rolls its boss's class for the strongest hunter within 128 blocks when it spawns, usually whoever walks up first. A spot can also have a lowest and highest class.</p></div>
+      <div class="panel step"><b>It grows to meet you</b><p>If nobody has hit a dynamic spot's boss yet and a higher-ranked hunter comes within 48 blocks, it rolls again with that hunter's odds. If the roll is higher, it grows to that class. It never gets weaker, and once it's been hit its class is fixed.</p></div>
+      <div class="panel step"><b>Struggling</b><p>3 boss deaths in a row with no clear in between, and dynamic spots match you one rank lower until your next clear. Your rank itself never drops.</p></div>
+    </div>
+    <div class="panel tablewrap" style="margin-top:14px"><table class="t"><thead><tr><th>Hunter Rank</th><th>D</th><th>C</th><th>B</th><th>A</th><th>S</th></tr></thead><tbody>
+      ${[['Novice', 70, 25, 5, 0, 0], ['D', 40, 40, 15, 5, 0], ['C', 10, 40, 35, 12, 3], ['B', 0, 15, 40, 35, 10], ['A', 0, 0, 15, 50, 35], ['S', 0, 0, 0, 30, 70]]
+        .map(([r, ...v]) => `<tr><td><b>${r}</b></td>${v.map(x => `<td>${x ? x + '%' : '-'}</td>`).join('')}</tr>`).join('')}
+    </tbody></table></div>
+    <p class="note">The class odds a dynamic spot uses for each rank (the server can change them). These numbers and rules are the defaults; <code>/af record</code> shows your server's.</p>`],
   ['fighting', 'Fighting and loot', () => `
     <div class="steps">
       <div class="panel step"><b>Everything gets hit</b><p>Boss attacks hit every living thing nearby: players, pets, villagers and mobs.</p></div>
@@ -1542,7 +1564,7 @@ const GUIDE = [
       <div class="panel step"><b>Every hit stings</b><p>Each boss's hits also give a short debuff, like Weakness, Slowness, Poison or Wither. Each boss's page says which.</p></div>
       <div class="panel step"><b>Your share</b><p>Everyone who dealt at least 5% of the damage gets loot.</p></div>
       <div class="panel step"><b>Guaranteed drop</b><p>Each drop is rolled for you. If you roll nothing, you still get one random item from the boss's pool.</p></div>
-      <div class="panel step"><b>It's yours</b><p>Your loot is locked to you: nobody else can pick it up.</p></div>
+      <div class="panel step"><b>It's yours</b><p>Your loot is locked to you: nobody else can pick it up. Each drop floats your name above it ("Name's Loot"), so everyone can tell whose pile is whose.</p></div>
       <div class="panel step"><b>What drops</b><p>Boss materials, World Boss Heartstones, Socket Stones and Enchantment Stones. Higher classes drop more, and better.</p></div>
     </div>`],
   ['crafting', 'Crafting gear', () => `
@@ -1636,6 +1658,8 @@ const ADMIN_GUIDE = [
       ['gear_settings.yml', '<code>skill-effects: false</code> turns gear into stats only: no weapon skills, armor passives or set bonuses. Restart.'],
       ['resourcepack.yml', 'The vanilla look for players without the pack (see above). Restart.'],
       ['spawn_points.yml', 'Boss spawn areas and their cooldown. Written by the plugin; change them in game. <i>reload</i>'],
+      ['dynamic_spawns.yml', 'Hunter Rank and dynamic spawn points: who decides the class (range), the clear share, clears per rank, the solo share, whether summoned bosses count, deaths before struggling, the grow range and the class odds for each rank. <i>reload</i>'],
+      ['boss_records.yml', 'Every player\'s boss record. Written by the plugin; reset a player with <code>/af admin record &lt;player&gt; reset</code>.'],
       ['spawn_setters.yml', 'Players allowed to set up spawn points. Written by the plugin. <i>reload</i>'],
       ['help_desks.yml', 'Where each help desk stands. Written by the plugin.'],
       ['guild_loans.yml', 'Who has used which free trial. Written by the plugin. <i>reload</i>']
@@ -1644,7 +1668,8 @@ const ADMIN_GUIDE = [
     <p class="note" style="margin-top:0">Players need no permission for <code>/af</code> and its player commands. <code>apexforge.admin</code> (operators have it by default) unlocks everything under <code>/af admin</code>. <code>apexforge.spawnpoints</code> lets a player set up spawn points and nothing else (see <a href="#/admin/setters">spawn setters</a>). <code>/af admin</code> alone opens the admin panel.</p>
     ${cmdRows([
       ['/af admin spawn add [boss|random] D 20 C 30 ...', 'A boss spawn point at your feet, with class odds.'],
-      ['/af admin spawn list|tp|now|remove|set|boss|cooldown', 'Manage spawn points (no id: the nearest).'],
+      ['/af admin spawn list|tp|now|remove|set|boss|mode|limits|cooldown', 'Manage spawn points (no id: the nearest).'],
+      ['/af admin record &lt;player&gt; [reset]', 'A player\'s boss record and Hunter Rank, or wipe it. <code>/af record &lt;player&gt;</code> opens it as a screen.'],
       ['/af admin boss summon &lt;boss&gt; [class] [instant]', 'Summon a boss 3 blocks ahead.'],
       ['/af admin boss list|tp [n]|remove [all]', 'Live bosses. Removing one gives no loot.'],
       ['/af admin boss phase2|phase3|attack &lt;name&gt;', 'Testing: enrage the nearest boss, drop it into its last stand (once enraged), or make it use an attack next.'],
@@ -1706,6 +1731,20 @@ const ADMIN_GUIDE = [
       <tr><td><code>D 20 C 30 B 30 A 15 S 5</code></td><td>Exactly as entered (it adds up to 100%)</td></tr>
       <tr><td><code>B 60 A 60</code></td><td>Refused: the total is 120%</td></tr>
     </tbody></table></div>`],
+  ['dynamic', 'Dynamic spawn points', () => `
+    <p class="note" style="margin-top:0">A point is <b style="color:var(--text)">Fixed</b> (it rolls its own class odds) or <b style="color:var(--text)">Dynamic</b>. A dynamic point ignores its odds and rolls the class from the <a href="#/guide/rank">Hunter Rank</a> of the strongest player within 128 blocks when it spawns. Strong players mostly meet harder bosses, new players mostly meet D and C. New points are Fixed.</p>
+    ${cmdRows([
+      ['/af admin spawn mode [id] fixed|dynamic', 'Switches the point. Applies from its next boss.'],
+      ['/af admin spawn limits [id] &lt;lowest&gt; &lt;highest&gt;', 'The classes a dynamic point may spawn, e.g. <code>D B</code> for a starter area. <code>none</code> allows D to S.'],
+      ['/af admin record &lt;player&gt; [reset]', 'Shows a player\'s record and rank, or wipes it.'],
+    ])}
+    <div class="steps" style="margin-top:14px">
+      <div class="panel step"><b>In the panel</b><p>A point's options have a Mode button (Fixed or Dynamic) and, for a dynamic point, Lowest class and Highest class buttons: left-click raises, right-click lowers.</p></div>
+      <div class="panel step"><b>Who decides</b><p>The strongest Hunter Rank among players within 128 blocks (<code>decide-range</code>) at the moment it spawns. Usually that is the one player who walked in.</p></div>
+      <div class="panel step"><b>Grows to meet you</b><p>While nobody has hit it, the boss rolls again once for each higher-ranked hunter who comes within 48 blocks (<code>grow-range</code>), and grows if the roll is higher. Never downward.</p></div>
+      <div class="panel step"><b>Limits win</b><p>A roll outside the point's lowest or highest class is moved to the nearest allowed class.</p></div>
+      <div class="panel step"><b>Tuning</b><p>Everything is in <code>dynamic_spawns.yml</code>, applied with <code>/af admin reload</code>: <code>decide-range</code> (128), <code>clear-damage-percent</code> (20), <code>clears-per-rank</code> (15), <code>solo-damage-percent</code> (90), <code>count-summoned-bosses</code> (true), <code>struggle-deaths</code> (3), <code>grow-range</code> (48) and the class odds for each rank.</p></div>
+    </div>`],
   ['life', 'How a spawn area runs', () => `
     <div class="steps">
       <div class="panel step"><b>Wakes up near players</b><p>A point spawns its boss only while its chunk is loaded and a player (not in spectator) is within 128 blocks. It never loads chunks on its own.</p></div>
@@ -1716,13 +1755,15 @@ const ADMIN_GUIDE = [
       <div class="panel step"><b>Admin removals count</b><p>Removing a point's boss with the live-boss tools also starts the cooldown. Use Spawn now to skip it.</p></div>
     </div>`],
   ['manage', 'Managing spawn areas', () => `
-    <p class="note" style="margin-top:0">In the admin panel, <b style="color:var(--text)">Spawn points</b> (the compass) lists every point. Left-click one to teleport there, right-click it for its options: Teleport, Spawn now, Edit class odds, Change boss and Remove point. <b style="color:var(--text)">Spawn cooldown</b> (the clock) sets the wait after a kill with a slider.</p>
+    <p class="note" style="margin-top:0">In the admin panel, <b style="color:var(--text)">Spawn points</b> (the compass) lists every point. Left-click one to teleport there, right-click it for its options: Teleport, Spawn now, Edit class odds, Change boss, Mode (with class limits for a dynamic point) and Remove point. <b style="color:var(--text)">Spawn cooldown</b> (the clock) sets the wait after a kill with a slider.</p>
     ${cmdRows([
       ['/af admin spawn list', 'Every point with its world, position, boss, odds and state. Click one to teleport.'],
       ['/af admin spawn tp [id]', 'Teleports you to a point.'],
       ['/af admin spawn now [id]', 'Skips the cooldown. Removes the current boss (no loot) and rolls a fresh one as soon as a player is near.'],
       ['/af admin spawn set [id] D 50 S 50', 'Changes the class odds. Applies from the next boss.'],
       ['/af admin spawn boss [id] &lt;boss|random&gt;', 'Changes which boss the point spawns. Applies from the next boss.'],
+      ['/af admin spawn mode [id] fixed|dynamic', 'Fixed odds, or matched to the strongest hunter nearby (see Dynamic spawn points).'],
+      ['/af admin spawn limits [id] &lt;lowest&gt; &lt;highest&gt;|none', 'The class range of a dynamic point.'],
       ['/af admin spawn remove [id]', 'Deletes the point and its boss (no loot).'],
       ['/af admin spawn cooldown &lt;minutes&gt;', 'Sets the wait after a kill for every point. With no number, shows the current value.'],
     ])}
@@ -1736,7 +1777,7 @@ const ADMIN_GUIDE = [
       ['/af admin spawnsetter list', 'Everyone who has it, and whether they are online.'],
     ])}
     <div class="steps" style="margin-top:14px">
-      <div class="panel step"><b>What they can do</b><p>Add points, list them, change a point's class odds or boss, and remove points. They use the same <code>/af admin</code> panel (it opens straight to the spawn point list) and the <code>/af admin spawn</code> commands <code>add</code>, <code>list</code>, <code>set</code>, <code>boss</code> and <code>remove</code>.</p></div>
+      <div class="panel step"><b>What they can do</b><p>Add points, list them, change a point's class odds, boss, mode and class limits, and remove points. They use the same <code>/af admin</code> panel (it opens straight to the spawn point list) and the <code>/af admin spawn</code> commands <code>add</code>, <code>list</code>, <code>set</code>, <code>boss</code>, <code>mode</code>, <code>limits</code> and <code>remove</code>.</p></div>
       <div class="panel step"><b>What they can't do</b><p>Teleporting to points, Spawn now (it removes a boss without loot), the spawn cooldown (shared by every point), and everything outside spawn points: summoning or removing bosses, recipes, giving items and reloads. Without a teleport, a setter adds a point by walking to the spot.</p></div>
       <div class="panel step"><b>Where it's saved</b><p>The list is kept in <code>plugins/Apexforge/spawn_setters.yml</code> and survives restarts. Change it with the commands above, not by hand.</p></div>
       <div class="panel step"><b>With a permissions plugin</b><p>You can grant the <code>apexforge.spawnpoints</code> permission instead (for example with LuckPerms). It does the same thing and also needs no restart. Operators and anyone with <code>apexforge.admin</code> already have it.</p></div>
@@ -1911,6 +1952,9 @@ const RELEASES = [
       'Nythera\'s Blink only lands on solid ground.',
       'Teleport and lunge attacks (Nythera\'s Blink, Cinder Sovereign\'s Blink, Vesskar\'s Phantom Cut, Lunge and Dive-bomb) never pass through a wall.',
       'A boss walking home after straying past its leash takes no damage until it gets there.',
+      'Boss loot shows its owner\'s name above it ("Name\'s Loot").',
+      'Boss records and Hunter Rank: /af record shows your kills, clears, damage, damage share, deaths and fastest kills. 15 clears (kills with 20% or more of the damage) of a class make you that rank.',
+      'Dynamic spawn points: they roll the boss\'s class from the Hunter Rank of the strongest player nearby, and a boss nobody has hit yet can grow stronger when a higher-ranked hunter arrives.',
       'Gear balance: Witherbone Blade\'s curse has a 60 second cooldown, Bloodharvest Cleaver heals for the health it actually drains, and the per-hit bonuses of Simmering Coalblade, Crimson Frenzy Katana, Lastbreath Lavasaw, Soulrip Clawblade, Stormcall Katana and the Embercloth set are lower. Frostbloom Blade\'s Refine 12 cooldown is 15 seconds.',
       'Buffs: every bow and crossbow skill hits 40% harder, Bloodfang Sabre\'s bleed stacks up to 3 times, Dragonjaw Greatsword, Halfmoon Cleaver and Neon Dash Katana hit twice as hard on an 8 second cooldown, and Gazing Flamberge, Nebula Woundblade, Soulsiphon Scythe and Veinripper are stronger. Each item\'s page lists its new numbers.',
       'Rented gear comes in a Rental Crate, and its rental time starts when you open it. Rented gear has Unbreaking V plus Sharpness V, Power V or Protection IV.',
@@ -1921,6 +1965,7 @@ const RELEASES = [
     admin: [
       'bosses.yml has a new phase3 list per boss (damage, regen, armor, leech, heal50, speed, fast). A boss without the list uses its default perks, so existing config files keep working.',
       'bosses.yml has spawn-point-leash: how far a boss may stray from its spawn point before it walks home (64 by default, at least 16; a file without the line uses 64).',
+      'Spawn points can be dynamic: /af admin spawn mode <id> dynamic, with optional class limits (/af admin spawn limits <id> D B). Rules and odds per rank are in the new dynamic_spawns.yml; records are saved in boss_records.yml (/af admin record <player> [reset]). Existing points stay fixed.',
       '/af admin boss phase3 drops the nearest enraged boss to 20% health and starts its last stand, for testing.',
       'Apexforge no longer edits spigot.yml, and if it fails to load it disables only itself instead of stopping the server.',
       'The resource pack is unchanged: keep using Apexforge-ResourcePack-0.1.0-mc26.3.zip.'] },
