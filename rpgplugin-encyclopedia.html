@@ -672,7 +672,7 @@ const BOSSES = [
       { n: 'Gauntlet Slam', k: 'Melee', d: 'A fist hovers over the target, marks the ground and hammers down. A ring of fire then rolls outward along the ground: jump over it. Enraged, both fists slam.', dmg: ['9 fist, 5 fire ring', '11 enraged'] },
       { n: 'Meteor Rain', k: 'Ranged', d: 'Burning boulders fall onto marked circles. Step out of them.', dmg: ['10 per meteor', '12 enraged'] },
       { n: 'Flame Pillars', k: 'Ranged', d: 'Lines of fire erupt along the ground toward the target: three lines, five when enraged.', dmg: ['7 per pillar', '8 enraged'] },
-      { n: 'Blink', k: 'Movement', d: 'It collapses into embers and re-forms on another side of the target.' },
+      { n: 'Blink', k: 'Movement', d: 'It collapses into embers and re-forms on another side of the target. It never blinks through a wall: with a wall in the way it stays where it is.' },
       { n: 'Shard Storm', k: 'Enraged only', p2: true, d: 'The crystals orbiting it, plus three from its halo, take aim and fire at the target.', dmg: ['7 per shard'] },
       { n: 'Ember Chains', k: 'Ranged', d: 'It flings its fists out and binds the two nearest players within 10 blocks with chains of fire for 6 seconds (8 enraged). A chained player burns and takes damage every second. Move more than 10 blocks away from it and your chain bursts.', dmg: ['2 per second', '8 when a chain bursts', '9 enraged'] },
       { n: 'Solar Flare', k: 'Last stand only', p3: true, d: 'It holds still while its halo swells for 2 seconds, then flashes. Everyone within 26 blocks who can see the halo takes heavy fire damage and is blinded for 3 seconds. Hide behind any solid block.', dmg: ['14 + Blindness'] }
@@ -754,7 +754,7 @@ const BOSSES = [
       { n: 'Storm Call', k: 'Spell', d: 'A crackling circle marks each player\'s position, then lightning strikes it about a second later. Keep moving. Ascended, she calls two waves.', dmg: ['9 per strike', '10 ascended'] },
       { n: 'Void Rift', k: 'Spell', d: 'She opens a rift near the target that drags players in, then implodes.', dmg: ['10 + Darkness (6 s)', '12 ascended'] },
       { n: 'Staff Sweep', k: 'Close range', d: 'A shockwave all around her that throws players back.', dmg: ['7', '9 ascended'] },
-      { n: 'Blink', k: 'Close range', d: 'She folds into void smoke and reappears 8 to 12 blocks away, leaving an arcane blast where she stood. She only lands on solid ground; with no safe spot nearby she doesn\'t blink.', dmg: ['6 blast', '7 ascended'] },
+      { n: 'Blink', k: 'Close range', d: 'She folds into void smoke and reappears 8 to 12 blocks away, leaving an arcane blast where she stood. She only lands on solid ground she can reach without passing a wall; with no such spot nearby she doesn\'t blink.', dmg: ['6 blast', '7 ascended'] },
       { n: 'Cataclysm', k: 'Ascended only', p2: true, d: 'She rises high and her orbs unleash every element in turn: comets, then ice shards at every player, then lightning on everyone, then a void rift.', dmg: ['6 per shard', '8 rift'] },
       { n: 'Mirror Images', k: 'Spell', d: 'She splits off two illusions of herself, one on each side. They fling weak bolts every 1.5 seconds for 10 seconds (12 ascended). One hit from anything breaks an illusion.', dmg: ['4 per bolt'] },
       { n: 'Arcane Prison', k: 'Last stand only', p3: true, d: 'Rune cages close around up to three players. Step out before a cage seals, about a second later. Anyone still inside floats about 5 blocks up, then is slammed back down.', dmg: ['9 + fall damage'] }
@@ -810,7 +810,7 @@ const BOSSES = [
       { n: 'Lunge', k: 'Ranged', d: 'It crouches, pounces at the target and snaps both scythes shut where it lands.', dmg: ['10', '11 enraged'] },
       { n: 'Gale', k: 'Ranged', d: 'It slashes the air and flings crescent wind blades: three, or five when enraged.', dmg: ['6 per blade', '7 enraged'] },
       { n: 'Dive-bomb', k: 'Flying', p2: true, d: 'It hangs above the target while a circle marks the spot, then plunges onto it and climbs back up. Landing knocks away anyone underneath.', dmg: ['11', '12 enraged'] },
-      { n: 'Phantom Cut', k: 'Ranged', d: 'It fades into smoke, reappears 2.5 to 4 blocks behind its target and drives both scythes into their back. Turn around when it vanishes.', dmg: ['12', '13 enraged'] },
+      { n: 'Phantom Cut', k: 'Ranged', d: 'It fades into smoke, reappears 2.5 to 4 blocks behind its target and drives both scythes into their back. It never reappears on the far side of a wall: with no open spot behind the target, it strikes from where it stands. Turn around when it vanishes.', dmg: ['12', '13 enraged'] },
       { n: 'Bloodwing Tempest', k: 'Last stand only', p3: true, d: 'It rears up and spins with wings and scythes flared for 3 seconds. The whirlwind drags in everyone within 11 blocks, lifts those close to it and cuts all around it, then throws everyone out.', dmg: ['5 per cut', '6 final burst'] }
     ],
     onhit: 'Wither I for 3 seconds.',
@@ -1370,13 +1370,15 @@ const PAGE_CHANGES = {
     { v: '0.2.0', n: 'New attacks: Mirror Images, and Arcane Prison in its last stand.' },
     { v: '0.2.0', n: 'Frost Nova slows for 5 seconds (was 3.5) and freezes for 10 (was 8). Void Rift\'s Darkness lasts 6 seconds (was 4).' },
     { v: '0.2.0', n: 'Blink only lands on solid ground. With no safe spot nearby she doesn\'t blink.' },
-    { v: '0.2.0', n: 'Can\'t pass through walls. Only when stuck inside blocks does she push her way out.' }],
+    { v: '0.2.0', n: 'Can\'t pass through walls. Only when stuck inside blocks does she push her way out.' },
+    { v: '0.2.0', n: 'Blink never passes through a wall.' }],
   'boss/cinder_sovereign': [
     { v: '0.2.0', n: 'New: a last stand (phase 3) at 20% health, with three perks and a new attack.' },
     { v: '0.2.0', n: 'New: each hit it lands gives a short debuff (see Know before you fight).' },
     { v: '0.2.0', n: 'New attacks: Ember Chains, and Solar Flare in its last stand.' },
     { v: '0.2.0', n: 'Fire it sets lasts 50% longer.' },
-    { v: '0.2.0', n: 'Can\'t fly through walls. Only when stuck inside blocks does it push its way out.' }],
+    { v: '0.2.0', n: 'Can\'t fly through walls. Only when stuck inside blocks does it push its way out.' },
+    { v: '0.2.0', n: 'Blink never passes through a wall.' }],
   'boss/gravemaw': [
     { v: '0.2.0', n: 'New: a last stand (phase 3) at 20% health, with three perks and a new attack.' },
     { v: '0.2.0', n: 'New: each hit it lands gives a short debuff (see Know before you fight).' },
@@ -1403,7 +1405,8 @@ const PAGE_CHANGES = {
     { v: '0.2.0', n: 'New attacks: Phantom Cut, and Bloodwing Tempest in its last stand.' },
     { v: '0.2.0', n: 'Impale slows for 3 seconds (was 2).' },
     { v: '0.2.0', n: 'Steps up one block at a time like any mob, instead of 1.5 blocks. Fences and walls two blocks or taller stop it.' },
-    { v: '0.2.0', n: 'Can\'t fly through walls. Only when stuck inside blocks does it push its way out.' }],
+    { v: '0.2.0', n: 'Can\'t fly through walls. Only when stuck inside blocks does it push its way out.' },
+    { v: '0.2.0', n: 'Phantom Cut never passes through a wall.' }],
   'item/witherbone_blade': [
     { v: '0.2.0', n: 'Cooldown 60 seconds (was 10). The text now says that health above the lowered maximum is lost for good.' }],
   'item/bloodharvest_cleaver': [
@@ -1459,7 +1462,10 @@ const PAGE_CHANGES = {
   'admin/perms': [{ v: '0.2.0', n: 'New section.', isNew: true }],
   'admin/helpdesk': [{ v: '0.2.0', n: 'New section.', isNew: true }],
   'admin/config': [{ v: '0.2.0', n: 'New section.', isNew: true }],
-  'admin/life': [{ v: '0.2.0', n: 'The leash distance can be changed with spawn-point-leash in bosses.yml.' }],
+  'admin/life': [
+    { v: '0.2.0', n: 'The leash distance can be changed with spawn-point-leash in bosses.yml.' },
+    { v: '0.2.0', n: 'A boss walking home after its leash takes no damage.' }],
+  'guide/wandering': [{ v: '0.2.0', n: 'A boss walking home after its leash takes no damage.' }],
 };
 /** The "Updated in vX" (or "New in vX") badge for a page or section, linking to What's new; '' if it never changed. */
 function verBadge(key) {
@@ -1523,7 +1529,7 @@ const GUIDE = [
     <div class="steps">
       <div class="panel step"><b>Fixed spots</b><p>Admins place spawn points around the world. Each holds one boss at a time.</p></div>
       <div class="panel step"><b>Always there</b><p>These bosses never despawn. Their class is rolled from the odds set for that spot.</p></div>
-      <div class="panel step"><b>Leashed</b><p>If one strays too far from its spot (64 blocks unless the server changed it), it gives up and walks home.</p></div>
+      <div class="panel step"><b>Leashed</b><p>If one strays too far from its spot (64 blocks unless the server changed it), it gives up and walks home. It takes no damage until it gets there.</p></div>
       <div class="panel step"><b>Respawn</b><p>After one is killed, a new one appears there 30 minutes later.</p></div>
       <div class="panel step"><b>Finding them</b><p><code>/af spawns</code> lists every spawn point with its world and coordinates, which boss lives there, its class odds, and whether a boss is there now or when the next one appears. The points in your world come first, nearest first.</p></div>
     </div>
@@ -1704,7 +1710,7 @@ const ADMIN_GUIDE = [
     <div class="steps">
       <div class="panel step"><b>Wakes up near players</b><p>A point spawns its boss only while its chunk is loaded and a player (not in spectator) is within 128 blocks. It never loads chunks on its own.</p></div>
       <div class="panel step"><b>One boss at a time</b><p>Each point holds a single boss. It never despawns, however long nobody fights it.</p></div>
-      <div class="panel step"><b>Leashed</b><p>If the boss gets more than 64 blocks from its point (<code>spawn-point-leash</code> in <code>bosses.yml</code>, at least 16), it drops its target and walks back. If it isn't home within about 10 seconds, it teleports there.</p></div>
+      <div class="panel step"><b>Leashed</b><p>If the boss gets more than 64 blocks from its point (<code>spawn-point-leash</code> in <code>bosses.yml</code>, at least 16), it drops its target and walks back, taking no damage on the way. If it isn't home within about 10 seconds, it teleports there.</p></div>
       <div class="panel step"><b>Saved when unloaded</b><p>When its chunk unloads, the boss is put away with its boss, class and health. It comes back exactly as it was when the chunk loads again, with no entrance. The same happens across a server restart.</p></div>
       <div class="panel step"><b>Cooldown after a kill</b><p>Once the boss dies, the point waits 30 minutes (the default), then rolls a new boss and class. The cooldown is one setting shared by every point.</p></div>
       <div class="panel step"><b>Admin removals count</b><p>Removing a point's boss with the live-boss tools also starts the cooldown. Use Spawn now to skip it.</p></div>
@@ -1903,6 +1909,8 @@ const RELEASES = [
       'Two new attacks per boss: Kragmar (Shield Charge, Execution), Gravemaw (Fissure, Avalanche), Nythera (Mirror Images, Arcane Prison), Scorchrot (Fuel Leak, Bloat Burst), Vesskar (Phantom Cut, Bloodwing Tempest), Cinder Sovereign (Ember Chains, Solar Flare).',
       'Bosses no longer pass through walls. They step up one block like any mob, and leaps and flight stop at walls. Only a boss stuck inside blocks pushes its way out.',
       'Nythera\'s Blink only lands on solid ground.',
+      'Teleport attacks (Nythera\'s Blink, Cinder Sovereign\'s Blink, Vesskar\'s Phantom Cut) never pass through a wall.',
+      'A boss walking home after straying past its leash takes no damage until it gets there.',
       'Gear balance: Witherbone Blade\'s curse has a 60 second cooldown, Bloodharvest Cleaver heals for the health it actually drains, and the per-hit bonuses of Simmering Coalblade, Crimson Frenzy Katana, Lastbreath Lavasaw, Soulrip Clawblade, Stormcall Katana and the Embercloth set are lower. Frostbloom Blade\'s Refine 12 cooldown is 15 seconds.',
       'Buffs: every bow and crossbow skill hits 40% harder, Bloodfang Sabre\'s bleed stacks up to 3 times, Dragonjaw Greatsword, Halfmoon Cleaver and Neon Dash Katana hit twice as hard on an 8 second cooldown, and Gazing Flamberge, Nebula Woundblade, Soulsiphon Scythe and Veinripper are stronger. Each item\'s page lists its new numbers.',
       'Rented gear comes in a Rental Crate, and its rental time starts when you open it. Rented gear has Unbreaking V plus Sharpness V, Power V or Protection IV.',
