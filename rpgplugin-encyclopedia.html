@@ -807,9 +807,9 @@ const BOSSES = [
       { n: 'Slash', k: 'Melee', d: 'Left scythe, then right scythe, in a wide arc in front of it.', dmg: ['7 per scythe', '8 enraged'] },
       { n: 'Impale', k: 'Melee', d: 'It raises both scythes, then stabs them into the ground along a marked line up to 7 blocks ahead. It hits hard, slows heavily and breaks shields.', dmg: ['11 + Slowness IV (3 s)', '13 enraged'] },
       { n: 'Reaping Spin', k: 'Melee', d: 'It sweeps the scythes out to both sides and spins, cutting everything within 5 blocks. Enraged, it spins twice.', dmg: ['7', '8 enraged'] },
-      { n: 'Lunge', k: 'Ranged', d: 'It crouches, pounces at the target and snaps both scythes shut where it lands.', dmg: ['10', '11 enraged'] },
+      { n: 'Lunge', k: 'Ranged', d: 'It crouches, pounces at the target and snaps both scythes shut where it lands. A wall in the way ends the pounce there.', dmg: ['10', '11 enraged'] },
       { n: 'Gale', k: 'Ranged', d: 'It slashes the air and flings crescent wind blades: three, or five when enraged.', dmg: ['6 per blade', '7 enraged'] },
-      { n: 'Dive-bomb', k: 'Flying', p2: true, d: 'It hangs above the target while a circle marks the spot, then plunges onto it and climbs back up. Landing knocks away anyone underneath.', dmg: ['11', '12 enraged'] },
+      { n: 'Dive-bomb', k: 'Flying', p2: true, d: 'It hangs above the target while a circle marks the spot, then plunges onto it and climbs back up. Landing knocks away anyone underneath. A wall in the way stops the dive there.', dmg: ['11', '12 enraged'] },
       { n: 'Phantom Cut', k: 'Ranged', d: 'It fades into smoke, reappears 2.5 to 4 blocks behind its target and drives both scythes into their back. It never reappears on the far side of a wall: with no open spot behind the target, it strikes from where it stands. Turn around when it vanishes.', dmg: ['12', '13 enraged'] },
       { n: 'Bloodwing Tempest', k: 'Last stand only', p3: true, d: 'It rears up and spins with wings and scythes flared for 3 seconds. The whirlwind drags in everyone within 11 blocks, lifts those close to it and cuts all around it, then throws everyone out.', dmg: ['5 per cut', '6 final burst'] }
     ],
@@ -1406,7 +1406,7 @@ const PAGE_CHANGES = {
     { v: '0.2.0', n: 'Impale slows for 3 seconds (was 2).' },
     { v: '0.2.0', n: 'Steps up one block at a time like any mob, instead of 1.5 blocks. Fences and walls two blocks or taller stop it.' },
     { v: '0.2.0', n: 'Can\'t fly through walls. Only when stuck inside blocks does it push its way out.' },
-    { v: '0.2.0', n: 'Phantom Cut never passes through a wall.' }],
+    { v: '0.2.0', n: 'Phantom Cut, Lunge and Dive-bomb never pass through a wall.' }],
   'item/witherbone_blade': [
     { v: '0.2.0', n: 'Cooldown 60 seconds (was 10). The text now says that health above the lowered maximum is lost for good.' }],
   'item/bloodharvest_cleaver': [
@@ -1909,7 +1909,7 @@ const RELEASES = [
       'Two new attacks per boss: Kragmar (Shield Charge, Execution), Gravemaw (Fissure, Avalanche), Nythera (Mirror Images, Arcane Prison), Scorchrot (Fuel Leak, Bloat Burst), Vesskar (Phantom Cut, Bloodwing Tempest), Cinder Sovereign (Ember Chains, Solar Flare).',
       'Bosses no longer pass through walls. They step up one block like any mob, and leaps and flight stop at walls. Only a boss stuck inside blocks pushes its way out.',
       'Nythera\'s Blink only lands on solid ground.',
-      'Teleport attacks (Nythera\'s Blink, Cinder Sovereign\'s Blink, Vesskar\'s Phantom Cut) never pass through a wall.',
+      'Teleport and lunge attacks (Nythera\'s Blink, Cinder Sovereign\'s Blink, Vesskar\'s Phantom Cut, Lunge and Dive-bomb) never pass through a wall.',
       'A boss walking home after straying past its leash takes no damage until it gets there.',
       'Gear balance: Witherbone Blade\'s curse has a 60 second cooldown, Bloodharvest Cleaver heals for the health it actually drains, and the per-hit bonuses of Simmering Coalblade, Crimson Frenzy Katana, Lastbreath Lavasaw, Soulrip Clawblade, Stormcall Katana and the Embercloth set are lower. Frostbloom Blade\'s Refine 12 cooldown is 15 seconds.',
       'Buffs: every bow and crossbow skill hits 40% harder, Bloodfang Sabre\'s bleed stacks up to 3 times, Dragonjaw Greatsword, Halfmoon Cleaver and Neon Dash Katana hit twice as hard on an 8 second cooldown, and Gazing Flamberge, Nebula Woundblade, Soulsiphon Scythe and Veinripper are stronger. Each item\'s page lists its new numbers.',
