@@ -706,8 +706,8 @@ const BOSSES = [
     ],
     enrage: 'At half health it roars, its runes and eyes turn red, a quake bursts out from it, and it moves and attacks faster.',
     onhit: 'Slowness I for 2 seconds.',
-    p3: 'At 20% health its moss knits the cracked stone back together: it gains 10 armor and heals 1% of its health per second while at or below 20%. It deals 10% more damage and gains Avalanche.',
-    p3perks: ['armor', 'regen', 'damage'],
+    p3: 'At 20% health its moss knits the cracked stone back together: it gains 10 armor, moves with Speed II, deals 10% more damage and gains Avalanche.',
+    p3perks: ['armor', 'speed', 'damage'],
     gallery: [['idle', 'Idle'], ['side', 'Side'], ['back', 'Back'], ['walk', 'Walk'], ['cleave', 'Cleave'], ['slam_up', 'Ground Slam (rear up)'], ['slam', 'Ground Slam (impact)'], ['charge', 'Charge'], ['boulder', 'Boulder Toss'], ['leap', 'Leap'], ['roar', 'War Roar'], ['phase2', 'Enraged'], ['intro', 'Entrance'], ['death', 'Defeat']]
   },
   {
@@ -1456,9 +1456,10 @@ const PAGE_CHANGES = {
     { v: '0.2.0', n: 'Bosses have a last stand at 20% health, and their hits give short debuffs.' }],
   'admin/install': [{ v: '0.2.0', n: 'New section.', isNew: true }],
   'admin/pack': [{ v: '0.2.0', n: 'New section.', isNew: true }],
-  'admin/config': [{ v: '0.2.0', n: 'New section.', isNew: true }],
   'admin/perms': [{ v: '0.2.0', n: 'New section.', isNew: true }],
   'admin/helpdesk': [{ v: '0.2.0', n: 'New section.', isNew: true }],
+  'admin/config': [{ v: '0.2.0', n: 'New section.', isNew: true }],
+  'admin/life': [{ v: '0.2.0', n: 'The leash distance can be changed with spawn-point-leash in bosses.yml.' }],
 };
 /** The "Updated in vX" (or "New in vX") badge for a page or section, linking to What's new; '' if it never changed. */
 function verBadge(key) {
@@ -1522,7 +1523,7 @@ const GUIDE = [
     <div class="steps">
       <div class="panel step"><b>Fixed spots</b><p>Admins place spawn points around the world. Each holds one boss at a time.</p></div>
       <div class="panel step"><b>Always there</b><p>These bosses never despawn. Their class is rolled from the odds set for that spot.</p></div>
-      <div class="panel step"><b>Leashed</b><p>If one strays more than 64 blocks from its spot, it gives up and walks home.</p></div>
+      <div class="panel step"><b>Leashed</b><p>If one strays too far from its spot (64 blocks unless the server changed it), it gives up and walks home.</p></div>
       <div class="panel step"><b>Respawn</b><p>After one is killed, a new one appears there 30 minutes later.</p></div>
       <div class="panel step"><b>Finding them</b><p><code>/af spawns</code> lists every spawn point with its world and coordinates, which boss lives there, its class odds, and whether a boss is there now or when the next one appears. The points in your world come first, nearest first.</p></div>
     </div>
@@ -1621,7 +1622,7 @@ const ADMIN_GUIDE = [
   ['config', 'Config files', () => `
     <p class="note" style="margin-top:0">Everything lives in <code>plugins/Apexforge</code>. Files marked <i>reload</i> apply with <code>/af admin reload</code>; the rest need a restart. Bosses already alive keep their stats until they're gone.</p>
     ${cmdRows([
-      ['bosses.yml', 'Each boss\'s base health, armor, armor toughness, damage multiplier, experience and phase 3 perks (<code>phase3: [damage, armor, regen]</code>; pick from damage, regen, armor, leech, heal50, speed and fast). <i>reload</i>'],
+      ['bosses.yml', 'Each boss\'s base health, armor, armor toughness, damage multiplier, experience and phase 3 perks (<code>phase3: [damage, armor, speed]</code>; pick from damage, regen, armor, leech, heal50, speed and fast). Also how far a boss may stray from its spawn point before it walks home (<code>spawn-point-leash</code>, 64 by default). <i>reload</i>'],
       ['drops.yml', 'Who gets loot (the minimum damage share, 5% by default) and the drop chances for each class: Enchantment Stones, boss materials, Heartstones and Socket Stones. <i>reload</i>'],
       ['summon_recipes.yml', 'The class catalysts and each boss\'s cauldron recipe. Also editable in game with <code>/af admin recipe</code>. <i>reload</i>'],
       ['helpdesk.yml', 'The Guild Help Desk: her name and skin, the free trials and the rental prices and times. <i>reload</i>'],
@@ -1669,7 +1670,7 @@ const ADMIN_GUIDE = [
     <div class="steps">
       <div class="panel step"><b>Stand on the ground</b><p>The point is saved at the centre of the block you stand on. The boss appears there, standing on the ground below it.</p></div>
       <div class="panel step"><b>Leave room for the body</b><p>The biggest bosses are about 2.5 blocks wide and 4.6 blocks tall, and Cinder Sovereign hovers above that. Clear at least a 5 × 5 area with 7 blocks of open air above it. Adding a point doesn't check for room, so check it yourself.</p></div>
-      <div class="panel step"><b>Plan a 64-block arena</b><p>The fight stays within 64 blocks of the point: past that, the boss gives up and goes home. Pick ground where players can move and fight in that circle.</p></div>
+      <div class="panel step"><b>Plan a 64-block arena</b><p>The fight stays within 64 blocks of the point: past that, the boss gives up and goes home. Pick ground where players can move and fight in that circle. The distance is <code>spawn-point-leash</code> in <code>bosses.yml</code>.</p></div>
       <div class="panel step"><b>Keep it away from builds</b><p>Boss attacks hit every living thing nearby: players, pets, villagers and mobs. Keep points well clear of towns, farms and player bases.</p></div>
       <div class="panel step"><b>100 blocks apart</b><p>Points in the same world must be at least 100 blocks apart. A point closer than that is refused, and the message names the point that's too close.</p></div>
     </div>`],
@@ -1703,7 +1704,7 @@ const ADMIN_GUIDE = [
     <div class="steps">
       <div class="panel step"><b>Wakes up near players</b><p>A point spawns its boss only while its chunk is loaded and a player (not in spectator) is within 128 blocks. It never loads chunks on its own.</p></div>
       <div class="panel step"><b>One boss at a time</b><p>Each point holds a single boss. It never despawns, however long nobody fights it.</p></div>
-      <div class="panel step"><b>Leashed</b><p>If the boss gets more than 64 blocks from its point, it drops its target and walks back. If it isn't home within about 10 seconds, it teleports there.</p></div>
+      <div class="panel step"><b>Leashed</b><p>If the boss gets more than 64 blocks from its point (<code>spawn-point-leash</code> in <code>bosses.yml</code>, at least 16), it drops its target and walks back. If it isn't home within about 10 seconds, it teleports there.</p></div>
       <div class="panel step"><b>Saved when unloaded</b><p>When its chunk unloads, the boss is put away with its boss, class and health. It comes back exactly as it was when the chunk loads again, with no entrance. The same happens across a server restart.</p></div>
       <div class="panel step"><b>Cooldown after a kill</b><p>Once the boss dies, the point waits 30 minutes (the default), then rolls a new boss and class. The cooldown is one setting shared by every point.</p></div>
       <div class="panel step"><b>Admin removals count</b><p>Removing a point's boss with the live-boss tools also starts the cooldown. Use Spawn now to skip it.</p></div>
@@ -1741,7 +1742,7 @@ const ADMIN_GUIDE = [
       <div class="panel step"><b>"Too close to spawn point p3"</b><p>Another point is within 100 blocks in the same world. Move further away, or remove the other point first.</p></div>
       <div class="panel step"><b>No boss appears</b><p>Check <code>/af admin spawn list</code>. <i>Next in N min</i> means it's on cooldown. <i>Waiting for a player nearby</i> means nobody is within 128 blocks or the chunk isn't loaded.</p></div>
       <div class="panel step"><b>The boss is stuck in blocks</b><p>The spot is too cramped. Remove the point and add it again on open ground, or clear the space around it.</p></div>
-      <div class="panel step"><b>It wanders into a build</b><p>The boss can roam up to 64 blocks from its point. Move the point further from anything you want left alone.</p></div>
+      <div class="panel step"><b>It wanders into a build</b><p>The boss can roam up to 64 blocks from its point. Move the point further from anything you want left alone, or lower <code>spawn-point-leash</code> in <code>bosses.yml</code>.</p></div>
       <div class="panel step"><b>I want a fresh boss now</b><p>Use Spawn now (<code>/af admin spawn now</code>). The current boss is removed without loot.</p></div>
       <div class="panel step"><b>Bedrock players, or players without the resource pack</b><p>They can't see the boss models, so they see each boss as a scaled-up vanilla mob that looks like it: Cinder Sovereign as a Blaze, Gravemaw as a Ravager, Kragmar as a Piglin Brute, Nythera as an Evoker, Scorchrot as a Husk and Vesskar as a Spider. It moves, takes hits and dies with the boss. Bedrock players are recognised when Geyser-Spigot or Floodgate is installed on this server; with Geyser only on a proxy (Velocity, BungeeCord) and no Floodgate here, they see nothing. Java players get the mob when your server sent them the pack and it didn't load, or when they choose <code>/af pack off</code>; a player your server never sent a pack to sees the real model, or purple-and-black cubes if they don't have the pack.</p></div>
     </div>`]
@@ -1911,6 +1912,7 @@ const RELEASES = [
       'Totems of Undying work exactly like vanilla.'],
     admin: [
       'bosses.yml has a new phase3 list per boss (damage, regen, armor, leech, heal50, speed, fast). A boss without the list uses its default perks, so existing config files keep working.',
+      'bosses.yml has spawn-point-leash: how far a boss may stray from its spawn point before it walks home (64 by default, at least 16; a file without the line uses 64).',
       '/af admin boss phase3 drops the nearest enraged boss to 20% health and starts its last stand, for testing.',
       'Apexforge no longer edits spigot.yml, and if it fails to load it disables only itself instead of stopping the server.',
       'The resource pack is unchanged: keep using Apexforge-ResourcePack-0.1.0-mc26.3.zip.'] },
