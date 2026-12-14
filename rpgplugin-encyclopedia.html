@@ -904,7 +904,7 @@ const STONES = [
   { id: 'oxygen', n: 'Oxygen', v: 0.36, u: 'flat', fits: ['Helmet'], d: 'Hold your breath longer underwater.' },
   { id: 'cooldown_reduction', n: 'Cooldown Reduction', v: 0.032, u: 'pct', minus: true, fits: ['Gear with a cooldown'], d: 'Shortens that item\'s own cooldown, up to 80%. Set bonuses are not affected.' },
   { id: 'chance_amplifier', n: 'Chance Amplifier', v: 0.032, u: 'pct', fits: ['Gear with a chance effect'], d: 'Multiplies that item\'s own chances: +80% turns a 20% chance into 36%. Set bonuses are not affected.' },
-  { id: 'armor_ignore', n: 'Armor Ignore', v: 0.02, u: 'pct', bare: true, fits: ['Flametip Rapier', 'Stillwater Katana', 'Wraithguard Blade', 'Amethyst Echo Axe', 'Blacksun Executioner', 'Prism Stride Blade'], d: 'That weapon\'s direct hits ignore this much of the target\'s Armor, up to 50%. Adds to the pierce Flametip Rapier already has.' },
+  { id: 'armor_ignore', n: 'Armor Ignore', v: 0.02, u: 'pct', bare: true, fits: ['Swords', 'Axes', 'Bows', 'Crossbows'], d: 'That weapon\'s direct hits and arrows ignore this much of the target\'s Armor, up to 50%. Adds to the pierce Flametip Rapier already has.' },
   { id: 'draw_speed', n: 'Draw Speed', v: 0.28, u: 'secs', minus: true, fits: ['Sinewhorn Bow', 'Stormstring Warbow', 'Deathmark Recurve', 'Runeburn Bow', 'Cinderstorm Katana', 'Prism Stride Blade', 'Bloomvine Blade', 'Stillwater Katana'], d: 'Shortens that item\'s draw or charge time, up to 7 seconds. Never below 1 second.' }
 ];
 
@@ -1349,7 +1349,7 @@ function pageStones() {
         <td class="num">${stoneValue(s, s.v)}</td><td class="num">${stoneValue(s, s.v * 5)}</td><td class="num">${stoneValue(s, s.v * 25)}</td><td class="num">${capText(s)}</td></tr>`).join('')}
     </tbody></table></div>
     <p class="note">Every boss drops Enchantment Stones for a random stat. Higher classes drop higher levels: D Lv 1, C Lv 1-2, B Lv 2-3, A Lv 3-4, S Lv 4-5. A stone's level can't be raised, so the higher levels only come from harder bosses. Stone Reroll in the Combine Forge trades 2 stones of one level and 1 Socket Stone of that tier for a random stone of that level.</p>
-    <p class="note">The last four stones change a gear skill, so they only fit the gear listed for them or with that kind of skill. On a server with gear skill effects switched off they do not drop.</p>
+    <p class="note">The last four stones change a skill or a hit instead of adding a stat. Armor Ignore fits any sword, axe, bow or crossbow; the other three only fit the gear listed for them or with that kind of skill. On a server with gear skill effects switched off they do not drop.</p>
 
     <h2>Socket Stones</h2>
     <div class="cards3">${[1, 2, 3, 4, 5].map(t => { const c = CLASSES[t - 1]; return `<div class="panel mat" style="--bc:${c.color}"><span class="ic"><img class="px" src="${itemImg('socket_stone_tier_' + t)}" alt=""></span><span><b>Tier ${ROMAN[t]} Socket Stone</b><p>Unlocks socket slot ${t} on a crafted gear item. ${60 - t * 10}% chance to work.</p><span class="mt">Drops from class <span class="cls" style="color:${c.color};padding:1px 5px;font-size:11px">${c.c}</span> bosses · ${c.sock[0]}% per player</span></span></div>`; }).join('')}</div>
@@ -2192,7 +2192,7 @@ const RELEASES = [
     notes: [
       '52 new tools: a pickaxe, axe, shovel and hoe for 13 armor sets, each with Telekinesis. Crafted from 1 material of the set\'s boss and the netherite tool.',
       'Every tool has five stats of its own. Tools hit softer than any weapon, take no Enchantment Stones and get no damage from Refine; the Nightglass Axe hits for 8 (was 10).',
-      'Four new Enchantment Stones: Cooldown Reduction (up to 80%), Chance Amplifier (up to +80%), Armor Ignore (up to 50%) and Draw Speed (up to 7 seconds). Each fits only gear with that kind of skill.',
+      'Four new Enchantment Stones: Cooldown Reduction (up to 80%), Chance Amplifier (up to +80%), Armor Ignore (up to 50%) and Draw Speed (up to 7 seconds). Armor Ignore fits any sword, axe, bow or crossbow; the other three fit only gear with that kind of skill.',
       'Combine Forge: Stone Reroll trades 2 stones of one level and 1 Socket Stone of that tier for 1 random stone of that level.',
       'Combine Forge: Level a Stone is gone. Stones can\'t be upgraded, so higher levels only come from higher-class bosses.',
       'Refining from +11 to +12 also takes 1 World Boss Heartstone.',
