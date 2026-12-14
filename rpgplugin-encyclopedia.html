@@ -1241,7 +1241,7 @@ function pageItem(id) {
         <p class="note" style="margin:10px 0 0">The vanilla item is upgraded: its enchantments carry over. A crafted piece starts with 0 sockets.</p>
       </div>
       <div class="panel"><h3>Combine Forge</h3><dl class="kv">
-        <dt>Repair &amp; Refine</dt><dd>1 of ${recipe.mats.map(m => `<a href="#/material/${m}">${esc(MAT[m].name)}</a>`).join(' or ')} per attempt</dd>
+        <dt>Repair &amp; Refine</dt><dd>1 of ${recipe.mats.map(m => `<a href="#/material/${m}">${esc(MAT[m].name)}</a>`).join(' or ')} per attempt. The step to +12 also takes a <a href="#/stones">World Boss Heartstone</a></dd>
         <dt>Refine bonus</dt><dd>${refineBonus}${g.type !== 'tool' ? ' Refine 6 and 12 also unlock stronger tiers of the skill.' : ''}</dd>
         <dt>Sockets</dt><dd>${g.type === 'tool' ? 'Tools take no Enchantment Stones.' : 'Up to 5, opened one at a time with Socket Stones. <a href="#/stones">Which stones fit</a>'}</dd>
       </dl></div>
@@ -1348,15 +1348,15 @@ function pageStones() {
         <td><span class="slotchips">${s.fits.map(f => `<span class="chip">${esc(f)}</span>`).join('')}</span></td>
         <td class="num">${stoneValue(s, s.v)}</td><td class="num">${stoneValue(s, s.v * 5)}</td><td class="num">${stoneValue(s, s.v * 25)}</td><td class="num">${capText(s)}</td></tr>`).join('')}
     </tbody></table></div>
-    <p class="note">Every boss drops Enchantment Stones for a random stat. Higher classes drop higher levels: D Lv 1, C Lv 1-2, B Lv 2-3, A Lv 3-4, S Lv 4-5. Grow a stone in the Combine Forge with Level a Stone, or trade 3 stones of one level for a random one with Stone Reroll.</p>
+    <p class="note">Every boss drops Enchantment Stones for a random stat. Higher classes drop higher levels: D Lv 1, C Lv 1-2, B Lv 2-3, A Lv 3-4, S Lv 4-5. A stone's level can't be raised, so the higher levels only come from harder bosses. Stone Reroll in the Combine Forge trades 2 stones of one level and 1 Socket Stone of that tier for a random stone of that level.</p>
     <p class="note">The last four stones change a gear skill, so they only fit the gear listed for them or with that kind of skill. On a server with gear skill effects switched off they do not drop.</p>
 
     <h2>Socket Stones</h2>
     <div class="cards3">${[1, 2, 3, 4, 5].map(t => { const c = CLASSES[t - 1]; return `<div class="panel mat" style="--bc:${c.color}"><span class="ic"><img class="px" src="${itemImg('socket_stone_tier_' + t)}" alt=""></span><span><b>Tier ${ROMAN[t]} Socket Stone</b><p>Unlocks socket slot ${t} on a crafted gear item. ${60 - t * 10}% chance to work.</p><span class="mt">Drops from class <span class="cls" style="color:${c.color};padding:1px 5px;font-size:11px">${c.c}</span> bosses · ${c.sock[0]}% per player</span></span></div>`; }).join('')}</div>
-    <p class="note">Sockets open in order: a Tier N stone opens socket N, so a piece with 2 sockets needs a Tier III stone next. Use Socket Unlock in the Combine Forge. It works 50% of the time with a Tier I stone, 40% with Tier II, 30% with Tier III, 20% with Tier IV and 10% with Tier V. The stone is used up either way. Socket Stone Upgrade in the Combine Forge trades 10 Socket Stones of one tier for 1 of the next, up to Tier V.</p>
+    <p class="note">Sockets open in order: a Tier N stone opens socket N, so a piece with 2 sockets needs a Tier III stone next. Use Socket Unlock in the Combine Forge. It works 50% of the time with a Tier I stone, 40% with Tier II, 30% with Tier III, 20% with Tier IV and 10% with Tier V. The stone is used up either way. A Socket Stone's tier can't be raised.</p>
 
     <h2>World Boss Heartstone</h2>
-    <div class="panel mat" style="--bc:#ffd700"><span class="ic"><img class="px" src="${itemImg('gear_core_item')}" alt=""></span><span><b>World Boss Heartstone</b><p>A crystallized fragment of a World Boss's essence.</p>
+    <div class="panel mat" style="--bc:#ffd700"><span class="ic"><img class="px" src="${itemImg('gear_core_item')}" alt=""></span><span><b>World Boss Heartstone</b><p>A crystallized fragment of a World Boss's essence. Every gear recipe takes one, and so does the last Refine step, to +12.</p>
       <span class="mt">Every weapon and armor recipe needs one (tools and elytra don't). Every boss drops it: ${CLASSES.map(c => `<b style="color:${c.color}">${c.c}</b> ${c.core}%`).join(' · ')}.</span></span></div>`;
 }
 
@@ -1553,8 +1553,11 @@ const PAGE_CHANGES = {
     { v: '0.2.0', n: 'Rented gear comes packed in a Rental Crate. Its rental time starts when you open it.' },
     { v: '0.2.0', n: 'Rented gear comes with Unbreaking V, plus Sharpness V, Power V or Protection IV.' },
     { v: '0.2.0', n: 'Guild gear also stays with you on servers with grave or death-chest plugins.' }],
+  'guide/refine': [{ v: '0.2.0', n: 'The step to +12 also takes a World Boss Heartstone.' }],
   'guide/forge': [
-    { v: '0.2.0', n: 'New: Stone Reroll (3 stones of a level for 1 random one) and Socket Stone Upgrade (10 of a tier for 1 of the next).' },
+    { v: '0.2.0', n: 'New: Stone Reroll (2 stones of a level and 1 Socket Stone of that tier for 1 random stone of that level).' },
+    { v: '0.2.0', n: 'Level a Stone is gone: stones can\'t be upgraded.' },
+    { v: '0.2.0', n: 'Refining to +12 also takes a World Boss Heartstone.' },
     { v: '0.2.0', n: 'Remove Stone costs 1 Socket Stone of the stone\'s Level tier, instead of glowstone, redstone and blaze rods.' }],
   'boss/nythera': [
     { v: '0.2.0', n: 'New: a last stand (phase 3) at 20% health, with three perks and a new attack.' },
@@ -1725,9 +1728,7 @@ const GUIDE = [
       ['/af forge refine &lt;gear&gt; [material]', 'One refine attempt.'],
       ['/af forge repair &lt;gear&gt; [material]', 'Repair broken gear.'],
       ['/af forge remove &lt;gear&gt; &lt;socket&gt;', 'Take the stone out of socket 1 to 5.'],
-      ['/af forge level &lt;stat&gt; &lt;level&gt; [donor level]', 'Level a stone with a second one of the same stat.'],
-      ['/af forge reroll &lt;level&gt; &lt;stat&gt; &lt;stat&gt; &lt;stat&gt;', '3 stones of one level for 1 random stone of that level.'],
-      ['/af forge upgrade &lt;tier&gt;', '10 Socket Stones of a tier for 1 of the next.'],
+      ['/af forge reroll &lt;level&gt; &lt;stat&gt; &lt;stat&gt;', '2 stones of one level and 1 Socket Stone of that tier for 1 random stone of that level.'],
       ['/af loot', 'Your loot record.'],
       ['/af loot withdraw &lt;item&gt; [amount|all]', 'Turn entries into real items.'],
       ['/af loot deposit all|hand|&lt;item&gt;', 'Put loot from your bag into the record (only if an admin has set you to record).']
@@ -1782,7 +1783,7 @@ const GUIDE = [
       <div class="panel step"><b>Last stand</b><p>At 20% health a boss enters phase 3: it gains three perks, such as more damage, healing or speed, and a new attack. Each boss's page lists them.</p></div>
       <div class="panel step"><b>Every hit stings</b><p>Each boss's hits also give a short debuff, like Weakness, Slowness, Poison or Wither. Each boss's page says which.</p></div>
       <div class="panel step"><b>Your share</b><p>Everyone who dealt at least 5% of the damage gets loot.</p></div>
-      <div class="panel step"><b>Guaranteed drop</b><p>Each drop is rolled for you. If you roll nothing, you still get one random item from the boss's pool.</p></div>
+      <div class="panel step"><b>Guaranteed drop</b><p>Each drop is rolled for you. If you roll nothing, you still get one random item from the boss's pool. A server can turn this off.</p></div>
       <div class="panel step"><b>It's yours</b><p>Your loot is locked to you: nobody else can pick it up. Each drop floats your name above it ("Name's Loot"), so everyone can tell whose pile is whose.</p></div>
       <div class="panel step"><b>What drops</b><p>Boss materials, World Boss Heartstones, Socket Stones and Enchantment Stones. Higher classes drop more, and better.</p></div>
     </div>`],
@@ -1811,15 +1812,13 @@ const GUIDE = [
     <div class="steps">
       <div class="panel step"><b>Socket a Stone</b><p>Put a loose Enchantment Stone into an open socket on your gear. Always works.</p></div>
       <div class="panel step"><b>Socket Unlock</b><p>Feed a Socket Stone of the right tier to give your gear one more socket. Tier I works 50% of the time, down to 10% for Tier V. The stone is used up either way.</p></div>
-      <div class="panel step"><b>Level a Stone</b><p>Feed a stone of the same stat to grow a loose stone: 50% chance per level of the donor.</p></div>
       <div class="panel step"><b>Remove Stone</b><p>Take a socketed stone back out, for 1 Socket Stone whose tier matches the stone's Level (a Lv 3 stone costs a Tier III Socket Stone).</p></div>
-      <div class="panel step"><b>Stone Reroll</b><p>Trade 3 Enchantment Stones of the same level, of any stats, for 1 stone of that level with a random stat.</p></div>
-      <div class="panel step"><b>Socket Stone Upgrade</b><p>Trade 10 Socket Stones of one tier for 1 of the next tier. Tier V is the highest.</p></div>
+      <div class="panel step"><b>Stone Reroll</b><p>Trade 2 Enchantment Stones of the same level, of any stats, plus 1 Socket Stone whose tier matches that level, for 1 stone of that level with a random stat.</p></div>
       <div class="panel step"><b>Repair</b><p>Fix broken gear with 1 of its own crafting materials. Broken gear gives no stone stats until repaired.</p></div>
-      <div class="panel step"><b>Refine</b><p>Spend 1 crafting material to raise Refine by one, up to +12. See below.</p></div>
+      <div class="panel step"><b>Refine</b><p>Spend 1 crafting material to raise Refine by one, up to +12. The last step also takes a World Boss Heartstone. See below.</p></div>
     </div>`],
   ['refine', 'Refine', () => `
-    <p class="note" style="margin-top:0">In the forge's Refine mode, spend 1 of the item's crafting materials to raise its Refine by one. The material is used up whether it works or not. A refined item shows it in its name, like <b style="color:var(--text)">+6</b>.</p>
+    <p class="note" style="margin-top:0">In the forge's Refine mode, spend 1 of the item's crafting materials to raise its Refine by one. The step from +11 to +12 also takes 1 World Boss Heartstone from your inventory. Everything spent is used up whether it works or not. A refined item shows it in its name, like <b style="color:var(--text)">+6</b>. Servers can change the costs; the forge shows what the next step takes.</p>
     <div class="panel tablewrap"><table class="t"><thead><tr><th>Step</th>${REFINE_ODDS.map((_, i) => `<th>+${i + 1}</th>`).join('')}</tr></thead><tbody><tr><td>Chance</td>${REFINE_ODDS.map(c => `<td class="num" style="color:${c === 100 ? '#7dff9a' : c >= 60 ? 'var(--gold2)' : '#ff8a80'}">${c}%</td>`).join('')}</tr></tbody></table></div>
     <div class="steps" style="margin-top:14px">
       <div class="panel step"><b>Bonus stats</b><p>Each level: swords and axes +0.1 Attack Damage, armor +0.1 Armor per piece, bows and crossbows Movement Speed (up to +20% at +12).</p></div>
@@ -1872,7 +1871,8 @@ const ADMIN_GUIDE = [
     <p class="note" style="margin-top:0">Everything lives in <code>plugins/Apexforge</code>. Files marked <i>reload</i> apply with <code>/af admin reload</code>; the rest need a restart. Bosses already alive keep their stats until they're gone.</p>
     ${cmdRows([
       ['bosses.yml', 'Each boss\'s base health, armor, armor toughness, damage multiplier, experience and phase 3 perks (<code>phase3: [damage, armor, speed]</code>; pick from damage, regen, armor, leech, heal50, speed and fast). Also how far a boss may stray from its spawn point before it walks home (<code>spawn-point-leash</code>, 64 by default). <i>reload</i>'],
-      ['drops.yml', 'Who gets loot (the minimum damage share, 5% by default) and the drop chances for each class: Enchantment Stones, boss materials, Heartstones and Socket Stones. <i>reload</i>'],
+      ['drops.yml', 'Who gets loot (the minimum damage share, 5% by default) and the drop chances for each class: Enchantment Stones, boss materials, Heartstones and Socket Stones. <code>guaranteed-drop: false</code> gives nothing to a player whose rolls all miss (default <code>true</code>: they get one random item). <i>reload</i>'],
+      ['refine.yml', 'What each Refine attempt costs: <code>recipe-material</code> (how many of the item\'s own material, 1 by default, 0 for none) and <code>extra</code>, more items for reaching a given level, such as <code>12: {heartstone: 1}</code> (the default). Takes loot names and vanilla item names. <i>reload</i>'],
       ['summon_recipes.yml', 'The class catalysts and each boss\'s cauldron recipe. Also editable in game with <code>/af admin recipe</code>. <i>reload</i>'],
       ['helpdesk.yml', 'The Guild Help Desk: her name and skin, the free trials and the rental prices and times. <i>reload</i>'],
       ['admin_commands.yml', 'Optional name lists that limit the give commands to certain admins. Empty means every admin. <i>reload</i>'],
@@ -1920,7 +1920,7 @@ AF {"v":1,"cmd":"boss_loot","ok":true,"boss":"kragmar","class":"D","share":61.2,
       ['recipe', 'With an id: <code>base</code>, <code>base_have</code>, <code>ingredients</code> (<code>key</code>, <code>need</code>, <code>bag</code>, <code>record</code>, <code>vanilla</code>), <code>ready</code>. Without: <code>ready</code> and <code>loot_ready</code> id lists.'],
       ['craft', '<code>id</code> and the <code>slot</code> the new gear is in.'],
       ['gear', '<code>gear</code>: <code>slot</code>, <code>id</code>, <code>name</code>, <code>refine</code>, <code>sockets</code>, <code>stones</code>, <code>broken</code>, <code>loan</code>.'],
-      ['forge', '<code>action</code>, <code>used</code>, <code>success</code> (unlock and refine can fail), <code>got</code> (a stone made), <code>gear</code> (as above).'],
+      ['forge', '<code>action</code>, <code>used</code> (an item name; for refine and reroll an object of item name to amount), <code>success</code> (unlock and refine can fail), <code>got</code> (a stone made), <code>gear</code> (as above). A refine or reroll refused for a shortage can carry <code>missing</code> (item name to amount short).'],
       ['loot', '<code>mode</code> (record or drop) and <code>items</code>; for withdraw and deposit, what moved.'],
       ['boss_loot', 'Sent when a boss you fought dies: your <code>share</code> in percent, <code>to</code> (record, ground, or none if below the minimum) and <code>items</code>.']
     ])}
@@ -2188,12 +2188,14 @@ document.getElementById('mrhead').outerHTML = modrinthBtn('ghost');
 const PLATFORMS = { paper: 'Paper' };
 const RELEASES = [
   { platform: 'paper', mc: '26.3', name: 'Beta 0.2.0', ver: '0.2.0', channel: 'Beta', date: '2026-12-14',
-    summary: 'Bosses get a last stand, two new attacks each and real collision; 52 new tools, four new stones, stone reroll and Socket Stone upgrade; a new resource pack; a gear balance pass; rental crates.',
+    summary: 'Bosses get a last stand, two new attacks each and real collision; 52 new tools, four new stones, stone reroll, and stones can no longer be upgraded; a new resource pack; a gear balance pass; rental crates.',
     notes: [
       '52 new tools: a pickaxe, axe, shovel and hoe for 13 armor sets, each with Telekinesis. Crafted from 1 material of the set\'s boss and the netherite tool.',
       'Every tool has five stats of its own. Tools hit softer than any weapon, take no Enchantment Stones and get no damage from Refine; the Nightglass Axe hits for 8 (was 10).',
       'Four new Enchantment Stones: Cooldown Reduction (up to 80%), Chance Amplifier (up to +80%), Armor Ignore (up to 50%) and Draw Speed (up to 7 seconds). Each fits only gear with that kind of skill.',
-      'Combine Forge: Stone Reroll trades 3 stones of one level for 1 random stone of that level, and Socket Stone Upgrade trades 10 Socket Stones of a tier for 1 of the next.',
+      'Combine Forge: Stone Reroll trades 2 stones of one level and 1 Socket Stone of that tier for 1 random stone of that level.',
+      'Combine Forge: Level a Stone is gone. Stones can\'t be upgraded, so higher levels only come from higher-class bosses.',
+      'Refining from +11 to +12 also takes 1 World Boss Heartstone.',
       'A new resource pack with new models for most items.',
       'Bow and crossbow arrow trails are much shorter and start farther from the shooter, so they no longer hide the target.',
       'Tallyhook Blade\'s text gives its 20% chance to mark.',
@@ -2226,6 +2228,7 @@ const RELEASES = [
       '/af admin boss phase3 drops the nearest enraged boss to 20% health and starts its last stand, for testing.',
       'Apexforge no longer edits spigot.yml, and if it fails to load it disables only itself instead of stopping the server.',
       'gear_settings.yml has a new cooldown-board setting (default true; a file without the line uses true).',
+      'drops.yml has a new guaranteed-drop setting (default true; a file without the line uses true). The new refine.yml sets what each Refine attempt costs.',
       'The resource pack has changed: switch to Apexforge-ResourcePack-0.2.0-mc26.3.zip.'] },
   { platform: 'paper', mc: '26.3', name: 'Beta 0.1.0', ver: '0.1.0', channel: 'Beta', date: '2026-12-07',
     summary: 'The first beta: six bosses, their gear, the Combine Forge and the Guild Help Desk.',
