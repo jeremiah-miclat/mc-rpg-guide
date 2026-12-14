@@ -1651,6 +1651,8 @@ const PAGE_CHANGES = {
   'guide/fighting': [
     { v: '0.2.0', n: 'Bosses have a last stand at 20% health, and their hits give short debuffs.' },
     { v: '0.2.0', n: 'Each boss drop shows its owner\'s name above it.' }],
+  'admin/bots': [{ v: '0.2.0', n: 'New section.', isNew: true }],
+  'guide/commands': [{ v: '0.2.0', n: 'New section.', isNew: true }],
   'admin/install': [{ v: '0.2.0', n: 'New section.', isNew: true }],
   'admin/pack': [{ v: '0.2.0', n: 'New section.', isNew: true }],
   'admin/perms': [{ v: '0.2.0', n: 'New section.', isNew: true }],
@@ -1663,7 +1665,8 @@ const PAGE_CHANGES = {
     { v: '0.2.0', n: 'Dynamic spots roll the class from your Hunter Rank.' }],
   'guide/rank': [{ v: '0.2.0', n: 'New section.', isNew: true }],
   'guide/start': [{ v: '0.2.0', n: 'New: a cooldown board for your gear skills, with /af cooldowns to hide it.' },
-    { v: '0.2.0', n: 'New command: /af record.' }],
+    { v: '0.2.0', n: 'New command: /af record.' },
+    { v: '0.2.0', n: 'New commands: /af recipe, /af gear and /af loot.' }],
   'admin/dynamic': [{ v: '0.2.0', n: 'New section.', isNew: true }],
   'admin/manage': [{ v: '0.2.0', n: 'Spawn point mode (fixed or dynamic) and class limits.' }],
   'admin/setters': [{ v: '0.2.0', n: 'Spawn setters can also change a point\'s mode and class limits.' }],
@@ -1708,8 +1711,30 @@ const GUIDE = [
     </div>
     <h3 style="margin:22px 0 12px">Commands</h3>
     <div class="cmds">
-      ${[['/af', 'Opens the Apexforge menu: every feature in one place.'], ['/af guide', 'The step-by-step guide, in game.'], ['/af wiki', 'The item encyclopedia, in game.'], ['/af bosses', 'Every boss, its summon recipe and its drops.'], ['/af spawns', 'Every boss spawn point on the server: its world, coordinates, boss and when the next one appears.'], ['/af record', 'Your boss record and Hunter Rank.'], ['/af cooldowns', 'Show or hide your cooldown board: a sidebar saying whether the skills on your gear are ready. It stays hidden while the server\'s own sidebar is showing.'],['/af craft', 'Craft gear and elytra skins.'], ['/af forge', 'The Combine Forge: sockets, stones, repair, refine.'], ['/af stats', 'Your live stats, with caps and warnings.'], ['/af elytra', 'Your elytra and rocket loadout.'], ['/af pack', 'Choose how custom items look: on if you have the resource pack, off for the vanilla look, auto to let the server decide.'], ['/af website', 'Sends a link to this site.'], ['/af help', 'Lists every command.']].map(([c, d]) => `<div class="panel cmd"><code>${c}</code><span>${d}</span></div>`).join('')}
+      ${[['/af', 'Opens the Apexforge menu: every feature in one place.'], ['/af guide', 'The step-by-step guide, in game.'], ['/af wiki', 'The item encyclopedia, in game.'], ['/af bosses', 'Every boss, its summon recipe and its drops.'], ['/af spawns', 'Every boss spawn point on the server: its world, coordinates, boss and when the next one appears.'], ['/af record', 'Your boss record and Hunter Rank.'], ['/af cooldowns', 'Show or hide your cooldown board: a sidebar saying whether the skills on your gear are ready. It stays hidden while the server\'s own sidebar is showing.'],['/af craft', 'Craft gear and elytra skins.'], ['/af forge', 'The Combine Forge: sockets, stones, repair, refine.'], ['/af stats', 'Your live stats, with caps and warnings.'], ['/af elytra', 'Your elytra and rocket loadout.'], ['/af pack', 'Choose how custom items look: on if you have the resource pack, off for the vanilla look, auto to let the server decide.'], ['/af recipe', 'What a craft needs and what you have. See <a href="#/guide/commands">Playing by command</a>.'], ['/af gear', 'Your gear with its sockets, refine and broken state.'], ['/af loot', 'Your loot record.'], ['/af website', 'Sends a link to this site.'], ['/af help', 'Lists every command.']].map(([c, d]) => `<div class="panel cmd"><code>${c}</code><span>${d}</span></div>`).join('')}
     </div>`],
+  ['commands', 'Playing by command', () => `
+    <p class="note" style="margin-top:0">Crafting and forging also work as plain commands, with the same costs and rules as the menus. Handy for quick crafts, and for bots. <code>/af craft</code> and <code>/af forge</code> with nothing after them open the menus as usual.</p>
+    ${cmdRows([
+      ['/af recipe', 'What you can craft now, and what you have enough boss loot for.'],
+      ['/af recipe &lt;id&gt;', 'What one craft needs, and how much of it is in your bag and your loot record.'],
+      ['/af craft &lt;id&gt; [slot]', 'Craft it. The plain netherite piece (or bow, elytra...) you wear or hold is upgraded and keeps its enchantments; else the best-enchanted one in your bag.'],
+      ['/af gear', 'Your gear: where it is, id, sockets, refine, broken.'],
+      ['/af forge socket &lt;gear&gt; &lt;stat&gt; [level]', 'Socket a stone, e.g. <code>/af forge socket head max_health</code>.'],
+      ['/af forge unlock &lt;gear&gt;', 'Try to open the next socket with a Socket Stone.'],
+      ['/af forge refine &lt;gear&gt; [material]', 'One refine attempt.'],
+      ['/af forge repair &lt;gear&gt; [material]', 'Repair broken gear.'],
+      ['/af forge remove &lt;gear&gt; &lt;socket&gt;', 'Take the stone out of socket 1 to 5.'],
+      ['/af forge level &lt;stat&gt; &lt;level&gt; [donor level]', 'Level a stone with a second one of the same stat.'],
+      ['/af forge reroll &lt;level&gt; &lt;stat&gt; &lt;stat&gt; &lt;stat&gt;', '3 stones of one level for 1 random stone of that level.'],
+      ['/af forge upgrade &lt;tier&gt;', '10 Socket Stones of a tier for 1 of the next.'],
+      ['/af loot', 'Your loot record.'],
+      ['/af loot withdraw &lt;item&gt; [amount|all]', 'Turn entries into real items.'],
+      ['/af loot deposit all|hand|&lt;item&gt;', 'Put loot from your bag into the record (only if an admin has set you to record).']
+    ])}
+    <p class="note"><b>Naming gear:</b> <code>hand</code>, <code>offhand</code>, <code>head</code>, <code>chest</code>, <code>legs</code>, <code>feet</code>, an inventory slot from 0 to 35, or the gear id such as <code>keen_eye</code>. Gear is changed where it is, worn or not.</p>
+    <p class="note"><b>Item names:</b> <code>heartstone</code>, a material such as <code>warlords_tusk</code>, <code>socket_stone_1</code> to <code>socket_stone_5</code>, and <code>stone_&lt;stat&gt;_&lt;level&gt;</code> such as <code>stone_max_health_3</code>. Press Tab to complete them.</p>
+    <p class="note"><b>Loot record:</b> a count of boss loot kept for you instead of items. Crafting and forging by command spend your bag first, then the record. The menus use only your bag, so withdraw first. Vanilla ingredients always come from your bag.</p>`],
   ['summoning', 'Summoning a boss', () => `
     <div class="steps">
       <div class="panel step"><b>1. Fill a cauldron</b><p>Fill a cauldron with water.</p></div>
@@ -1856,6 +1881,7 @@ const ADMIN_GUIDE = [
       ['spawn_points.yml', 'Boss spawn areas and their cooldown. Written by the plugin; change them in game. <i>reload</i>'],
       ['dynamic_spawns.yml', 'Hunter Rank and dynamic spawn points: who decides the class (range), the clear share, clears per rank, the solo share, whether summoned bosses count, deaths before struggling, the grow range and the class odds for each rank. <i>reload</i>'],
       ['boss_records.yml', 'Every player\'s boss record. Written by the plugin; reset a player with <code>/af admin record &lt;player&gt; reset</code>.'],
+      ['loot_records.yml', 'Each player\'s loot record and whether new loot goes there. Written by the plugin; change the mode with <code>/af admin loot</code>. <i>reload</i>'],
       ['spawn_setters.yml', 'Players allowed to set up spawn points. Written by the plugin. <i>reload</i>'],
       ['help_desks.yml', 'Where each help desk stands. Written by the plugin.'],
       ['guild_loans.yml', 'Who has used which free trial. Written by the plugin. <i>reload</i>']
@@ -1865,6 +1891,7 @@ const ADMIN_GUIDE = [
     ${cmdRows([
       ['/af admin spawn add [boss|random] D 20 C 30 ...', 'A boss spawn point at your feet, with class odds.'],
       ['/af admin spawn list|tp|now|remove|set|boss|mode|limits|cooldown', 'Manage spawn points (no id: the nearest).'],
+      ['/af admin loot &lt;player&gt; record|drop', 'Send a player\'s boss loot to their loot record, for <a href="#/admin/bots">bots</a>. With no mode: shows it.'],
       ['/af admin record &lt;player&gt; [reset]', 'A player\'s boss record and Hunter Rank, or wipe it. <code>/af record &lt;player&gt;</code> opens it as a screen.'],
       ['/af admin boss summon &lt;boss&gt; [class] [instant]', 'Summon a boss 3 blocks ahead.'],
       ['/af admin boss list|tp [n]|remove [all]', 'Live bosses. Removing one gives no loot.'],
@@ -1876,6 +1903,28 @@ const ADMIN_GUIDE = [
       ['/af admin helpdesk ...', 'Place and configure Guild Help Desks (see below).'],
       ['/af admin reload', 'Reload the config files marked <i>reload</i> above.']
     ])}`],
+  ['bots', 'Bots and scripts', () => `
+    <p class="note" style="margin-top:0">A bot plays through ordinary commands and chat, so it works on any server and from any computer. It needs no console, no file access and no menu clicking.</p>
+    <div class="steps">
+      <div class="panel step"><b>1. Turn on replies</b><p>The bot types <code>/af api on</code> once. It stays on for that player.</p></div>
+      <div class="panel step"><b>2. Send its loot to a record</b><p>You run <code>/af admin loot &lt;player&gt; record</code> (console works too). Its boss loot then arrives as numbers: nothing to walk to, nothing to despawn, nothing lost on death. <code>drop</code> turns it off again.</p></div>
+      <div class="panel step"><b>3. Play by command</b><p>It uses the commands in <a href="#/guide/commands">Playing by command</a>.</p></div>
+    </div>
+    <p class="note">The loot record has no size limit and is safe on death, so it is an advantage over other players. That is why only admins can turn it on.</p>
+    <h3 style="margin:22px 0 12px">The replies</h3>
+    <p class="note">Each command answers its player with one extra line: <code>AF </code> followed by JSON. Every line has <code>v</code> (version, now 1), <code>cmd</code> and <code>ok</code>. A refusal has <code>error</code> (a fixed code) and <code>message</code> (for people). New fields may be added later, so ignore the ones you don't know.</p>
+    <pre class="panel" style="overflow:auto;padding:14px">AF {"v":1,"cmd":"craft","ok":true,"id":"keen_eye","slot":"12"}
+AF {"v":1,"cmd":"craft","ok":false,"error":"missing","message":"...","id":"keen_eye","missing":{"warlords_tusk":1}}
+AF {"v":1,"cmd":"boss_loot","ok":true,"boss":"kragmar","class":"D","share":61.2,"to":"record","items":{"heartstone":1}}</pre>
+    ${cmdRows([
+      ['recipe', 'With an id: <code>base</code>, <code>base_have</code>, <code>ingredients</code> (<code>key</code>, <code>need</code>, <code>bag</code>, <code>record</code>, <code>vanilla</code>), <code>ready</code>. Without: <code>ready</code> and <code>loot_ready</code> id lists.'],
+      ['craft', '<code>id</code> and the <code>slot</code> the new gear is in.'],
+      ['gear', '<code>gear</code>: <code>slot</code>, <code>id</code>, <code>name</code>, <code>refine</code>, <code>sockets</code>, <code>stones</code>, <code>broken</code>, <code>loan</code>.'],
+      ['forge', '<code>action</code>, <code>used</code>, <code>success</code> (unlock and refine can fail), <code>got</code> (a stone made), <code>gear</code> (as above).'],
+      ['loot', '<code>mode</code> (record or drop) and <code>items</code>; for withdraw and deposit, what moved.'],
+      ['boss_loot', 'Sent when a boss you fought dies: your <code>share</code> in percent, <code>to</code> (record, ground, or none if below the minimum) and <code>items</code>.']
+    ])}
+    <p class="note">Error codes: usage, unknown_id, unknown_item, unknown_stat, not_found, missing, bad_base, broken, not_broken, full, wrong_item, wrong_material, max, empty, loan, stacked, no_recipe, no_space, not_allowed, dead.</p>`],
   ['helpdesk', 'The Guild Help Desk', () => `
     <p class="note" style="margin-top:0">A receptionist who lends new players boss gear for free and rents it out to everyone. A good place is your spawn.</p>
     <div class="steps">
@@ -2167,15 +2216,17 @@ const RELEASES = [
       'Guild gear (trials and rentals) stays with you on servers with grave or death-chest plugins.',
       'Remove Stone costs 1 Socket Stone of the stone\'s Level tier.',
       'Final Damage stones scale with your attack meter like any vanilla hit; the extra spam-click penalty is gone.',
-      'Totems of Undying work exactly like vanilla.'],
+      'Totems of Undying work exactly like vanilla.',
+      'Crafting and forging work as commands too: /af recipe, /af craft <id>, /af forge <action>, /af gear and /af loot.'],
     admin: [
+      'For bots: /af admin loot <player> record keeps a player\'s boss loot as a record instead of items, and /af api on makes every command answer with a JSON line.',
       'bosses.yml has a new phase3 list per boss (damage, regen, armor, leech, heal50, speed, fast). A boss without the list uses its default perks, so existing config files keep working.',
       'bosses.yml has spawn-point-leash: how far a boss may stray from its spawn point before it walks home (64 by default, at least 16; a file without the line uses 64).',
       'Spawn points can be dynamic: /af admin spawn mode <id> dynamic, with optional class limits (/af admin spawn limits <id> D B). Rules and odds per rank are in the new dynamic_spawns.yml; records are saved in boss_records.yml (/af admin record <player> [reset]). Existing points stay fixed.',
       '/af admin boss phase3 drops the nearest enraged boss to 20% health and starts its last stand, for testing.',
       'Apexforge no longer edits spigot.yml, and if it fails to load it disables only itself instead of stopping the server.',
       'gear_settings.yml has a new cooldown-board setting (default true; a file without the line uses true).',
-      'The resource pack is unchanged: keep using Apexforge-ResourcePack-0.1.0-mc26.3.zip.'] },
+      'The resource pack has changed: switch to Apexforge-ResourcePack-0.2.0-mc26.3.zip.'] },
   { platform: 'paper', mc: '26.3', name: 'Beta 0.1.0', ver: '0.1.0', channel: 'Beta', date: '2026-12-07',
     summary: 'The first beta: six bosses, their gear, the Combine Forge and the Guild Help Desk.',
     notes: [] },
