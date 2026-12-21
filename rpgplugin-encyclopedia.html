@@ -326,6 +326,7 @@ a.ing:hover { border-color: var(--accent); color: #fff; }
 .piece small.from i { font-style: normal; }
 .bonus { margin-top: 12px; padding: 12px 14px; border-radius: 11px; border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); background: color-mix(in srgb, var(--accent) 7%, transparent); }
 .bonus b { color: var(--accent); font-family: var(--display); }
+.worn { display: block; width: 100%; height: auto; margin-bottom: 12px; border-radius: 11px; border: 1px solid var(--line); background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--accent) 14%, transparent), rgba(0,0,0,.25) 72%); }
 .bonus p { margin: 6px 0 0; color: var(--text); font-size: 14px; }
 
 /* sets */
@@ -1466,7 +1467,7 @@ function pageItem(id) {
       </div>
       ${g.stats.length ? `<div class="panel"><h3>Stats</h3><div class="statlist">${g.stats.map(([k, v]) => `<div><span>${esc(k)}</span><b class="${v.startsWith('-') ? 'neg' : ''}">${esc(v)}</b></div>`).join('')}</div>
         <p class="note" style="margin:10px 0 0">${g.type === 'armor' ? 'Added while worn. Armor and toughness include the netherite base.' : 'Totals as the tooltip shows them, base included.'}${g.arch ? ` The ${esc(g.arch)} archetype sets these.` : ''}</p></div>` : ''}
-      ${set ? `<div class="panel"><h3>${esc(set.name)} Set</h3><div class="pieces">${set.pieces.map(pid => { const p = GEAR[pid]; return `<a class="piece${pid === g.id ? ' cur' : ''}" href="#/item/${pid}"><img class="px" src="${p.img}" alt="">${esc(p.name)}<small>${esc(p.skill.split(' - ')[0])}</small><small class="from">needs ${bossNames(matBosses(p.recipe.mats))}</small></a>`; }).join('')}</div>
+      ${set ? `<div class="panel"><h3>${esc(set.name)} Set</h3>${wornImg(set)}<div class="pieces">${set.pieces.map(pid => { const p = GEAR[pid]; return `<a class="piece${pid === g.id ? ' cur' : ''}" href="#/item/${pid}"><img class="px" src="${p.img}" alt="">${esc(p.name)}<small>${esc(p.skill.split(' - ')[0])}</small><small class="from">needs ${bossNames(matBosses(p.recipe.mats))}</small></a>`; }).join('')}</div>
         <div class="bonus"><b>${esc(set.bonusTitle)}</b>${set.bonus.map(l => `<p>${esc(l)}</p>`).join('')}</div></div>` : ''}
       <div class="panel"><h3>Crafting <span class="note" style="font-family:var(--sans);font-weight:400">in <code>/af craft</code></span></h3>
         <div class="ings">${vanillaChip(1, g.base + ' (plain)')}${recipe.core ? `<a class="ing" href="#/stones"><img class="px" src="${itemImg('gear_core_item')}" alt=""><b>1×</b>World Boss Heartstone</a>` : ''}${recipe.mats.map(m => matChip(m, 1)).join('')}${recipe.cur.map(c => vanillaChip(1, c)).join('')}</div>
@@ -1505,8 +1506,13 @@ function pageSets() {
     <p class="lead">${DATA.sets.length} sets of four netherite pieces. Every piece has its own skill, and wearing all four adds the set bonus.</p></div>
     ${byBoss.map(([b, sets]) => `<h2 style="color:${b.accent}">${esc(b.name)}</h2><div class="sets">${sets.map(setPanel).join('')}</div>`).join('')}`;
 }
+/* The full set worn (front, three quarters, side, back), rendered by tools/armor-shape/preview_sets.py --codex. */
+function wornImg(s) {
+  return `<img class="worn" src="images/worn/${slug(s.name)}.png" width="1368" height="507" alt="${esc(s.name)} Set worn: front, three quarters, side and back" loading="lazy">`;
+}
 function setPanel(s) {
   return `<div class="panel set" style="--accent:${bossColor(s.boss)}"><h3><a href="#/set/${slug(s.name)}" style="color:var(--text)">${esc(s.name)} Set</a> ${s.arch ? `<span class="chip">${esc(s.arch)}</span>` : ''}</h3>
+    ${wornImg(s)}
     <div class="pieces">${s.pieces.map(pid => { const p = GEAR[pid]; return `<a class="piece" href="#/item/${pid}"><img class="px" src="${p.img}" alt="" loading="lazy">${esc(p.name)}<small>${esc(p.skill.split(' - ')[0])}</small><small class="from">needs ${bossNames(matBosses(p.recipe.mats))}</small></a>`; }).join('')}</div>
     <div class="bonus"><b>${esc(s.bonusTitle)}</b>${s.bonus.map(l => `<p>${esc(l)}</p>`).join('')}</div></div>`;
 }
@@ -2697,6 +2703,7 @@ const RELEASES = [
       'When a boss falls, everyone gets one chat line to click. It opens a screen with the damage ranking, the fight time, perfect dodges, deaths and your own loot. /af reports lists the last 50, saved over restarts.',
       'A new resource pack with new models for most items.',
       'All 14 armor sets have new worn shoulders and gauntlets.',
+      'Every armor set shows how it looks worn, from the front, three quarters, side and back, on the Armor Sets page, the set page and each piece\'s page.',
       'Six new armor sets, one for each of the six newer bosses. Three are for archers: Jadecrest (Barkmask), Argent (Rimehorn) and Viridian (Hexwood), each adding Arrow Damage to any bow or crossbow. The others are Ossuary (Umbral Regent), Rosequartz (Oculith) and Sunplate (Tri-Headed Wyrm).',
       '/af wings folds a carried elytra into your chestplate: you can glide and keep every chestplate stat. Run it again to take the elytra back.',
       'Bow and crossbow arrow trails are much shorter and start farther from the shooter, so they no longer hide the target.',
