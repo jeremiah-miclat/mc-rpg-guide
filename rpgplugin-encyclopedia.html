@@ -1121,12 +1121,12 @@ const STONES = [
   { id: 'armor_toughness', n: 'Armor Toughness', v: 0.3, u: 'flat', fits: ['Helmet', 'Chestplate/Elytra', 'Leggings', 'Boots'], cap: 36, d: 'Extra toughness against big hits. The cap is 36 on Apexforge servers.' },
   { id: 'knockback_resistance', n: 'Knockback Resistance', v: 0.008, u: 'pct', fits: ['Helmet', 'Chestplate/Elytra', 'Leggings', 'Boots', 'Shields'], cap: 1, d: 'Less knockback from hits.' },
   { id: 'explosion_knockback_resistance', n: 'Explosion KB Resistance', v: 0.008, u: 'pct', fits: ['Helmet', 'Chestplate/Elytra', 'Leggings', 'Boots', 'Shields'], cap: 1, d: 'Less knockback from explosions and wind charges.' },
-  { id: 'melee_final_damage', img: 'enchant_stone_sharpness', n: 'Melee Final Damage', v: 2 / 25, u: 'hearts', fits: ['Swords', 'Axes'], d: 'Extra damage on every melee hit, added after armor and every other reduction. Main-hand weapon only. It scales with the attack meter: a swing at 20% charge gets 20% of it.' },
-  { id: 'attack_speed', n: 'Attack Speed', v: 0.06, u: 'flat', fits: ['Swords', 'Axes'], d: 'Faster attack cooldown.' },
+  { id: 'melee_final_damage', img: 'enchant_stone_sharpness', n: 'Melee Final Damage', v: 6 / 25, u: 'hearts', fits: ['Swords', 'Axes'], d: 'Extra damage on every melee hit, added after armor and every other reduction. Main-hand weapon only. It scales with the attack meter: a swing at 20% charge gets 20% of it.' },
+  { id: 'attack_speed', n: 'Attack Speed', v: 0.12, u: 'flat', fits: ['Swords', 'Axes'], d: 'Faster attack cooldown.' },
   { id: 'attack_knockback', n: 'Attack Knockback', v: 0.09, u: 'flat', fits: ['Swords', 'Axes'], d: 'Your hits push harder.' },
   { id: 'sweeping', n: 'Sweeping', v: 0.06, u: 'pct', fits: ['Swords'], cap: 2, d: 'More damage on sweep attacks. The cap is 200% on Apexforge servers.' },
   { id: 'reach', n: 'Reach', v: 0.12, u: 'blocks', fits: ['Swords', 'Axes'], d: 'Hit and use things from farther away.' },
-  { id: 'ranged_final_damage', img: 'enchant_stone_power', n: 'Ranged Final Damage', v: 4 / 25, u: 'hearts', fits: ['Bows/Crossbows'], d: 'Extra damage on every arrow, added after armor and every other reduction. Main-hand weapon only; scales with how far a bow is drawn (crossbows always count in full).' },
+  { id: 'ranged_final_damage', img: 'enchant_stone_power', n: 'Ranged Final Damage', v: 12 / 25, u: 'hearts', fits: ['Bows/Crossbows'], d: 'Extra damage on every arrow, added after armor and every other reduction. Main-hand weapon only; scales with how far a bow is drawn (crossbows always count in full).' },
   { id: 'movement_speed', n: 'Movement Speed', v: 0.012, u: 'pct', fits: ['Boots'], d: 'Walk and run faster.' },
   { id: 'jump_strength', n: 'Jump Strength', v: 0.0072, u: 'flat', fits: ['Boots'], d: 'Jump higher.' },
   { id: 'step_height', n: 'Step Height', v: 0.048, u: 'blocks', fits: ['Boots'], d: 'Walk up taller steps without jumping.' },
@@ -2483,7 +2483,7 @@ const GUIDE = [
       <div class="panel step"><b>Stronger skills</b><p>Refine 6 and Refine 12 unlock stronger tiers of the gear's skill. Each item lists its tiers.</p></div>
     </div>`],
   ['stones', 'Enchantment Stones', () => `
-    <p class="note" style="margin-top:0">Each stone adds one plain stat: Max Health, Armor, Attack Speed, Reach, Movement Speed and more. Melee and Ranged Final Damage stones add damage to each hit after armor: five Lv 5 stones add 1 heart per melee hit or 2 hearts per arrow. Each fits certain gear only. A gear item holds up to 5 stones. <a href="#/stones">See every stone, its values and caps.</a></p>`],
+    <p class="note" style="margin-top:0">Each stone adds one plain stat: Max Health, Armor, Attack Speed, Reach, Movement Speed and more. Melee and Ranged Final Damage stones add damage to each hit after armor: five Lv 5 stones add 3 hearts per melee hit or 6 hearts per arrow. Each fits certain gear only. A gear item holds up to 5 stones. <a href="#/stones">See every stone, its values and caps.</a></p>`],
   ['elytra', 'Elytra', () => `
     <div class="steps">
       <div class="panel step"><b>Elytra skins</b><p>Craft them in <code>/af craft</code>. Each has its own flight stats. <a href="#/elytra">Browse them.</a></p></div>
@@ -2882,6 +2882,7 @@ const RELEASES = [
   { platform: 'paper', mc: '26.3', name: 'Beta 0.2.0', ver: '0.2.0', channel: 'Beta', date: '2026-12-14',
     summary: 'A seventh to a twelfth boss, the Tri-Headed Wyrm, the Umbral Regent, Rimehorn, Barkmask, Hexwood and Oculith; bosses get a last stand, two new attacks each and real collision; 52 new tools, four new stones, stone upgrades and material exchange, refining that can break gear, quicker forge commands; a new resource pack; a gear balance pass; no more right-click, walking, sneaking or standing still for weapon skills; rental crates.',
     notes: [
+      'Stronger stones: Melee and Ranged Final Damage stones give three times as much (five Lv 5 stones: 3 hearts per melee hit, 6 hearts per arrow), and Attack Speed stones twice as much (0.12 a level, +3 with five Lv 5). Socketed and loose stones you own update when you join.',
       'Faster swords and axes are slowed and hit harder: Berserker, Assassin, Duelist, Executioner and Skirmisher swords have Attack Speed 2, Skirmisher axes 1.6, with +2 Attack Damage for Berserker and Assassin and +1 for the others. Their armor sets no longer give Attack Speed; the full set gives +2 Attack Damage more (Embercloth, Nightcloth) or +1 (Dawncloth, Ossuary, Trickster, Bastion, Spectral Dread). Gear you own updates when you join, including gear in your ender chest and AxVaults vaults.',
       'Sword and axe skills work on any swing that hits and are rebalanced around the Flametip Rapier: the biggest flat bonuses are much lower and the weak ones much higher.',
       'Last stand perks: Sunder ignores 20% of your armor and armor toughness (not half), and the Leech perk is gone.',
