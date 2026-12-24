@@ -2236,7 +2236,8 @@ const PAGE_CHANGES = {
   'admin/pick': [{ v: '0.2.0', n: 'A spawn point only spawns a boss over a 10 × 10 patch of dry solid ground (spawn-patch-size in bosses.yml).' }],
   'admin/life': [
     { v: '0.2.0', n: 'The leash distance can be changed with spawn-point-leash in bosses.yml.' },
-    { v: '0.2.0', n: 'A boss walking home after its leash takes no damage.' }],
+    { v: '0.2.0', n: 'A boss walking home after its leash takes no damage.' },
+    { v: '0.2.0', n: 'A boss that unloads keeps its phase, Last Stand perks and stamina, and a Last Stand heal does not happen twice.' }],
   'guide/wandering': [{ v: '0.2.0', n: 'A boss walking home after its leash takes no damage.' },
     { v: '0.2.0', n: 'Dynamic spots spawn the class of your Hunter Rank, never higher.' }],
   'guide/rank': [{ v: '0.2.0', n: 'New section.', isNew: true },
@@ -2689,7 +2690,7 @@ AF {"v":1,"cmd":"boss_loot","ok":true,"boss":"kragmar","class":"D","share":61.2,
       <div class="panel step"><b>Wakes up near players</b><p>A point spawns its boss only while its chunk is loaded and a player (not in spectator) is within 128 blocks. It never loads chunks on its own.</p></div>
       <div class="panel step"><b>One boss at a time</b><p>Each point holds a single boss. It never despawns, however long nobody fights it.</p></div>
       <div class="panel step"><b>Leashed</b><p>If the boss gets more than 64 blocks from its point (<code>spawn-point-leash</code> in <code>bosses.yml</code>, at least 16), it drops its target and walks back, taking no damage on the way. If it isn't home within about 10 seconds, it teleports there.</p></div>
-      <div class="panel step"><b>Saved when unloaded</b><p>When its chunk unloads, the boss is put away with its boss, class, health and the damage each player has dealt to it. It comes back exactly as it was when the chunk loads again, with no entrance, and everyone who hit it before still gets their damage share and loot, even if they have left the area. The same happens across a server restart.</p></div>
+      <div class="panel step"><b>Saved when unloaded</b><p>When its chunk unloads, the boss is put away with its boss, class, health, phase, Last Stand perks, stamina and the damage each player has dealt to it. It comes back exactly as it was when the chunk loads again, with no entrance, and everyone who hit it before still gets their damage share and loot, even if they have left the area. The same happens across a server restart. A boss in its second phase or its Last Stand comes back in it, and a Last Stand heal does not happen a second time.</p></div>
       <div class="panel step"><b>Cooldown after a kill</b><p>Once the boss dies, the point waits 30 minutes (the default), then rolls a new boss and class. The cooldown is one setting shared by every point.</p></div>
       <div class="panel step"><b>Admin removals count</b><p>Removing a point's boss with the live-boss tools also starts the cooldown. Use Spawn now to skip it.</p></div>
     </div>`],
