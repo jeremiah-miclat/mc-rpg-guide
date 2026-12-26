@@ -1493,6 +1493,9 @@ const PAGE_CHANGES = {
   'admin/helpdesk': [
     { v: '0.2.0', n: 'Rental kinds are sword, axe, spear, bow and set.' }
   ],
+  'admin/pack': [
+    { v: '0.2.0', n: 'Bedrock players can see the 36 sets in their own colours and the icons of materials, stones and summon items, with a small pack for Geyser.' }
+  ],
   'admin/config': [
     { v: '0.2.0', n: 'gear_settings.yml has thorns-immunity.' }
   ],
@@ -1742,6 +1745,13 @@ const ADMIN_GUIDE = [
       <div class="panel step"><b>How it decides</b><p>A player the server sent the pack to gets the vanilla look until their game reports the pack loaded. A player who was never sent one keeps the custom look, since they may have it installed themselves. <code>server-pack-wait-seconds</code> (default 10) is how long it waits after join for a pack to be sent.</p></div>
       <div class="panel step"><b>Players choose</b><p><code>/af pack on</code> (I have the pack), <code>/af pack off</code> (vanilla look) or <code>/af pack auto</code>.</p></div>
       <div class="panel step"><b>Bosses</b><p>Players without the pack and Bedrock players see each boss as a scaled-up vanilla mob that looks like it. It moves, takes hits and dies with the boss.</p></div>
+    </div>
+    <h3 style="margin:22px 0 12px">Bedrock players</h3>
+    <p class="note">With Geyser on the server, Bedrock players can see the boss sets too, in a simple version: every set has its own colours, as an item and worn, without particles or animations. Boss materials, Heartstones, Socket Stones, Enchantment Stones, summon items and the Practice Dummy have their icons too. It is a separate small download, <code>Apexforge-Bedrock-0.2.0-mc26.3.zip</code>. Without it they see plain vanilla items.</p>
+    <div class="steps">
+      <div class="panel step"><b>Install</b><p>Unpack the zip into Geyser's folder (<code>plugins/Geyser-Spigot</code>), so that its <code>packs</code> and <code>custom_mappings</code> folders get one file each. Restart. Geyser sends the pack to Bedrock players by itself; <code>enable-custom-content</code> in its config has to stay <code>true</code>.</p></div>
+      <div class="panel step"><b>Wings</b><p>Bedrock players see the wings on other players' chestplates. Their own chestplate shows a plain elytra while it can fly, because Bedrock only glides with an elytra; with <code>/af wings show</code> they see its wings.</p></div>
+      <div class="panel step"><b>Not included</b><p>The Forgemaster's Seal looks like its vanilla item, and bosses are shown as vanilla mobs.</p></div>
     </div>`],
   ['config', 'Config files', () => `
     <p class="note" style="margin-top:0">Everything lives in <code>plugins/Apexforge</code>. Files marked <i>reload</i> apply with <code>/af admin reload</code>; the rest need a restart. Bosses already alive keep their stats until they're gone.</p>
@@ -2112,6 +2122,7 @@ const RELEASES = [
       'Thorns no longer hurts a player who hits another player with a set weapon, and a Thorns hit never counts as a hit by its wearer.',
       'Stones: Melee and Ranged Final Damage give 3 hearts per hit or arrow with five Lv 5 stones, Attack Speed twice as much as before (+3 with five Lv 5). Four new ones: Cooldown Reduction (up to 80%), Chance Amplifier (up to +80%), Armor Ignore (up to 20%) and Draw Speed. Armor Ignore fits every weapon; the other three fit gear with that kind of effect. Weapon stones fit spears too, except Reach and Sweeping.',
       'A new resource pack with new models for all gear.',
+      'Bedrock players see every set in its own colours, as an item and worn, and the icons of materials, stones and summon items, if the server has the new Bedrock pack.',
       'Less lag: the craft menus, /af recipe, tab completion, the encyclopedia and the forge open without holding up the server, even with a full loot record and full vaults. Boss kills no longer make the game hitch, and fights send less data, above all to players far away.',
       'Last stand perks: Sunder ignores 20% of your armor and armor toughness (not half), and the Leech and Fast perks are gone.',
       'There is no /af refresh any more: your gear is brought up to date automatically every time you join (and when an admin reloads), including Heartstones in vaults.',
@@ -2186,7 +2197,8 @@ const RELEASES = [
       'Spawn points set to a random boss can now spawn the Tri-Headed Wyrm, the Umbral Regent, Rimehorn, Barkmask, Hexwood and Oculith.',
       'All gear, elytra and tools from before this version are gone. Copies players still have stay in their inventories as items without skills; there is no conversion or refund.',
       'gear_settings.yml has a new thorns-immunity setting (default true; a file without the line uses true). helpdesk.yml has rentals.spear and no elytra rental any more. tuning.yml takes the new gear ids.',
-      'The resource pack has changed: switch to Apexforge-ResourcePack-0.2.0-mc26.3.zip.'] },
+      'The resource pack has changed: switch to Apexforge-ResourcePack-0.2.0-mc26.3.zip.',
+      'New for servers with Geyser: Apexforge-Bedrock-0.2.0-mc26.3.zip shows Bedrock players the 36 sets in plain colours and the icons of materials, stones and summon items. Unpack it into the Geyser folder and restart.'] },
   { platform: 'paper', mc: '26.3', name: 'Beta 0.1.0', ver: '0.1.0', channel: 'Beta', date: '2026-12-07',
     summary: 'The first beta: six bosses, their gear, the Combine Forge and the Guild Help Desk.',
     notes: [] },
