@@ -126,6 +126,8 @@ a.panel:hover { border-color: color-mix(in srgb, var(--bc, var(--accent)) 75%, t
 .tag { display: inline-flex; align-items: center; gap: .35rem; padding: .12rem .6rem; border-radius: 99rem; font-size: .8rem; font-weight: 600; line-height: 1.5; background: rgba(255, 255, 255, .06); color: var(--muted); }
 .tag.phys { background: rgba(255, 160, 90, .14); color: #ffc08f; }
 .tag.mag { background: rgba(150, 130, 255, .17); color: #cdc2ff; }
+a.tag.el:hover { text-decoration: underline; }
+.tag.el { background: color-mix(in srgb, var(--ec) 15%, transparent); color: var(--ec); }
 .tag.ult { background: rgba(255, 210, 74, .15); color: #ffdc75; }
 .tag.beta { background: rgba(255, 193, 77, .14); color: #ffcf73; }
 .tag.rel { background: rgba(123, 227, 143, .13); color: var(--good); }
@@ -583,18 +585,18 @@ footer p { margin: 1.75rem 0 0; max-width: 52rem; }
 /* ===================================================================== data: generated from the plugin source */
 /* BOSS_SETS: written by tools/boss-sets-data/codex.py */
 const BOSS_BONUSES = {
-cinder_sovereign: {"power":"MAGIC","kind":"SKILL_DAMAGE","name":"Sovereign Flame","text":"Your skills deal 10 / 15 / 20% more damage."},
-gravemaw: {"power":"PHYSICAL","kind":"AREA","name":"Broken Ground","text":"The areas of your skills are 10 / 15 / 20% bigger."},
-kragmar: {"power":"PHYSICAL","kind":"HIT_DAMAGE","name":"War Drums","text":"Your normal hits, arrows and bolts deal 10 / 15 / 20% more damage."},
-nythera: {"power":"MAGIC","kind":"COOLDOWN","name":"Folded Time","text":"The cooldowns of your skills are 10 / 15 / 20% shorter."},
-scorchrot: {"power":"MAGIC","kind":"DURATION","name":"Slow Burn","text":"Whirls, storms, marks, speed and slowness of your skills last 20 / 30 / 40% longer."},
-vesskar: {"power":"PHYSICAL","kind":"CHARGE","name":"Mantis Spring","text":"Your skills charge 20 / 30 / 40% faster, and what they shoot, throw or rush flies 20 / 30 / 40% faster."},
-tri_headed_wyrm: {"power":"PHYSICAL","kind":"ULTIMATE_DAMAGE","name":"Third Head","text":"Your ultimate deals 20 / 30 / 40% more damage."},
-umbral_regent: {"power":"MAGIC","kind":"ULTIMATE_COOLDOWN","name":"Regent's Decree","text":"The cooldown of your ultimate is 20 / 30 / 40% shorter."},
-rimehorn: {"power":"MAGIC","kind":"HOLD","name":"Deep Winter","text":"Your skill hits give Slowness I for 1 s. Slowness, roots and stuns of your skills last 10 / 15 / 20% longer."},
-barkmask: {"power":"PHYSICAL","kind":"HEALTH","name":"Old Growth","text":"+2 / 3 / 4 Max Health."},
-hexwood: {"power":"MAGIC","kind":"RANGE","name":"Long Roots","text":"Your skills reach 20 / 30 / 40% further."},
-oculith: {"power":"PHYSICAL","kind":"BOSS_DAMAGE","name":"Watcher's Eye","text":"Hybrid: the weaker of your Physical and Magic Power becomes as high as the stronger. Your hits and skills deal 10 / 15 / 20% more damage to bosses."}
+cinder_sovereign: {"power":"MAGIC","element":"FIRE","kind":"SKILL_DAMAGE","name":"Sovereign Flame","text":"Your skills deal 10 / 15 / 20% more damage."},
+gravemaw: {"power":"PHYSICAL","element":"EARTH","kind":"AREA","name":"Broken Ground","text":"The areas of your skills are 10 / 15 / 20% bigger."},
+kragmar: {"power":"PHYSICAL","element":"STORM","kind":"HIT_DAMAGE","name":"War Drums","text":"Your normal hits, arrows and bolts deal 10 / 15 / 20% more damage."},
+nythera: {"power":"MAGIC","element":"VOID","kind":"COOLDOWN","name":"Folded Time","text":"The cooldowns of your skills are 10 / 15 / 20% shorter."},
+scorchrot: {"power":"MAGIC","element":"FIRE","kind":"DURATION","name":"Slow Burn","text":"Whirls, storms, marks, speed and slowness of your skills last 20 / 30 / 40% longer."},
+vesskar: {"power":"PHYSICAL","element":"STORM","kind":"CHARGE","name":"Mantis Spring","text":"Your skills charge 20 / 30 / 40% faster, and what they shoot, throw or rush flies 20 / 30 / 40% faster."},
+tri_headed_wyrm: {"power":"PHYSICAL","element":"FIRE","kind":"ULTIMATE_DAMAGE","name":"Third Head","text":"Your ultimate deals 20 / 30 / 40% more damage."},
+umbral_regent: {"power":"MAGIC","element":"VOID","kind":"ULTIMATE_COOLDOWN","name":"Regent's Decree","text":"The cooldown of your ultimate is 20 / 30 / 40% shorter."},
+rimehorn: {"power":"MAGIC","element":"ICE","kind":"HOLD","name":"Deep Winter","text":"Your skill hits give Slowness I for 1 s. Slowness, roots and stuns of your skills last 10 / 15 / 20% longer."},
+barkmask: {"power":"PHYSICAL","element":"NATURE","kind":"HEALTH","name":"Old Growth","text":"+2 / 3 / 4 Max Health."},
+hexwood: {"power":"MAGIC","element":"NATURE","kind":"RANGE","name":"Long Roots","text":"Your skills reach 20 / 30 / 40% further."},
+oculith: {"power":"PHYSICAL","element":"EARTH","kind":"BOSS_DAMAGE","name":"Watcher's Eye","text":"Hybrid: the weaker of your Physical and Magic Power becomes as high as the stronger. Your hits and skills deal 10 / 15 / 20% more damage to bosses."}
 };
 const BOSS_SETS = [
 {"id":"crownfire","name":"Crownfire","boss":"cinder_sovereign","role":"OFFENSIVE","swift":true,"color":"#F08A35","mats":["sovereign_ember","halo_crystal","obsidian_shard"],"double":"sovereign_ember","armor":["crownspark","molten_core","ember_trail","dive_landing"]},
@@ -638,10 +640,16 @@ const BOSS_SETS = [
 
 /* Stats of a role, as GearArchetype has them. Weapon damage is the total the tooltip shows (player 1 + netherite 7 + the role's own). */
 const ROLES = {
-  OFFENSIVE: { n: 'Offensive', sword: 12, power: 10, armor: 0, piecePower: 2.5, resist: [5, 5], bow: 4, crossbow: 18, total: '14 damage, 20 armor, 20 Power', resists: 60 },
-  BALANCED: { n: 'Balanced', sword: 11, power: 9, armor: 0.25, piecePower: 2.25, resist: [9, 9.5], bow: 2.5, crossbow: 16, total: '13 damage, 21 armor, 18 Power', resists: 78 },
-  DEFENSIVE: { n: 'Defensive', sword: 10, power: 8, armor: 0.5, piecePower: 2, resist: [14, 15], bow: 1, crossbow: 14, total: '12 damage, 22 armor, 16 Power', resists: 100 }
+  OFFENSIVE: { n: 'Offensive', sword: 12, power: 10, armor: 0, piecePower: 2.5, resist: [5, 5], el: 3, bow: 4, crossbow: 18, total: '14 damage, 20 armor, 20 Power', resists: 60 },
+  BALANCED: { n: 'Balanced', sword: 11, power: 9, armor: 0.25, piecePower: 2.25, resist: [9, 9.5], el: 5, bow: 2.5, crossbow: 16, total: '13 damage, 21 armor, 18 Power', resists: 78 },
+  DEFENSIVE: { n: 'Defensive', sword: 10, power: 8, armor: 0.5, piecePower: 2, resist: [14, 15], el: 7, bow: 1, crossbow: 14, total: '12 damage, 22 armor, 16 Power', resists: 100 }
 };
+/* The six elements, as utils/Element has them: each beats the next one, the last the first. boss: what a boss takes more or less in percent (tuning.yml); most: the highest Element Resist. */
+const ELEMENTS = { FIRE: { n: 'Fire', color: '#ff8a62' }, ICE: { n: 'Ice', color: '#8fdcff' }, NATURE: { n: 'Nature', color: '#8fe06c' }, EARTH: { n: 'Earth', color: '#d9ab74' }, STORM: { n: 'Storm', color: '#f2e25a' }, VOID: { n: 'Void', color: '#cba0ff' } };
+const ELEMENT_RULES = { boss: 25, most: 50 };
+Object.keys(ELEMENTS).forEach((id, i, all) => Object.assign(ELEMENTS[id], { id, beats: all[(i + 1) % 6], beatenBy: all[(i + 5) % 6] }));
+/** Of a boss, and so of its gear. */
+const ELEMENT_OF = boss => ELEMENTS[BOSS_BONUSES[boss].element];
 /* word, label, type, vanilla base, then: armor pieces: slot and netherite armor; swords, axes, spears, maces, staffs: damage over the sword and attack speed; tools: damage and attack speed (ToolGear) */
 const PARTS = [
   ['helmet', 'Helmet', 'armor', 'Netherite Helmet', 'head', 3], ['chestplate', 'Chestplate', 'armor', 'Netherite Chestplate', 'chest', 8],
@@ -665,14 +673,14 @@ function gearOf(s, [word, label, type, base, x, y], ores) {
   const r = ROLES[s.role], plus = v => '+' + v, bonus = BOSS_BONUSES[s.boss], [main, other] = bonus.power === 'MAGIC' || type === 'staff' ? ['Magic', 'Physical'] : ['Physical', 'Magic'];
   const stats = [];
   if (type === 'armor') stats.push(['Armor', plus(y + r.armor)], ['Armor Toughness', '+3'], ['Attack Damage', '+0.5'], ['Arrow Damage', '+0.25'], [main + ' Power', plus(r.piecePower)],
-    ['Physical Resist', plus(r.resist[0])], ['Magic Resist', plus(r.resist[1])]);
+    ['Physical Resist', plus(r.resist[0])], ['Magic Resist', plus(r.resist[1])], [ELEMENT_OF(s.boss).n + ' Resist', `+${r.el}%`]);
   else if (type === 'tool') stats.push(['Attack Damage', '' + x], ['Attack Speed', '' + y], ['Mining Efficiency', '+10'], ['Block Interaction Range', word === 'hoe' ? '+2' : '+1'],
     word === 'pickaxe' ? ['Submerged Mining Speed', '+0.8'] : ['Movement Speed', '+10%']);
   else {
     if (type === 'ranged') stats.push(['Arrow Damage', plus(r[word])]);
     else if (type === 'staff') stats.push(['Attack Speed', '' + y]);
     else stats.push(['Attack Damage', '' + (r.sword + x)], ['Attack Speed', '' + y]);
-    stats.push([main + ' Power', plus(r.power)], [other + ' Power', plus(r.power / 2)]);
+    stats.push([main + ' Power', plus(r.power)], [other + ' Power', plus(r.power)]);
   }
   if (type !== 'tool') stats.push(s.swift ? ['Movement Speed', '+4%'] : ['Max Health', '+0.8']);
   const next = s.mats[(s.mats.indexOf(s.double) + 1) % s.mats.length];
@@ -1099,9 +1107,10 @@ const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V'];
 
 /* stat, per level, unit (flat|pct|blocks|levels), fits, cap */
 /** What a potential can be ({@code forge.yml}), and the chance in percent that a boss drops a Potential Reset Shard ({@code drops.yml}), the same for every class. */
+const ELEMENT_POTENTIALS = [1, 4];
 const POTENTIALS = [['Physical Skill Damage', '+', 1, 4], ['Magic Skill Damage', '+', 1, 4], ['Physical Skill Damage Taken', '-', 1, 4], ['Magic Skill Damage Taken', '-', 1, 4]];
 const SHARD_CHANCE = 1;
-const potentialList = () => POTENTIALS.map(([n, sign, min, max]) => `${n} ${sign}${min} to ${max}%`).join(', ');
+const potentialList = () => `two for skills (${POTENTIALS.map(([n, sign, min, max]) => `${n} ${sign}${min} to ${max}%`).join(', ')}) and two for elements (damage of or Resist to one of the six, +${ELEMENT_POTENTIALS.join(' to ')}%)`;
 
 const STONES = [
   { id: 'max_health', n: 'Max Health', v: 0.1, u: 'flat', fits: ['Helmet', 'Chestplate', 'Leggings', 'Boots'], d: 'Extra max health (1 = half a heart).' },
@@ -1130,12 +1139,12 @@ const STONES = [
 
 /* KEY_SKILLS: written by tools/key-skills/codex.py */
 const KEY_SKILLS = [
-{"id":"rolling_cleave","cls":"barbarian","ult":false,"type":"physical","name":"Rolling Cleave","color":"#FF9A3C","cd":"12","t":"Leap up to 24 blocks to where you look, up walls of 5 blocks and down any edge, rolling behind your axe: 33% of your Physical Power to each enemy on the way, 72% within 3.5 blocks of the landing."},
-{"id":"stomp","cls":"barbarian","ult":false,"type":"physical","name":"Stomp","color":"#C98B52","cd":"12","t":"Point at the ground up to 40 blocks away and gather for 0.5 s. Your stomp breaks it open there: 105% of your Physical Power in 5x5 blocks, and enemies are thrown 2 blocks up. Bosses stay on the ground.","w":"Braced: meanwhile you take 20% less damage and can't be thrown. Only a stun or a root breaks it off."},
+{"id":"rolling_cleave","cls":"barbarian","ult":false,"type":"physical","name":"Rolling Cleave","color":"#FF9A3C","cd":"12","t":"Leap up to 24 blocks to where you look, up walls of 5 blocks and down any edge, rolling behind your axe: 33% of your Physical Power to each enemy on the way, 72% within 3.5 blocks of the landing.","w":"Braced: meanwhile you take 80% less damage and can't be thrown."},
+{"id":"stomp","cls":"barbarian","ult":false,"type":"physical","name":"Stomp","color":"#C98B52","cd":"12","t":"Point at the ground up to 40 blocks away and gather for 0.5 s. Your stomp breaks it open there: 105% of your Physical Power in 5x5 blocks, and enemies are thrown 2 blocks up. Bosses stay on the ground."},
 {"id":"condensed_bomb","cls":"barbarian","ult":false,"type":"magic","name":"Condensed Bomb","color":"#FF6B2C","cd":"10","t":"Throw a bomb of packed fire off your axe, up to 20 blocks. It goes off at the first thing it touches: 87% of your Magic Power in 5x5 blocks."},
 {"id":"howl","cls":"barbarian","ult":false,"type":"magic","name":"Howl","color":"#E8D3A8","cd":"20","t":"Shake off every harmful effect. Enemies within 8 blocks are slowed for 3 to 10 s: Slowness 8 right beside you, down to 1 at the edge."},
-{"id":"cyclone","cls":"barbarian","ult":true,"type":"magic","name":"Cyclone","color":"#BFE3EA","cd":"20","t":"Spin for 5 s in a tornado that pulls in everything within 8 blocks and lifts it, higher the longer it stays. Enemies within 4 blocks take 26% of your Magic Power 2 times a second. Bosses are hurt, not pulled. Walk with your keys, sneak to stop.","w":"Braced: meanwhile you take 25% less damage and can't be thrown. Only a stun or a root breaks it off."},
-{"id":"worldsplitter","cls":"barbarian","ult":true,"type":"physical","name":"Worldsplitter","color":"#D8452B","cd":"40","t":"Raise your axe for 1 s while it grows, then smash it down. The ground splits open 20 blocks ahead, 3 wide: 225% of your Physical Power.","w":"Braced: meanwhile you take 40% less damage and can't be thrown. Only a stun or a root breaks it off."},
+{"id":"cyclone","cls":"barbarian","ult":true,"type":"magic","name":"Cyclone","color":"#BFE3EA","cd":"20","t":"Spin for 5 s in a tornado that pulls in everything within 8 blocks and lifts it, higher the longer it stays. Enemies within 4 blocks take 26% of your Magic Power 2 times a second. Bosses are hurt, not pulled. Walk with your keys, sneak to stop.","w":"Braced: meanwhile you take 80% less damage and can't be thrown. Only a stun or a root breaks it off."},
+{"id":"worldsplitter","cls":"barbarian","ult":true,"type":"physical","name":"Worldsplitter","color":"#D8452B","cd":"40","t":"Raise your axe for 1 s while it grows, then smash it down. The ground splits open 20 blocks ahead, 3 wide: 225% of your Physical Power.","w":"Braced: meanwhile you take 80% less damage and can't be thrown. Only a stun or a root breaks it off."},
 {"id":"wind_run","cls":"archer","ult":false,"type":"magic","name":"Wind Run","color":"#B9E8D0","cd":"14","t":"Speed 3 for 5 s. Enemies you pass within 5 blocks get Slowness 1 for 5 s."},
 {"id":"twin_shot","cls":"archer","ult":false,"type":"physical","name":"Twin Shot","color":"#D9C38A","cd":"6","t":"Two quick arrows to where you point, up to 20 blocks, dead straight. Each deals 50% of your Physical Power and gives Slowness 1 for 3 s."},
 {"id":"multishot","cls":"archer","ult":false,"type":"magic","name":"Multishot","color":"#9CC27A","cd":"14","t":"9 arrows at once, 10 blocks far and 5 wide. Every enemy hit takes 57% of your Magic Power and is rooted for 3 s. Bosses are not rooted."},
@@ -1143,7 +1152,7 @@ const KEY_SKILLS = [
 {"id":"skyfall","cls":"archer","ult":true,"type":"physical","name":"Skyfall","color":"#8FD0F0","cd":"40","t":"Shoot 10 blocks up and hang there for up to 5 s. Point at the ground you want to land on, up to 40 blocks away; sneak to land at once. Without a target you fall straight down. The landing deals 202.5% of your Physical Power within 8 blocks."},
 {"id":"gale_vortex","cls":"archer","ult":true,"type":"magic","name":"Gale Vortex","color":"#A8E0D8","cd":"35","t":"A round vortex of 7x7 blocks where you point, up to 30 blocks away, for 5 s. It drags enemies to its middle and deals 22% of your Magic Power 2 times a second. Bosses are hurt, not dragged."},
 {"id":"cyclone_slash","cls":"swordsman","ult":false,"type":"magic","name":"Cyclone Slash","color":"#C8DCE8","cd":"14","t":"Send off a whirl of blades. It goes up to 20 blocks, up walls of 5 blocks and down any edge, and stays there for 5 s: 18% of your Magic Power 2 times a second within 2.5 blocks."},
-{"id":"blade_rush","cls":"swordsman","ult":false,"type":"physical","name":"Blade Rush","color":"#E8E2C8","cd":"14","t":"Gather for 1.5 s, then rush up to 20 blocks straight ahead and cut everyone in your path: 120% of your Physical Power.","w":"Braced: meanwhile you take 30% less damage and can't be thrown. Only a stun or a root breaks it off."},
+{"id":"blade_rush","cls":"swordsman","ult":false,"type":"physical","name":"Blade Rush","color":"#E8E2C8","cd":"14","t":"Gather for 1.5 s, then rush up to 20 blocks straight ahead and cut everyone in your path: 120% of your Physical Power.","w":"Braced: meanwhile you take 50% less damage and can't be thrown. Only a stun or a root breaks it off."},
 {"id":"fivefold_slash","cls":"swordsman","ult":false,"type":"magic","name":"Fivefold Slash","color":"#A9C6EE","cd":"14","t":"Gather for 1 s, then 5 flying slashes go out one behind the other, slowly, up to 20 blocks and 4 wide. Each deals 44% of your Magic Power.","w":"Focused: 3 hearts of damage, a throw, a stun or a root breaks it off."},
 {"id":"phantom_assault","cls":"swordsman","ult":false,"type":"physical","name":"Phantom Assault","color":"#C7A8F0","cd":"20","t":"Pick an enemy within 10 blocks. For 3 s you leap from side to side round it, two quick slashes each time, and nothing can hurt you. While it stays in the 5x5 blocks it takes 5 hits of 42% of your Physical Power."},
 {"id":"half_moon","cls":"swordsman","ult":true,"type":"magic","name":"Half Moon","color":"#F0F4FF","cd":"35","t":"A level slash as wide as 7 blocks slowly goes up to 20 blocks. Whoever it touches takes 195% of your Magic Power."},
@@ -1160,18 +1169,18 @@ const KEY_SKILLS = [
 {"id":"flurry","cls":"spearman","ult":false,"type":"physical","name":"Flurry","color":"#F0A0B0","cd":"12","t":"10 thrusts in 2 s to where you look, 10 blocks far. Each deals 18% of your Physical Power to everyone in line. You can walk meanwhile.","w":"Braced: meanwhile you take 20% less damage and can't be thrown. Only a stun or a root breaks it off."},
 {"id":"spear_rain","cls":"spearman","ult":true,"type":"physical","name":"Spear Rain","color":"#B8C8F8","cd":"40","t":"For 4 s, 24 spears fall on 9x9 blocks where you point, up to 40 blocks away. Each deals 24% of your Physical Power within 1.5 blocks and pins enemies for 0.5 s."},
 {"id":"heavens_lance","cls":"spearman","ult":true,"type":"magic","name":"Heaven's Lance","color":"#FFE9A0","cd":"45","t":"A giant spear crashes down where you point, up to 40 blocks away, after 1.5 s: 195% of your Magic Power in 9x9 blocks. Enemies are thrown 3 blocks up and stunned for 1.5 s; bosses only take the damage."},
-{"id":"frost_nova","cls":"ice_mage","ult":false,"type":"magic","name":"Frost Nova","color":"#BFEFFF","cd":"14","t":"A wave of cold runs 5 blocks out from you: 54% of your Magic Power, and everyone it reaches is frozen to the ground for 1.5 s. They can still fight. Bosses are not held."},
-{"id":"ice_lance","cls":"ice_mage","ult":false,"type":"magic","name":"Ice Lance","color":"#A8E4FF","cd":"8","t":"Gather for 0.25 s, then throw a lance of ice up to 56 blocks: 81% of your Magic Power to the first enemy, and 39% more if it is slowed or rooted already. Slowness 1 for 2 s.","w":"Focused: 2 hearts of damage, a throw, a stun or a root breaks it off."},
-{"id":"blizzard","cls":"ice_mage","ult":false,"type":"magic","name":"Blizzard","color":"#DDEBF5","cd":"16","t":"A snowstorm falls for 5 s on 7x7 blocks where you point, up to 36 blocks away: 16% of your Magic Power 2 times a second, and Slowness 2."},
-{"id":"ice_shell","cls":"ice_mage","ult":false,"type":"magic","name":"Ice Shell","color":"#8CCBE8","cd":"16","t":"Close yourself in ice for 2 s. You can't walk, and hardly anything gets through. Then it bursts: 84% of your Magic Power within 4.5 blocks and Slowness 3 for 2 s. Sneak to burst it sooner.","w":"Braced: meanwhile you take 70% less damage and can't be thrown. Only a stun or a root breaks it off."},
-{"id":"absolute_zero","cls":"ice_mage","ult":true,"type":"magic","name":"Absolute Zero","color":"#E6F8FF","cd":"45","t":"Gather the cold for 0.75 s, then freeze everything within 8 blocks: 165% of your Magic Power, and enemies can neither move nor attack for 1.5 s. Bosses are hurt and slowed, not frozen.","w":"Braced: meanwhile you take 30% less damage and can't be thrown. Only a stun or a root breaks it off."},
-{"id":"frozen_orb","cls":"ice_mage","ult":true,"type":"magic","name":"Frozen Orb","color":"#7DB8E8","cd":"40","t":"A ball of ice rolls slowly 36 blocks ahead. Within 4.5 blocks of it enemies take 20% of your Magic Power 3 times a second and are slowed. At the end it bursts for 110%."},
-{"id":"fireball","cls":"fire_mage","ult":false,"type":"magic","name":"Fireball","color":"#FF8A3C","cd":"7","t":"Throw a ball of fire up to 48 blocks. It bursts at the first thing it touches: 60% of your Magic Power in 4x4 blocks, and enemies burn for 7.5% a second for 3 s. Water puts them out."},
-{"id":"dragon_breath","cls":"fire_mage","ult":false,"type":"magic","name":"Dragon Breath","color":"#FFB347","cd":"13","t":"Breathe fire for 2 s to where you look, 14 blocks far: 20% of your Magic Power 5 times a second to everyone in front of you. You walk slowly meanwhile.","w":"Focused: 3 hearts of damage, a throw, a stun or a root breaks it off."},
-{"id":"flame_dash","cls":"fire_mage","ult":false,"type":"magic","name":"Flame Dash","color":"#FF6B2C","cd":"12","t":"Dash up to 18 blocks ahead as a flame: 60% of your Magic Power to everyone you pass. The ground behind you burns for 3 s, 16% 2 times a second."},
-{"id":"fire_pillar","cls":"fire_mage","ult":false,"type":"magic","name":"Fire Pillar","color":"#FFC95A","cd":"11","t":"0.8 s after the ground glows where you point, up to 36 blocks away, a pillar of fire shoots out of it: 102% of your Magic Power in a round 4 blocks wide, and enemies are thrown 2 blocks up. Bosses stay on the ground."},
-{"id":"meteor","cls":"fire_mage","ult":true,"type":"magic","name":"Meteor","color":"#E8502A","cd":"45","t":"A burning rock falls where you point, up to 56 blocks away, after 2 s: 217.5% of your Magic Power in 9x9 blocks. The ground burns for 4 s, 10.5% 2 times a second."},
-{"id":"phoenix","cls":"fire_mage","ult":true,"type":"magic","name":"Phoenix","color":"#FFD35C","cd":"40","t":"Gather for 0.5 s, then send off a bird of fire. It flies 52 blocks to where you point, 5 wide, through everyone: 172.5% of your Magic Power, and they burn for 9% a second for 4 s.","w":"Focused: 3 hearts of damage, a throw, a stun or a root breaks it off."},
+{"id":"frost_nova","cls":"ice_mage","ult":false,"type":"magic","name":"Frost Nova","color":"#BFEFFF","cd":"14","t":"A wave of cold runs 5 blocks out from you: 54% of your Magic Power, and everyone it reaches is frozen to the ground for 1.5 s. They can still fight. Bosses are not held.","el":"ICE"},
+{"id":"ice_lance","cls":"ice_mage","ult":false,"type":"magic","name":"Ice Lance","color":"#A8E4FF","cd":"8","t":"Gather for 0.25 s, then throw a lance of ice up to 56 blocks: 81% of your Magic Power to the first enemy, and 39% more if it is slowed or rooted already. Slowness 1 for 2 s.","el":"ICE","w":"Focused: 2 hearts of damage, a throw, a stun or a root breaks it off."},
+{"id":"blizzard","cls":"ice_mage","ult":false,"type":"magic","name":"Blizzard","color":"#DDEBF5","cd":"16","t":"A snowstorm falls for 5 s on 7x7 blocks where you point, up to 36 blocks away: 16% of your Magic Power 2 times a second, and Slowness 2.","el":"ICE"},
+{"id":"ice_shell","cls":"ice_mage","ult":false,"type":"magic","name":"Ice Shell","color":"#8CCBE8","cd":"16","t":"Close yourself in ice for 2 s. You can't walk, and hardly anything gets through. Then it bursts: 84% of your Magic Power within 4.5 blocks and Slowness 3 for 2 s. Sneak to burst it sooner.","el":"ICE","w":"Braced: meanwhile you take 90% less damage and can't be thrown. Only a stun or a root breaks it off."},
+{"id":"absolute_zero","cls":"ice_mage","ult":true,"type":"magic","name":"Absolute Zero","color":"#E6F8FF","cd":"45","t":"Gather the cold for 0.75 s, then freeze everything within 8 blocks: 165% of your Magic Power, and enemies can neither move nor attack for 1.5 s. Bosses are hurt and slowed, not frozen.","el":"ICE","w":"Braced: meanwhile you take 30% less damage and can't be thrown. Only a stun or a root breaks it off."},
+{"id":"frozen_orb","cls":"ice_mage","ult":true,"type":"magic","name":"Frozen Orb","color":"#7DB8E8","cd":"40","t":"A ball of ice rolls slowly 36 blocks ahead. Within 4.5 blocks of it enemies take 20% of your Magic Power 3 times a second and are slowed. At the end it bursts for 110%.","el":"ICE"},
+{"id":"fireball","cls":"fire_mage","ult":false,"type":"magic","name":"Fireball","color":"#FF8A3C","cd":"7","t":"Throw a ball of fire up to 48 blocks. It bursts at the first thing it touches: 60% of your Magic Power in 4x4 blocks, and enemies burn for 7.5% a second for 3 s. Water puts them out.","el":"FIRE"},
+{"id":"dragon_breath","cls":"fire_mage","ult":false,"type":"magic","name":"Dragon Breath","color":"#FFB347","cd":"13","t":"Breathe fire for 2 s to where you look, 14 blocks far: 20% of your Magic Power 5 times a second to everyone in front of you. You walk slowly meanwhile.","el":"FIRE","w":"Focused: 3 hearts of damage, a throw, a stun or a root breaks it off."},
+{"id":"flame_dash","cls":"fire_mage","ult":false,"type":"magic","name":"Flame Dash","color":"#FF6B2C","cd":"12","t":"Dash up to 18 blocks ahead as a flame: 60% of your Magic Power to everyone you pass. The ground behind you burns for 3 s, 16% 2 times a second.","el":"FIRE"},
+{"id":"fire_pillar","cls":"fire_mage","ult":false,"type":"magic","name":"Fire Pillar","color":"#FFC95A","cd":"11","t":"0.8 s after the ground glows where you point, up to 36 blocks away, a pillar of fire shoots out of it: 102% of your Magic Power in a round 4 blocks wide, and enemies are thrown 2 blocks up. Bosses stay on the ground.","el":"FIRE"},
+{"id":"meteor","cls":"fire_mage","ult":true,"type":"magic","name":"Meteor","color":"#E8502A","cd":"45","t":"A burning rock falls where you point, up to 56 blocks away, after 2 s: 217.5% of your Magic Power in 9x9 blocks. The ground burns for 4 s, 10.5% 2 times a second.","el":"FIRE"},
+{"id":"phoenix","cls":"fire_mage","ult":true,"type":"magic","name":"Phoenix","color":"#FFD35C","cd":"40","t":"Gather for 0.5 s, then send off a bird of fire. It flies 52 blocks to where you point, 5 wide, through everyone: 172.5% of your Magic Power, and they burn for 9% a second for 4 s.","el":"FIRE","w":"Focused: 3 hearts of damage, a throw, a stun or a root breaks it off."},
 {"id":"healing_ward","cls":"templar","ult":false,"type":"magic","name":"Healing Ward","color":"#8CE07A","cd":"22","t":"Set up a ward of light up to 20 blocks away for 8 s. Within 5 blocks you, and every player you can't hurt, get back 6% of your Magic Power as health every second. Several wards don't add up."},
 {"id":"wrath_ward","cls":"templar","ult":false,"type":"magic","name":"Wrath Ward","color":"#FF7A4C","cd":"14","t":"Set up a ward of wrath up to 28 blocks away for 6 s. Enemies within 4.5 blocks take 14% of your Magic Power 2 times a second and are slowed."},
 {"id":"hammer_throw","cls":"templar","ult":false,"type":"physical","name":"Hammer Throw","color":"#E8D3A8","cd":"11","t":"Throw your mace up to 28 blocks: 69% of your Physical Power to the first enemy, which can neither move nor attack for 0.8 s. Bosses only take the damage. The mace comes back by itself."},
@@ -1239,6 +1248,9 @@ function needsRow(mats) { return `<div class="needs"><span class="lbl">Materials
 /** The figure of a boss's sets that says most about them: Physical or Magic. */
 const POWER_OF = id => BOSS_BONUSES[id].power === 'MAGIC' ? 'Magic' : 'Physical';
 function powerTag(p) { return `<span class="tag ${p === 'Magic' ? 'mag' : 'phys'}">${p} Power</span>`; }
+function elTag(e) { return `<a class="tag el" style="--ec:${e.color}" href="#/guide/elements">${e.n}</a>`; }
+/** The same inside a card, which is a link itself. */
+function elMark(e) { return `<span class="tag el" style="--ec:${e.color}">${e.n}</span>`; }
 /** What a weapon or tool does in a line: its first stat and its main Power. */
 function mainStats(g) {
   const s = g.stats, power = s.find(([k]) => /Power$/.test(k));
@@ -1267,7 +1279,7 @@ function heartChip(n) { return `<a class="ing" href="#/stones"><img class="px" s
 /* its picture is made from the worn one by tools/boss-sets-data/codex.py --cards */
 function setCard(s) {
   return `<a class="panel setcard" style="--bc:${s.color}" href="#/set/${s.id}"><img src="images/cards/${s.id}.webp" alt="" width="640" height="400" loading="lazy">
-    <span class="bd"><span class="ttl">${esc(s.name)}</span><span class="tags"><span class="tag">${esc(s.arch)}</span>${powerTag(s.power)}</span>
+    <span class="bd"><span class="ttl">${esc(s.name)}</span><span class="tags"><span class="tag">${esc(s.arch)}</span>${powerTag(s.power)}${elMark(ELEMENT_OF(s.boss))}</span>
     <span class="tx">${fxText(s.bonus.text)}</span><span class="mt" style="--bc:${bossColor(s.boss)}">From <i>${esc(BOSS[s.boss].name)}</i></span></span></a>`;
 }
 
@@ -1276,20 +1288,21 @@ function setCard(s) {
 const all = l => ['all', l];
 const bossOpts = () => [all('All bosses'), ...BOSSES.map(b => [b.id, b.name])];
 const ROLE_OPTS = [all('All roles'), ...Object.values(ROLES).map(r => [r.n, r.n])];
+const ELEMENT_OPTS = [all('Any element'), ...Object.values(ELEMENTS).map(e => [e.id, e.n])];
 const POWER_OPTS = [all('Any Power'), ['Physical', 'Physical Power'], ['Magic', 'Magic Power']];
 const hit = (q, ...texts) => { const s = norm(texts.join(' ')); return norm(q).split(' ').every(w => s.includes(w)); };
 const FITS = ['Helmet', 'Chestplate', 'Leggings', 'Boots', 'Sword', 'Axe', 'Spear', 'Mace', 'Staff', 'Bow', 'Crossbow', 'Shield'];
 function stoneFits(s, on) { return s.fits.some(f => f === 'All armor and weapons' ? on !== 'Shield' : f.split('/').some(x => x === on || x === on + 's')); }
 const LISTS = {
   sets: {
-    def: { role: 'all', power: 'all', boss: 'all', q: '' }, one: 'set', many: 'sets', grid: 'grid sets', card: setCard,
-    items: f => DATA.sets.filter(s => (f.role === 'all' || s.arch === f.role) && (f.power === 'all' || s.power === f.power) && (f.boss === 'all' || s.boss === f.boss)
+    def: { role: 'all', power: 'all', element: 'all', boss: 'all', q: '' }, one: 'set', many: 'sets', grid: 'grid sets', card: setCard,
+    items: f => DATA.sets.filter(s => (f.role === 'all' || s.arch === f.role) && (f.power === 'all' || s.power === f.power) && (f.element === 'all' || ELEMENT_OF(s.boss).id === f.element) && (f.boss === 'all' || s.boss === f.boss)
       && (!f.q || hit(f.q, s.name, s.bonus.name, s.bonus.text, BOSS[s.boss].name)))
   },
   gear: {
-    def: { type: 'all', boss: 'all', role: 'all', power: 'all', q: '' }, one: 'item', many: 'items', grid: 'grid items', card: itemCard, step: 60,
+    def: { type: 'all', boss: 'all', role: 'all', power: 'all', element: 'all', q: '' }, one: 'item', many: 'items', grid: 'grid items', card: itemCard, step: 60,
     items: f => DATA.gear.filter(g => g.type !== 'armor' && (f.boss === 'all' || g.boss === f.boss) && (f.role === 'all' || g.arch === f.role) && (f.type === 'all' || g.type === f.type)
-      && (f.power === 'all' || (g.type !== 'tool' && (g.type === 'staff' ? 'Magic' : setOf(g).power) === f.power)) && (!f.q || hit(f.q, g.name, typeLabel(g), classNames(g), BOSS[g.boss].name)))
+      && (f.power === 'all' || (g.type !== 'tool' && (g.type === 'staff' ? 'Magic' : setOf(g).power) === f.power)) && (f.element === 'all' || (g.type !== 'tool' && ELEMENT_OF(g.boss).id === f.element)) && (!f.q || hit(f.q, g.name, typeLabel(g), classNames(g), BOSS[g.boss].name)))
   },
   elytra: { def: { boss: 'all', q: '' }, one: 'elytra', many: 'elytra', grid: 'grid items', card: elyCard, items: f => DATA.elytra.filter(e => (f.boss === 'all' || e.boss === f.boss) && (!f.q || hit(f.q, e.name, BOSS[e.boss].name))) },
   skills: {
@@ -1384,7 +1397,7 @@ function pageBosses() {
       <a class="panel boss-card" style="--bc:${b.accent}" href="#/boss/${b.id}">
         <span class="pic"><img src="${bossImg(b.id)}" alt="" loading="lazy"></span>
         <span class="bd"><h2>${esc(b.name)}</h2><span class="ep">${esc(b.epithet)}</span><p>${esc(b.blurb)}</p>
-        <span class="tags">${powerTag(POWER_OF(b.id))}<span class="tag">${esc(BOSS_BONUSES[b.id].name)}</span></span>
+        <span class="tags">${elMark(ELEMENT_OF(b.id))}${powerTag(POWER_OF(b.id))}<span class="tag">${esc(BOSS_BONUSES[b.id].name)}</span></span>
         <span class="facts1">${num(b.hp)} health · ${b.armor} armor · ${b.attacks.length} attacks</span></span>
       </a>`).join('')}
     </div>
@@ -1407,7 +1420,7 @@ function pageBoss(id) {
   const b = BOSS[id];
   if (!b) return notFound();
   const sets = DATA.sets.filter(s => s.boss === id);
-  const mats = DATA.materials.filter(m => m.boss === id);
+  const mats = DATA.materials.filter(m => m.boss === id), el = ELEMENT_OF(id);
   const harder = CLASSES.slice(1), h2 = (i, t) => `<h2 id="${i}">${t}</h2>`;
   return `<div class="topbar"><nav class="crumbs" aria-label="Breadcrumb"><a href="#/bosses">Bosses</a> / ${esc(b.name)}</nav>${pager(BOSSES, b, x => '#/boss/' + x.id)}</div>
   <section class="bhero">
@@ -1424,6 +1437,7 @@ function pageBoss(id) {
         <div><small>Toughness</small><b>${b.tough}</b></div>
         <div><small>Experience</small><b>${b.xp}</b></div>
       </div>
+      <p><b style="color:var(--text)">Element:</b> ${elTag(el)} It takes ${ELEMENT_RULES.boss}% more from ${ELEMENTS[el.beatenBy].n} weapons and skills, and ${ELEMENT_RULES.boss}% less from ${el.n}. Armor with ${el.n} Resist takes a part off its hits.${id === 'nythera' ? ' Her spells have elements of their own: Hellfire is Fire, Frost Nova and the ice shards are Ice, Storm Call is Storm. All the rest is Void.' : ''}</p>
       <p><b style="color:var(--text)">How it moves:</b> ${esc(b.move)}</p>
       ${verHistory('boss/' + id)}
     </div>
@@ -1496,7 +1510,7 @@ function pageGear() {
   return `<div class="page-head"><h1>Weapons &amp; tools</h1>
     <p class="lead">Every gear set has seven weapons and three tools. A weapon casts the <a href="#/skills">skills</a> of its class, and a tool sends what it mines straight to your inventory. Looking for armor? See <a href="#/sets">Gear sets</a>.</p></div>
     <div class="filters">${chips('type', 'Type', [all('All'), ['sword', 'Swords', pic('sword')], ['axe', 'Axes', pic('axe')], ['spear', 'Spears', pic('spear')], ['mace', 'Maces', pic('mace')], ['staff', 'Staffs', pic('staff')], ['ranged', 'Bows & crossbows', pic('bow')], ['tool', 'Tools', pic('pickaxe')]])}
-    <div class="fbar">${qField('Crownfire, axe, Archer...')}${select('boss', 'Boss', bossOpts())}${select('role', 'Role', ROLE_OPTS)}${select('power', 'Main Power', POWER_OPTS)}</div></div>${listBox()}`;
+    <div class="fbar">${qField('Crownfire, axe, Archer...')}${select('boss', 'Boss', bossOpts())}${select('role', 'Role', ROLE_OPTS)}${select('power', 'Main Power', POWER_OPTS)}${select('element', 'Element', ELEMENT_OPTS)}</div></div>${listBox()}`;
 }
 
 /* ----- previous / next through the list the player was browsing (wraps around) */
@@ -1520,12 +1534,15 @@ function skillLine(s) {
   return `<a href="#/skills/${s.cls}/${s.id}"><img class="px" src="images/skills/${s.id}.png" alt=""><span>${esc(s.name)}<small>${s.type === 'magic' ? 'Magic' : 'Physical'}${s.ult ? ', ultimate' : ''} · ${s.cd} s</small></span></a>`;
 }
 const byUlt = (x, y) => x.ult - y.ult;
+/** The bosses of an element with links: "Cinder Sovereign, Scorchrot and Tri-Headed Wyrm". */
+function bossesOf(element) { return BOSSES.filter(b => BOSS_BONUSES[b.id].element === element).map(b => `<a href="#/boss/${b.id}">${esc(b.name)}</a>`).join(', ').replace(/, ([^,]*)$/, ' and $1'); }
 function pageItem(id) {
   const g = GEAR[id];
   if (!g) return notFound();
   const b = BOSS[g.boss];
   const set = setOf(g);
   const melee = g.type === 'sword' || g.type === 'axe' || g.type === 'spear' || g.type === 'mace';
+  const el = ELEMENT_OF(g.boss), weapon = g.type !== 'armor' && g.type !== 'tool';
   const total = melee || g.type === 'tool' || g.type === 'staff'; // damage and speed are shown as totals, as the tooltip does
   const when = g.type === 'armor' ? { head: 'When on Head:', chest: 'When on Body:', legs: 'When on Legs:', feet: 'When on Feet:' }[g.slot] : 'When in Main Hand:';
   const own = ([k]) => /^Arrow Damage$|Power$|Resist$/.test(k); // the plugin's own stats stand in the lore, the vanilla ones under it
@@ -1538,22 +1555,23 @@ function pageItem(id) {
     <div class="nm">${esc(g.name)}</div>
     ${g.arch ? `<div class="rf">${esc(g.arch)} | ${esc(g.set)} set</div>` : ''}
     ${g.stats.filter(own).map(([k, v]) => `<div class="base">${esc(v)} ${esc(k)}</div>`).join('')}
+    ${weapon ? `<div class="base">Element: <span style="color:${el.color}">${el.n}</span>, strong against <span style="color:${ELEMENTS[el.beats].color}">${ELEMENTS[el.beats].n}</span></div>` : ''}
     ${g.classes.length ? `<div class="ac">${classNames(g)} skills: /af skills</div>` : ''}
     ${g.type === 'tool' || g.type === 'axe' ? '<div class="ef">Telekinesis: blocks go straight to your inventory.</div>' : ''}
     ${g.type === 'armor' ? `<div class="sk">4 pieces: ${esc(set.bonus.name)}</div><div class="ef">${esc(set.bonus.text)}</div>` : ''}
     ${statLines ? `<div class="gp"></div><div>${when}</div>${statLines}` : ''}
   </div>`;
   const recipe = g.recipe;
-  const refineBonus = melee ? `+0.1 Attack Damage and +0.1 ${set.power} Power per Refine level (+1.2 each at +12).`
-    : g.type === 'staff' ? '+0.1 Magic Power per Refine level (+1.2 at +12).'
-    : g.type === 'ranged' ? `+0.1 Arrow Damage and +0.1 ${set.power} Power per Refine level (+1.2 each at +12).`
+  const refineBonus = melee ? '+0.1 Attack Damage and +0.1 of both Powers per Refine level (+1.2 each at +12).'
+    : g.type === 'staff' ? '+0.1 of both Powers per Refine level (+1.2 each at +12).'
+    : g.type === 'ranged' ? '+0.1 Arrow Damage and +0.1 of both Powers per Refine level (+1.2 each at +12).'
     : g.type === 'armor' ? '+0.05 Armor and +0.1 Magic Resist per Refine level on this piece (+0.6 and +1.2 at +12).'
     : 'No stat bonus for tools.';
   return `<div class="topbar"><nav class="crumbs" aria-label="Breadcrumb"><a href="${g.type === 'armor' ? '#/sets' : '#/gear'}">${g.type === 'armor' ? 'Gear sets' : 'Weapons &amp; tools'}</a> / <a href="#/set/${set.id}">${esc(set.name)}</a> / ${esc(g.name)}</nav>${pager(gearSeq(g), g, x => '#/item/' + x.id)}</div>
   <div class="ipage">
     <div class="panel showcase"><img class="px" src="${gearImg(g)}" alt="" width="160" height="160">
       <h1>${esc(g.name)}</h1>
-      <div class="tags"><span class="tag">${esc(typeLabel(g))}</span>${g.arch ? `<span class="tag">${esc(g.arch)}</span>` : ''}${g.type === 'tool' ? '' : powerTag(g.type === 'staff' ? 'Magic' : set.power)}${verBadge('item/' + g.id)}</div>
+      <div class="tags"><span class="tag">${esc(typeLabel(g))}</span>${g.arch ? `<span class="tag">${esc(g.arch)}</span>` : ''}${g.type === 'tool' ? '' : powerTag(g.type === 'staff' ? 'Magic' : set.power) + elTag(el)}${verBadge('item/' + g.id)}</div>
       ${tip}
     </div>
     <div class="facts">
@@ -1563,9 +1581,11 @@ function pageItem(id) {
         <p class="note">Fight ${bossChip(g.boss)} for its materials. The vanilla item is upgraded: its enchantments carry over.${g.type === 'tool' ? '' : ' A crafted piece starts with 0 sockets.'}</p>
       </div>
       <div class="panel"><h2>Stats</h2><div class="statlist">${g.stats.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>
-        <p class="note">${g.type === 'armor' ? 'Added while worn. Armor and toughness include the netherite base. Arrow Damage is added to every arrow and bolt you shoot at full draw.' : g.type === 'staff' ? 'A staff has no Attack Damage: a swing sends off a bolt of magic.' : 'Attack Damage and Attack Speed are totals, as the tooltip shows them.'}${g.type === 'tool' ? '' : ' <a href="#/guide/power">What Power and Resist do</a>'}</p></div>
+        <p class="note">${g.type === 'armor' ? 'Added while worn. Armor and toughness include the netherite base. Arrow Damage is added to every arrow and bolt you shoot at full draw.' : g.type === 'staff' ? 'A staff has no Attack Damage: a swing sends off a bolt of magic.' : 'Attack Damage and Attack Speed are totals, as the tooltip shows them.'}${g.type === 'tool' ? '' : ' <a href="#/guide/power">What Power and Resist do</a>'}</p>
+        ${weapon ? `<p class="note"><b style="color:var(--text)">Element ${el.n}.</b> Its ${g.type === 'staff' ? 'bolts' : g.type === 'ranged' ? 'arrows' : 'hits'} and the skills you cast with it deal ${ELEMENT_RULES.boss}% more to ${bossesOf(el.beats)}, and ${ELEMENT_RULES.boss}% less to ${bossesOf(el.id)}. <a href="#/guide/elements">How elements work</a></p>`
+          : g.type === 'armor' ? `<p class="note"><b style="color:var(--text)">${el.n} Resist.</b> Takes its percentage off every hit of ${bossesOf(el.id)}, and of players with ${el.n} weapons or skills. All four pieces add up. <a href="#/guide/elements">How elements work</a></p>` : ''}</div>
       ${g.classes.length ? `<div class="panel"><h2>Skills it casts</h2>
-        <p class="note" style="margin-top:0">In your hand it casts the skills of the ${classNames(g)}. ${g.type === 'staff' ? 'They are all magic, and a staff gives its full Magic Power whichever boss it is from.' : `The ${set.power} ones go by its full Power, the others by half as much.`} <a href="#/guide/keyskills">How skills work</a></p>
+        <p class="note" style="margin-top:0">In your hand it casts the skills of the ${classNames(g)}. ${g.type === 'staff' ? 'They are all magic.' : `A weapon gives both Powers alike; the armor of this set adds ${set.power} Power.`} <a href="#/guide/keyskills">How skills work</a></p>
         <div class="skline">${KEY_SKILLS.filter(s => g.classes.includes(s.cls)).sort(byUlt).map(skillLine).join('')}</div>
         ${{ axe: '<p class="note">An axe hits harder and slower than the sword of its set. It also has Telekinesis: blocks go straight to your inventory.</p>',
           mace: '<p class="note">A mace hits for 1 more than the sword of its set, 1.4 times a second. It has no smash: falling onto an enemy adds nothing, and Density, Breach and Wind Burst can\'t be put on it. It is made from an axe and keeps the axe\'s enchantments.</p>',
@@ -1580,7 +1600,7 @@ function pageItem(id) {
         <dt>Refine</dt><dd>1 of ${[...new Set(recipe.mats)].map(m => `<a href="#/material/${m}">${esc(MAT[m].name)}</a>`).join(' or ')} per attempt. The steps to +6 and +12 also take a <a href="#/stones">World Boss Heartstone</a>. ${g.type === 'tool' ? 'Tools never break.' : 'From +4 a failed attempt can break the gear. <a href="#/guide/refine">Odds and safe refine</a>'}</dd>
         <dt>Refine bonus</dt><dd>${refineBonus}${g.type === 'armor' ? ' With all four pieces at Refine 6 or 12 the set bonus is stronger.' : ''}</dd>
         <dt>Sockets</dt><dd>${g.type === 'tool' ? 'Tools take no Enchantment Stones.' : `Up to 5, opened one at a time with Socket Stones. <a href="#/stones?fits=${typeLabel(g)}">Stones that fit a ${typeLabel(g).toLowerCase()}</a>`}</dd>
-        ${g.type === 'tool' ? '' : `<dt>Potentials</dt><dd>Two lines when you craft it. Each is one of these at random, with a random value, and both can be the same: ${potentialList()}. <a href="#/guide/potentials">How potentials work</a></dd>`}
+        ${g.type === 'tool' ? '' : `<dt>Potentials</dt><dd>Four random lines when you craft it: ${potentialList()}. <a href="#/guide/potentials">How potentials work</a></dd>`}
         <dt>Repair</dt><dd>${g.type === 'tool' || g.type === 'staff' ? 'Never needed.' : 'Diamonds, 1 per Refine level, at least 1.'}</dd>
       </dl></div>
     </div>
@@ -1596,14 +1616,14 @@ function pageSets() {
     <p class="lead">Every boss has three sets, made from its own three materials. Wear four armor pieces of one set for its bonus; any weapon goes with any set.</p></div>
     <div class="filters">
       <div class="roles" role="group" aria-label="Role"><button type="button" class="role" data-filter="role" data-v="all" aria-pressed="${LISTS.sets.state.role === 'all'}"><b>All roles</b>Totals are for a full set with its sword and Protection IV.</button>${Object.values(ROLES).map(role).join('')}</div>
-      <div class="fbar">${qField('Bonus or name, such as cooldown')}${select('power', 'Power', POWER_OPTS)}${select('boss', 'Boss', bossOpts())}</div>
+      <div class="fbar">${qField('Bonus or name, such as cooldown')}${select('power', 'Power', POWER_OPTS)}${select('element', 'Element', ELEMENT_OPTS)}${select('boss', 'Boss', bossOpts())}</div>
     </div>
     <details class="more"><summary>All numbers of the three roles</summary><div class="in">
-      <div class="tablewrap" style="padding:0"><table class="t"><thead><tr><th>Role</th><th>Armor piece</th><th>Sword / axe / spear / mace</th><th>Bow / crossbow</th><th>Staff</th></tr></thead><tbody>
-      ${Object.values(ROLES).map(r => `<tr><td><b>${r.n}</b></td><td>+${r.piecePower} Power${r.armor ? `, +${r.armor} armor` : ''}</td><td>${r.sword} / ${r.sword + 2} / ${r.sword - 1} / ${r.sword + 1} damage, +${r.power} Power</td><td>+${r.bow} / +${r.crossbow} arrow damage, +${r.power} Power</td><td>+${r.power} Magic Power</td></tr>`).join('')}
+      <div class="tablewrap" style="padding:0"><table class="t"><thead><tr><th>Role</th><th>Armor piece</th><th>Resist to the element, full set</th><th>Sword / axe / spear / mace</th><th>Bow / crossbow</th><th>Staff</th></tr></thead><tbody>
+      ${Object.values(ROLES).map(r => `<tr><td><b>${r.n}</b></td><td>+${r.piecePower} Power${r.armor ? `, +${r.armor} armor` : ''}, +${r.el}% Element Resist</td><td class="num">${r.el * 4}%</td><td>${r.sword} / ${r.sword + 2} / ${r.sword - 1} / ${r.sword + 1} damage, +${r.power} of both Powers</td><td>+${r.bow} / +${r.crossbow} arrow damage, +${r.power} of both Powers</td><td>+${r.power} of both Powers</td></tr>`).join('')}
       </tbody></table></div>
       <p class="note">An axe hits hardest and slowest (1.6 a second), a sword swings 2 times a second, a mace 1.4 times, a spear 1.4 times with a longer reach. A staff doesn't hit: it throws bolts of magic. Every armor piece also adds 0.5 damage and 0.25 Arrow Damage, and every item 4% speed or 0.8 health. In Protection IV against Sharpness V a kill takes 6 to 10 critical hits with a sword, and two players of different roles need about the same number to kill each other.</p></div></details>
-    <p class="note">Physical Power makes physical skills hit harder, Magic Power magic ones. Three values such as 10 / 15 / 20 are those at Refine 0, 6 and 12. <a href="#/guide/sets">How gear sets work</a></p>
+    <p class="note">Physical Power makes physical skills hit harder, Magic Power magic ones. The element is that of the boss: the weapons deal it, the armor resists it. Three values such as 10 / 15 / 20 are those at Refine 0, 6 and 12. <a href="#/guide/sets">How gear sets work</a></p>
     ${listBox()}`;
 }
 /* The set worn (front, side, back, gliding with its elytra), made by tools/boss-sets-data/codex.py --pictures. */
@@ -1633,14 +1653,16 @@ function pageSet(key) {
   return `<div class="topbar"><nav class="crumbs" aria-label="Breadcrumb"><a href="#/sets">Gear sets</a> / ${esc(s.name)}</nav>${pager(seqOf('sets', s, DATA.sets), s, x => '#/set/' + x.id)}</div>
     <div class="page-head"><h1>${esc(s.name)} set ${verBadge('set/' + key)}</h1>
     <p class="lead">${esc(s.arch)}: ${esc(s.total)} with its sword, and ${BOSS_SETS.find(x => x.id === s.id).swift ? 'more speed' : 'more health'} on every item.</p>
-    <p class="tags" style="margin:.9rem 0 0;align-items:center"><span class="tag">${esc(s.arch)}</span>${powerTag(s.power)}<span class="tag">${role.resists} Resist</span>${bossChip(s.boss)}</p>${verHistory('set/' + key)}</div>
+    <p class="tags" style="margin:.9rem 0 0;align-items:center"><span class="tag">${esc(s.arch)}</span>${powerTag(s.power)}${elTag(ELEMENT_OF(s.boss))}<span class="tag">${role.resists} Resist</span><span class="tag">${role.el * 4}% ${ELEMENT_OF(s.boss).n} Resist</span>${bossChip(s.boss)}</p>${verHistory('set/' + key)}</div>
     <div class="panel" style="--accent:${s.color}">${wornImg(s)}${bonusBox(s)}
       <p class="note">Three values are those at Refine 0 / 6 / 12, and the least refined of the four pieces counts.</p>
       ${partGrid(s)}</div>
     <h2>What the armor takes</h2>
     <div class="panel"><div class="ings">${shopping(s.pieces)}</div><p class="note" style="margin-bottom:0">For all four pieces, in <code>/af craft</code>. Open a weapon or tool above for its own recipe.</p></div>
+    <h2>Its element</h2>
+    <div class="panel"><p style="margin:0">${(e => `${elTag(e)} Its weapons, and the skills cast with them, deal ${ELEMENT_RULES.boss}% more to ${bossesOf(e.beats)}, and ${ELEMENT_RULES.boss}% less to ${bossesOf(e.id)}. All four armor pieces take ${role.el * 4}% off every ${e.n} hit, from bosses and from players.`)(ELEMENT_OF(s.boss))} <a href="#/guide/elements">How elements work</a></p></div>
     <h2>Skills it makes strong</h2>
-    <p class="note">Its armor and weapons give ${s.power} Power, which these skills go by. The other skills get half the Power of the weapon only. Mages are the exception: a staff of any set gives its full Magic Power.</p>
+    <p class="note">Its armor gives ${s.power} Power, which these skills go by. Any set weapon gives both Powers alike, so the other skills only miss what the armor adds.</p>
     <div class="grid" style="--min:19rem">${Object.entries(SKILL_CLASSES).map(([cls, [name, weapon]]) => [cls, name, weapon, strong.filter(k => k.cls === cls).sort(byUlt)]).filter(x => x[3].length).map(([, name, weapon, ks]) => `<div class="panel"><h3 style="margin-bottom:.7rem">${name} <span class="note" style="font-weight:400">${weapon}</span></h3><div class="skline">${ks.map(skillLine).join('')}</div></div>`).join('')}</div>`;
 }
 
@@ -1651,11 +1673,11 @@ function pageSkills() {
     <p class="lead">Hold the weapon of the class and press the hotbar key of the skill. You can take two normal skills and one ultimate at a time, for free, with <code>/af skills</code>. <a href="#/guide/keyskills">How skills work</a></p></div>
     <div class="filters">${chips('class', 'Class', [all('All classes'), ...Object.entries(SKILL_CLASSES).map(([id, [n]]) => [id, n, classImg(id)])])}
       <div class="fbar">${qField('Stun, heal, bomb...')}${select('power', 'Power', POWER_OPTS)}${select('kind', 'Kind', [all('Any kind'), ['normal', 'Normal'], ['ultimate', 'Ultimate']])}</div></div>
-    <p class="note">Percentages are of your Physical or Magic Power, before the target's <a href="#/guide/power">Resist</a>. Mobs and bosses take ${SKILL_MOBS} times that damage.</p>${listBox()}`;
+    <p class="note">Percentages are of your Physical or Magic Power, before the target's <a href="#/guide/power">Resist</a>. Mobs and bosses take ${SKILL_MOBS} times that damage. A skill has the <a href="#/guide/elements">element</a> of the set weapon that casts it; those of the two mages have Ice or Fire as well, and the better one counts.</p>${listBox()}`;
 }
 function skillCard(s) {
   return `<div class="panel skill" id="sk-${s.id}" style="--bc:${s.color}"><img class="px" src="images/skills/${s.id}.png" alt=""><h3>${esc(s.name)}</h3>
-    <span class="tags"><span class="tag ${s.type === 'magic' ? 'mag' : 'phys'}">${s.type === 'magic' ? 'Magic' : 'Physical'}</span>${s.ult ? '<span class="tag ult">Ultimate</span>' : ''}<span class="cd">${s.cd} s cooldown</span></span>
+    <span class="tags"><span class="tag ${s.type === 'magic' ? 'mag' : 'phys'}">${s.type === 'magic' ? 'Magic' : 'Physical'}</span>${s.el ? elMark(ELEMENTS[s.el]) : ''}${s.ult ? '<span class="tag ult">Ultimate</span>' : ''}<span class="cd">${s.cd} s cooldown</span></span>
     <p>${esc(s.t)}</p>${s.w ? `<p class="w">${esc(s.w)}</p>` : ''}</div>`;
 }
 function skillGroups(list) {
@@ -1714,7 +1736,7 @@ function pageStones() {
     ${mat('#ffd700', 'gear_core_item', 'World Boss Heartstone', "A crystallized fragment of a World Boss's essence. Every weapon and armor recipe takes one (tools and elytra don't), and so do the Refine steps to +6 and +12.", `Every boss drops it: ${CLASSES.map(c => `<b style="color:${c.color};font-size:inherit">${c.c}</b> ${c.core}%`).join(', ')}.`)}
 
     <h2 id="shard">Potential Reset Shard</h2>
-    ${mat('#d69678', 'potential_reset_shard', 'Potential Reset Shard', 'Rolls both <a href="#/guide/potentials">potentials</a> of a weapon or armor piece anew, in the Combine Forge.', `Every boss of every class drops it, for ${SHARD_CHANCE}% of the players who get loot.`)}`;
+    ${mat('#d69678', 'potential_reset_shard', 'Potential Reset Shard', 'Rolls all four <a href="#/guide/potentials">potentials</a> of a weapon or armor piece anew, in the Combine Forge.', `Every boss of every class drops it, for ${SHARD_CHANCE}% of the players who get loot.`)}`;
 }
 function stoneTable(list) {
   return `<div class="panel tablewrap"><table class="t"><thead><tr><th>Stone</th><th>Fits</th><th>Lv 1</th><th>Lv 5</th><th>5 × Lv 5</th><th>Cap</th></tr></thead><tbody>
@@ -1785,14 +1807,16 @@ const PAGE_CHANGES = {
     { v: '0.2.0', n: 'Rental kinds are sword, axe, spear, bow, staff, mace and set.' }
   ],
   'admin/pack': [
-    { v: '0.2.0', n: 'The pack has a plain Lite look of the 36 sets for weaker PCs, with armor that sits close to the skin and thin wings. Everyone starts with it and switches with /af pack full and /af pack lite; default-look in resourcepack.yml sets what players start with.' },
+    { v: '0.2.0', n: 'The pack works together with the ServerGear pack. With several packs, send the Apexforge pack last, so that it lies on top.' },
+    { v: '0.2.0', n: 'Players with a shader pack see worn armor and wings of the full look in 3D if they also have the mods Entity Model Features and Entity Texture Features.' },
+    { v: '0.2.0', n: 'The pack has a Lite look of the 36 sets for weaker PCs: flat items, armor with open arms that sits close to the skin, thin wings and helmets with the shapes of each set, without particles or animations. Everyone starts with it and switches with /af pack full and /af pack lite; default-look in resourcepack.yml sets what players start with.' },
     { v: '0.2.0', n: 'Bedrock players can see the 36 sets in their own colours and the icons of materials, stones, summon items and key skills, with a small pack for Geyser.' }
   ],
   'admin/config': [
-    { v: '0.2.0', n: 'gear_settings.yml has thorns-immunity. key_skills.yml is new. drops.yml has potential-reset-shard and forge.yml has potentials.' }
+    { v: '0.2.0', n: 'gear_settings.yml has thorns-immunity. key_skills.yml is new. drops.yml has potential-reset-shard, forge.yml has potentials and element-potentials, and tuning.yml has elements.' }
   ],
   'guide/refine': [
-    { v: '0.2.0', n: 'A level gives weapons +0.1 Attack or Arrow Damage and +0.1 Power, armor pieces +0.05 Armor and +0.1 Magic Resist. All four armor pieces at +6 or +12 make the set bonus stronger.' }
+    { v: '0.2.0', n: 'A level gives weapons +0.1 Attack or Arrow Damage and +0.1 of both Powers, armor pieces +0.05 Armor and +0.1 Magic Resist. All four armor pieces at +6 or +12 make the set bonus stronger.' }
   ],
   'guide/helpdesk': [
     { v: '0.2.0', n: 'Spears, staffs and maces can be rented. Elytra can\'t be rented any more.' }
@@ -1806,11 +1830,15 @@ const PAGE_CHANGES = {
   'guide/sets': [
     { v: '0.2.0', n: 'How the 36 new gear sets work.', isNew: true }
   ],
+  'guide/elements': [
+    { v: '0.2.0', n: 'Six elements on bosses, weapons and armor.', isNew: true }
+  ],
   'guide/potentials': [
-    { v: '0.2.0', n: 'Two random potentials on every weapon and armor piece, the shard that rolls them anew, and /af potential, which also reaches into your vaults.', isNew: true }
+    { v: '0.2.0', n: 'Four random potentials on every weapon and armor piece, two for skills and two for elements, the shard that rolls them anew, moving them to another item, and /af potential, which also reaches into your vaults.', isNew: true }
   ],
   'guide/forge': [
-    { v: '0.2.0', n: 'Reset Potentials rolls the two potentials of a piece anew for a Potential Reset Shard.' }
+    { v: '0.2.0', n: 'Transfer Potentials moves the potentials of one item to another of the same kind and uses up the first.' },
+    { v: '0.2.0', n: 'Reset Potentials rolls the potentials of a piece anew for a Potential Reset Shard.' }
   ],
   'guide/power': [
     { v: '0.2.0', n: 'Physical and Magic Power and Resist, the stats of key skills.', isNew: true }
@@ -1875,7 +1903,8 @@ const GUIDE = [
       ['/af forge repair &lt;gear&gt;', 'Repair broken gear with Diamonds.'],
       ['/af forge remove &lt;gear&gt; &lt;socket&gt;', 'Take the stone out of socket 1 to 5.'],
       ['/af potential', 'Your Potential Reset Shards, and the potentials of the weapons and armor on you and in your /pv vaults. Click one to fill in the command.'],
-      ['/af potential &lt;gear&gt;', 'Roll both potentials of a weapon or armor piece anew, for 1 Potential Reset Shard, e.g. <code>/af potential mainhand</code> or <code>/af potential crownfire_sword</code>. The shard comes from your inventory, loot record or vaults. Gear you name and don\'t carry is changed inside your vault. <code>/af forge potential &lt;gear&gt;</code> does the same.'],
+      ['/af potential &lt;gear&gt;', 'Roll all four potentials of a weapon or armor piece anew, for 1 Potential Reset Shard, e.g. <code>/af potential mainhand</code> or <code>/af potential crownfire_sword</code>. The shard comes from your inventory, loot record or vaults. Gear you name and don\'t carry is changed inside your vault. <code>/af forge potential &lt;gear&gt;</code> does the same.'],
+      ['/af potential transfer &lt;from&gt; &lt;to&gt; [confirm]', 'Move the potentials of one item to another of the same kind, e.g. <code>/af potential transfer 4 mainhand</code>. It first shows what would change; <code>confirm</code> at the end, or the button in chat, does it and uses up the first item. Both have to be on you. <code>/af forge transfer</code> does the same.'],
       ['/af exchange stone &lt;level&gt; &lt;wanted stat&gt; &lt;stat&gt; &lt;stat&gt; &lt;stat&gt;', '3 stones of one level for 1 stone of that level with the wanted stat.'],
       ['/af socket &lt;slot&gt; [stat] [level]', 'Slots: mainhand, offhand, helmet, chestplate, leggings, boots, or 0-35. Alone it lists the item\'s sockets and the stones you hold that fit (click one to fill the command); with a stat it sockets that stone.'],
       ['/af refine &lt;slot&gt; [material] [safe] [seal]', 'One refine attempt on the gear in that slot, paid from your bag, loot record and /pv vaults. <code>safe</code> pays 1 more material so it can\'t break; <code>seal</code> uses a Forgemaster\'s Seal.'],
@@ -1954,7 +1983,7 @@ const GUIDE = [
       <div class="panel step"><b>By boss</b><p>Pick a boss to see its three sets. Each boss button shows which of its materials you have.</p></div>
       <div class="panel step"><b>2. Gather the parts</b><p>A weapon takes four boss materials (one of the three twice), an armor piece one of each. Both also need the plain netherite item (a bow or crossbow for those, a stick for a staff, a netherite axe for a mace), a World Boss Heartstone and one to three ore items.</p></div>
       <div class="panel step"><b>3. Craft it</b><p>Pick an item and place its ingredients. The enchantments of the item you put in carry over.</p></div>
-      <div class="panel step"><b>Two random potentials</b><p>Every weapon and armor piece gets two of them the moment you craft it, so no two are quite the same. <a href="#/guide/potentials">What they do</a></p></div>
+      <div class="panel step"><b>Four random potentials</b><p>Every weapon and armor piece gets four of them the moment you craft it, two for skills and two for elements, so no two are quite the same. <a href="#/guide/potentials">What they do</a></p></div>
       <div class="panel step"><b>Tools and elytra</b><p>A pickaxe, shovel or hoe takes the netherite tool and two boss materials, an elytra a plain elytra and one of each. No Heartstone and no ores.</p></div>
     </div>`],
   ['sets', 'How gear sets work', () => `
@@ -1962,10 +1991,11 @@ const GUIDE = [
       <div class="panel step"><b>Set bonus</b><p>Wear the helmet, chestplate, leggings and boots of one set. The three sets of a boss have the same bonus, and every boss has a different one. Any weapon goes with any set.</p></div>
       <div class="panel step"><b>Three roles</b><p>Offensive, Balanced and Defensive. Each step trades 1 damage and 2 Power for 1 armor and more Resist, so mixed sets stay even. <a href="#/sets">See the numbers and all 36 sets.</a></p></div>
       <div class="panel step"><b>Physical or Magic</b><p>The sets of six bosses give Physical Power, those of the other six Magic Power. That decides which <a href="#/guide/keyskills">key skills</a> hit hard with them.</p></div>
-      <div class="panel step"><b>Hybrid: the sets of Oculith</b><p>With four armor pieces of one of its sets, the weaker of your two Powers becomes as high as the stronger one. Physical and magic skills then hit equally hard, whichever weapon you hold.</p></div>
+      <div class="panel step"><b>Element</b><p>A set has the element of its boss: its weapons deal it, its armor resists it. <a href="#/guide/elements">How elements work</a></p></div>
+      <div class="panel step"><b>Hybrid: the sets of Oculith</b><p>With four armor pieces of one of its sets, the weaker of your two Powers becomes as high as the stronger one. Physical and magic skills then hit equally hard.</p></div>
       <div class="panel step"><b>Refine makes the bonus stronger</b><p>Three values in a text, like 10 / 15 / 20, are those at Refine 0, 6 and 12. The least refined of the four pieces counts.</p></div>
       <div class="panel step"><b>Sword, axe, spear, mace</b><p>An axe hits for 2 more than the sword of its set and slower, a mace for 1 more, a spear for 1 less. A spear reaches 2 to 4.5 blocks and hits everyone in line. A mace has no smash: falling onto an enemy adds nothing.</p></div>
-      <div class="panel step"><b>Staffs</b><p>A swing of a staff throws a bolt of magic to where you point, one every ${STAFF_BOLT.cd} seconds. A staff of any set gives its full Magic Power. It never wears out.</p></div>
+      <div class="panel step"><b>Staffs</b><p>A swing of a staff throws a bolt of magic to where you point, one every ${STAFF_BOLT.cd} seconds. A staff of any set is good for a mage. It never wears out.</p></div>
       <div class="panel step"><b>Bows</b><p>Armor and bow add Arrow Damage, in full at full draw.</p></div>
       <div class="panel step"><b>Crossbows</b><p>One heavy bolt. After each shot the crossbow waits 1 second before it can be loaded again, and all your set crossbows share that wait.</p></div>
       <div class="panel step"><b>Thorns</b><p>Thorns does not hurt a player who hits another player with a set weapon. Servers can turn this off.</p></div>
@@ -1974,23 +2004,42 @@ const GUIDE = [
   ['power', 'Power and Resist', () => `
     <p class="note" style="margin-top:0">Key skills don't go by Attack Damage and Armor. They have stats of their own, which the gear of boss sets gives.</p>
     <div class="steps">
-      <div class="panel step"><b>Physical and Magic Power</b><p>Every skill is physical or magic and deals a percentage of that Power. A full set with its weapon gives 16 to 20 of the one kind its boss stands for, and a weapon half of its own Power of the other kind. A staff always gives its full Power as Magic Power. Plain gear gives none.</p></div>
+      <div class="panel step"><b>Physical and Magic Power</b><p>Every skill is physical or magic and deals a percentage of that Power. A weapon of a set gives 8 to 10 of both kinds. Its four armor pieces give as much again, but only of the kind its boss stands for: 16 to 20 with the weapon. Plain armor gives none.</p></div>
       <div class="panel step"><b>Physical Resist</b><p>2 for each point of Armor, and what the armor pieces of a set add.</p></div>
       <div class="panel step"><b>Magic Resist</b><p>2.5 for each level of Protection on your armor, and what the armor pieces of a set add.</p></div>
       <div class="panel step"><b>What gets through</b><p>Skill damage x 100 / (100 + Resist). With 60 Resist you take 63% of it, with 100 half. Armor and Protection take nothing more off, and no amount makes you immune.</p></div>
       <div class="panel step"><b>Bosses</b><p>A boss resists both kinds with twice its Armor.</p></div>
-      <div class="panel step"><b>More of it</b><p>Skill Power stones give both kinds of Power, up to +10 with 25 of level 5. Refine adds 0.1 Power a level to a weapon and 0.1 Magic Resist to an armor piece. <a href="#/guide/potentials">Potentials</a> change the skill damage itself, in percent. <code>/af stats</code> shows what you have.</p></div>
+      <div class="panel step"><b>Then the element</b><p>The <a href="#/guide/elements">element</a> of a skill is counted last: 25% more or less on some bosses, and less on players who resist it.</p></div>
+      <div class="panel step"><b>More of it</b><p>Skill Power stones give both kinds of Power, up to +10 with 25 of level 5. Refine adds 0.1 of both Powers a level to a weapon and 0.1 Magic Resist to an armor piece. <a href="#/guide/potentials">Potentials</a> change the skill damage itself, in percent. <code>/af stats</code> shows what you have.</p></div>
     </div>`],
-  ['potentials', 'Potentials', () => `
-    <p class="note" style="margin-top:0">Every weapon and armor piece you craft gets two potentials. Each one is rolled by itself: one of these four at random, with a random value. Both can be the same, and then they add up.</p>
-    <div class="panel tablewrap"><table class="t"><thead><tr><th>Potential</th><th>Lowest</th><th>Highest</th><th>Most with five items</th></tr></thead><tbody>
-      ${POTENTIALS.map(([n, sign, min, max]) => `<tr><td>${n}</td><td class="num">${sign}${min}%</td><td class="num">${sign}${max}%</td><td class="num">${sign}${max * 10}%</td></tr>`).join('')}
+  ['elements', 'Elements', () => `
+    <p class="note" style="margin-top:0">Every boss has one of six elements and passes it on to the gear made from its materials. Each element beats the next one: ${Object.values(ELEMENTS).map(e => elTag(e)).join(' ➜ ')} ➜ ${elTag(ELEMENTS.FIRE)}</p>
+    <div class="panel tablewrap"><table class="t"><thead><tr><th>Element</th><th>Bosses that have it</th><th>They take ${ELEMENT_RULES.boss}% more from</th><th>Its weapons beat</th></tr></thead><tbody>
+      ${Object.values(ELEMENTS).map(e => `<tr><td>${elTag(e)}</td><td>${bossesOf(e.id)}</td><td>${elTag(ELEMENTS[e.beatenBy])}</td><td>${bossesOf(e.beats)}</td></tr>`).join('')}
     </tbody></table></div>
     <div class="steps" style="margin-top:14px">
-      <div class="panel step"><b>What they do</b><p>Skill Damage makes your <a href="#/guide/keyskills">key skills</a> of that kind hit harder, and a staff's bolts too. Skill Damage Taken lowers what the skills of others do to you, after your <a href="#/guide/power">Resist</a>. The percentages of your items add up. Normal hits, arrows and healing stay as they are.</p></div>
-      <div class="panel step"><b>When they count</b><p>On armor while you wear it, on a weapon while you hold it in your main hand, and not while the piece is broken.</p></div>
+      <div class="panel step"><b>Your weapon against bosses</b><p>A set weapon deals the element of its boss with every hit, arrow, bolt and skill. A boss whose element it beats takes ${ELEMENT_RULES.boss}% more, a boss of the same element ${ELEMENT_RULES.boss}% less, every other boss the normal damage.</p></div>
+      <div class="panel step"><b>Your armor against bosses</b><p>A boss's hits have its element. Each armor piece of a set of that element takes a part off: ${Object.values(ROLES).map(r => `${r.el}% ${r.n}`).join(', ')}. All four pieces make ${Object.values(ROLES).map(r => r.el * 4 + '%').join(', ').replace(/, ([^,]*)$/, ' and $1')}.</p></div>
+      <div class="panel step"><b>Against players</b><p>No element is strong or weak against a player. What counts is their Resist to the element of your weapon: with 20% Fire Resist they take 20% less of your Fire hits and skills.</p></div>
+      <div class="panel step"><b>Skills of the mages</b><p>The skills of the Ice Mage are Ice and those of the Fire Mage are Fire, and they have the element of your staff as well. Whichever of the two does more to the target counts. All other skills have only the element of the weapon.</p></div>
+      <div class="panel step"><b>More of it</b><p>Two of the four <a href="#/guide/potentials">potentials</a> of every weapon and armor piece are for elements: more damage of one, or Resist to one. Yours add up, whatever sets they are on.</p></div>
+      <div class="panel step"><b>The limit</b><p>Your Resist to one element counts up to ${ELEMENT_RULES.most}%, armor and potentials together.</p></div>
+      <div class="panel step"><b>In what order</b><p>The element is counted at the very end, after Armor, Protection and Resist, so its percentage is what you really deal or take more or less.</p></div>
+      <div class="panel step"><b>Where you see it</b><p>In the tooltip of the gear, beside the name on a boss's health bar, in <code>/af bosses</code>, and with your own numbers in <code>/af stats</code>.</p></div>
+      <div class="panel step"><b>What has none</b><p>Tools, elytra, the game's own weapons, and mobs. An element leaves nothing behind on the target: no burning, no freezing.</p></div>
+    </div>`],
+  ['potentials', 'Potentials', () => `
+    <p class="note" style="margin-top:0">Every weapon and armor piece you craft gets four potentials: two lines for skills and two for elements. Each line is rolled by itself, in kind and in value. So both lines for elements can be damage, both Resist, or one of each, and two equal lines add up.</p>
+    <div class="panel tablewrap"><table class="t"><thead><tr><th>Lines for</th><th>Potential</th><th>Lowest</th><th>Highest</th><th>Most with five items</th></tr></thead><tbody>
+      ${[...POTENTIALS.map(p => ['Skills', ...p]), ...[' Damage', ' Resist'].map(x => ['Elements', Object.values(ELEMENTS).map(e => e.n).join(', ').replace(/, ([^,]*)$/, ' or $1') + x, '+', ...ELEMENT_POTENTIALS])].map(([g, n, sign, min, max]) => `<tr><td>${g}</td><td>${n}</td><td class="num">${sign}${min}%</td><td class="num">${sign}${max}%</td><td class="num">${sign}${max * 10}%</td></tr>`).join('')}
+    </tbody></table></div>
+    <div class="steps" style="margin-top:14px">
+      <div class="panel step"><b>Lines for skills</b><p>Skill Damage makes your <a href="#/guide/keyskills">key skills</a> of that kind hit harder, and a staff's bolts too. Skill Damage Taken lowers what the skills of others do to you, after your <a href="#/guide/power">Resist</a>. Normal hits, arrows and healing stay as they are.</p></div>
+      <div class="panel step"><b>Lines for elements</b><p>Fire Damage raises everything you deal with <a href="#/guide/elements">Fire</a>: hits, arrows and skills. Fire Resist takes its part off everything Fire does to you, from bosses and players. The same goes for the other five.</p></div>
+      <div class="panel step"><b>When they count</b><p>On armor while you wear it, on a weapon while you hold it in your main hand, and not while the piece is broken. The percentages of your items add up.</p></div>
       <div class="panel step"><b>Where you see them</b><p>In the tooltip, above the sockets, with the lowest and highest value they could have.</p></div>
-      <div class="panel step"><b>Roll them anew</b><p>Reset Potentials in the Combine Forge takes 1 <a href="#/stones">Potential Reset Shard</a> and gives the piece two new ones, new in kind and in value. The old ones are lost. By command: <code>/af potential mainhand</code>, or <code>/af potential crownfire_sword</code>, which also finds the sword in your /pv vaults. <code>/af potential</code> alone lists what you have.</p></div>
+      <div class="panel step"><b>Roll them anew</b><p>Reset Potentials in the Combine Forge takes 1 <a href="#/stones">Potential Reset Shard</a> and gives the piece four new ones, new in kind and in value. The old ones are lost. By command: <code>/af potential mainhand</code>, or <code>/af potential crownfire_sword</code>, which also finds the sword in your /pv vaults. <code>/af potential</code> alone lists what you have.</p></div>
+      <div class="panel step"><b>Transfer them</b><p>Transfer Potentials in the Combine Forge moves all four from one item to another of the same kind: helmet to helmet, sword to sword, of any set. The item that gives them is used up. <a href="#/guide/forge">More on it</a></p></div>
       <div class="panel step"><b>Where shards come from</b><p>Every boss drops them, but rarely: ${SHARD_CHANCE}% for each player who gets loot, in every class.</p></div>
       <div class="panel step"><b>What has none</b><p>Tools, elytra and what the guild lends you. Refine doesn't change potentials, and Swap Gear keeps them.</p></div>
     </div>`],
@@ -1999,7 +2048,7 @@ const GUIDE = [
     <div class="steps">
       <div class="panel step"><b>Take your skills</b><p>Open the skills menu with <code>/af skills</code> and click a skill to take it; it's free. You can have two normal skills and one ultimate with you at a time. Click it again, or drop the item, to put it back.</p></div>
       <div class="panel step"><b>Cast them</b><p>Hold the weapon of the class and press the key of the slot the skill is in. The icon turns grey while the skill cools down. With anything else in hand, the item is a normal item. If you use the mouse wheel, don't put it right beside your weapon.</p></div>
-      <div class="panel step"><b>Any weapon will do</b><p>The weapons of the boss sets cast skills, and so do the game's own: any sword, axe, spear, bow, crossbow or mace. A plain stick is a staff; it throws bolts while you have a mage skill with you. The better the weapon, the more Power it gives you: 3 for wood, 4 for stone and copper, 5 for iron, gold and a stick, 6 for diamond, bows and crossbows, 7 for netherite and a mace, of both kinds. A set weapon gives 8 to 10 of its main kind, and set armor as much again.</p></div>
+      <div class="panel step"><b>Any weapon will do</b><p>The weapons of the boss sets cast skills, and so do the game's own: any sword, axe, spear, bow, crossbow or mace. A plain stick is a staff; it throws bolts while you have a mage skill with you. The better the weapon, the more Power it gives you: 3 for wood, 4 for stone and copper, 5 for iron, gold and a stick, 6 for diamond, bows and crossbows, 7 for netherite and a mace, of both kinds. A set weapon gives 8 to 10 of both kinds, and set armor as much again of one.</p></div>
       <div class="panel step"><b>Your normal hits</b><p>A skill key costs your next hit nothing: it does its full damage. Only while a skill's own move lasts can't you hit as well.</p></div>
       <div class="panel step"><b>Whom they hit</b><p>Every living thing: monsters, bosses, animals, villagers, golems. Players are hit only where PvP is on, and never those of your team if its friendly fire is off. A pet counts as its owner and a mount as its rider: your own pets are always safe, and somebody else's is hit only where you could fight them, while they are online. Skills that seek their target go for what is hostile first.</p></div>
       <div class="panel step"><b>Mobs and bosses</b><p>They take ${SKILL_MOBS} times the damage a skill's text names. A skill or two is enough for most mobs. Players take what the text says. Everyone's Resist comes off.</p></div>
@@ -2011,7 +2060,7 @@ const GUIDE = [
     <p class="note" style="margin-top:0">Many skills go off at once. The others gather first, or go off bit by bit, and until they are done somebody can stop you. The text of a skill says which kind it is.</p>
     <div class="steps">
       <div class="panel step"><b>Focused</b><p>A few hearts of damage break the skill off, and so does a throw. Bosses throw you too, so keep your distance from them. Most of these skills hit from far away.</p></div>
-      <div class="panel step"><b>Braced</b><p>You take less damage meanwhile, and nothing throws you, not even a boss. That ends when the skill has gone off. Most of these skills are made for close range.</p></div>
+      <div class="panel step"><b>Braced</b><p>You take less damage meanwhile, and nothing throws you, not even a boss. That ends when the skill has gone off. Rolling Cleave doesn't charge, but you are braced for the whole roll. Most of these skills are made for close range.</p></div>
       <div class="panel step"><b>Stuns and roots</b><p>They break off every skill that still charges, focused or braced.</p></div>
       <div class="panel step"><b>Dodging</b><p>A dodge ends the charge and gets you out of danger. While it lasts nothing hurts you, so it also gets you past the skills of other players. During a skill that throws or drives you forward you can't dodge.</p></div>
       <div class="panel step"><b>Half the cooldown back</b><p>When a skill is broken off before it went off, by others or by your own dodge, you wait only half as long for it.</p></div>
@@ -2052,7 +2101,8 @@ const GUIDE = [
       <div class="panel step"><b>Upgrade Stones</b><p>20 Enchantment Stones of one level, of any stats, make 1 stone of the next level with a random stat. 20 Socket Stones of one tier make 1 of the next tier. The Split button turns 1 Socket Stone of Tier II or higher into 3 of the tier below. Shift-click makes as many as you can pay for.</p></div>
       <div class="panel step"><b>Material Exchange</b><p>Any 3 boss materials, mixed as you like, become 1 boss material of your choice. Shift-click makes as many as you can pay for.</p></div>
       <div class="panel step"><b>Swap Gear</b><p>Turn a gear item into an equivalent one of the same slot: a helmet for another helmet, a sword for another sword, a bow for another bow or a crossbow. Put the item in, then click the one you want. With <i>Whole set</i> on, clicking a set swaps the piece in the menu and every other piece of that set you carry or wear. The old item is used up and each swapped item also costs 1 World Boss Heartstone and one Socket Stone for every socket it has, of that socket's tier (an item with 3 sockets takes a Tier 1, a Tier 2 and a Tier 3 Socket Stone). The new item keeps the old one's Refine level, socket count, potentials and enchantments, and every socketed stone comes back as a loose stone. Elytra, tools and broken items can't be swapped.</p></div>
-      <div class="panel step"><b>Reset Potentials</b><p>Put in a weapon or armor piece and spend 1 Potential Reset Shard: both of its <a href="#/guide/potentials">potentials</a> are rolled anew. The old ones are lost. The shard is taken from your inventory, loot record or vaults.</p></div>
+      <div class="panel step"><b>Reset Potentials</b><p>Put in a weapon or armor piece and spend 1 Potential Reset Shard: all four of its <a href="#/guide/potentials">potentials</a> are rolled anew. The old ones are lost. The shard is taken from your inventory, loot record or vaults.</p></div>
+      <div class="panel step"><b>Transfer Potentials</b><p>Put the item you want to keep on the left and one of the same kind on the right: a helmet for a helmet, a sword for a sword, a bow for a bow. The set doesn't matter. The left one gets all four potentials of the right one in place of its own; the screen shows both before you click. The right item is used up, with its Refine, sockets and enchantments. Only its socketed stones come back to you. It costs nothing else. Broken and lent items can't be used.</p></div>
       <div class="panel step"><b>Repair</b><p>Fix broken gear with Diamonds: 1 for each Refine level (+8 costs 8), at least 1. Broken gear gives no stats until repaired.</p></div>
       <div class="panel step"><b>Refine</b><p>Spend 1 crafting material to raise Refine by one, up to +12. The steps to +6 and +12 also take a World Boss Heartstone. A failed attempt from +4 can break the gear. <a href="#/guide/refine">Odds and safe refine</a></p></div>
     </div>`],
@@ -2064,7 +2114,7 @@ const GUIDE = [
       <div class="panel step"><b>Breaking</b><p>When an attempt fails from +4 on, the gear can break. Broken gear keeps its Refine, sockets and stones but gives no stats until you repair it with Diamonds. Tools never break. Dying breaks nothing and takes no stones.</p></div>
       <div class="panel step"><b>Safe refine</b><p>Pay 1 more of the material and a failed attempt can't break the gear.</p></div>
       <div class="panel step"><b>Forgemaster's Seal</b><p>A special item that makes one attempt succeed for certain. It comes from your server: events, shops or other plugins.</p></div>
-      <div class="panel step"><b>Bonus stats</b><p>Each level: weapons +0.1 Attack or Arrow Damage and +0.1 Power, armor pieces +0.05 Armor and +0.1 Magic Resist.</p></div>
+      <div class="panel step"><b>Bonus stats</b><p>Each level: weapons +0.1 Attack or Arrow Damage and +0.1 of both Powers, armor pieces +0.05 Armor and +0.1 Magic Resist.</p></div>
       <div class="panel step"><b>Stronger set bonus</b><p>All four armor pieces at Refine 6 or 12 give the second or third number of their set bonus.</p></div>
     </div>`],
   ['stones', 'Enchantment Stones', () => `
@@ -2095,18 +2145,19 @@ const ADMIN_GUIDE = [
       <div class="panel step"><b>server.properties</b><p>Upload the pack zip somewhere with a direct download link, then set <code>resource-pack</code> to that link and <code>resource-pack-sha1</code> to the zip's SHA-1. Set <code>require-resource-pack=true</code> to make it required.</p></div>
       <div class="panel step"><b>A pack plugin</b><p>Plugins such as ForcePack send it for you, also through a Velocity proxy.</p></div>
       <div class="panel step"><b>Players install it</b><p>Players can put the zip in their own <code>resourcepacks</code> folder.</p></div>
+      <div class="panel step"><b>Several packs</b><p>If the server sends other packs too, send the Apexforge pack last, so that it lies on top. In ForcePack that is the last entry of both <code>urls</code> and <code>hashes</code>. If armor of the sets looks flat without a shader pack, another pack with its own armor shader lies above it. The ServerGear pack works together with it in this order.</p></div>
     </div>
     <h3>Lite and full look</h3>
     <p class="note">The pack holds two looks of the 36 sets, and every player picks one. Bosses, materials and skills look the same in both.</p>
     <div class="steps">
-      <div class="panel step"><b>Lite</b><p>Flat items and plain painted armor and wings in the colours of each set, without particles or animations, for weaker PCs. The armor sits close to the skin and the wings are thin. Everyone sees the sets like this until they choose, and is told once after joining that there is a 3D look.</p></div>
+      <div class="panel step"><b>Lite</b><p>Flat items, painted armor with open arms, thin wings and helmets with the horns, crowns and antlers of each set, without particles or animations, for weaker PCs. The armor sits close to the skin. Everyone sees the sets like this until they choose, and is told once after joining that there is a 3D look.</p></div>
       <div class="panel step"><b>Full</b><p>The 3D models with their particles and animations. Players switch with <code>/af pack full</code> and <code>/af pack lite</code>, at once and without loading the pack again. The server remembers the choice.</p></div>
       <div class="panel step"><b>What players start with</b><p><code>default-look: lite</code> or <code>full</code> in <code>resourcepack.yml</code>. It counts for everyone who has not chosen. Restart after a change.</p></div>
       <div class="panel step"><b>Creative mode</b><p>In creative mode players see the 3D models in their own inventory and on themselves, whichever look they chose.</p></div>
     </div>
     <h3>Players with a shader pack</h3>
     <div class="steps">
-      <div class="panel step"><b>Armor and wings</b><p>With a shader pack such as those for Iris, worn armor and wings of the full look show painted flat instead of in 3D. Helmets, weapons, tools and bosses stay in 3D. Nothing has to be set up: the 3D armor is back as soon as the shader pack is off. Armor and wings of the Lite look are as thick as vanilla ones with a shader pack.</p></div>
+      <div class="panel step"><b>Armor and wings</b><p>With a shader pack such as those for Iris, a player sees worn armor and wings of the full look in 3D if they also have the mods <b>Entity Model Features</b> and <b>Entity Texture Features</b>. Without the two mods armor and wings show painted flat. Helmets, weapons, tools and bosses are in 3D either way. The server needs nothing for it, and without a shader pack the mods are not needed. Armor and wings of the Lite look are as thick as vanilla ones with a shader pack.</p></div>
     </div>
     <h3>Players without the pack</h3>
     <div class="steps">
@@ -2128,8 +2179,8 @@ const ADMIN_GUIDE = [
       ['bosses.yml', 'Each boss\'s base health, armor, armor toughness, damage, experience and damage per attack (<code>skill-damage: {cleave: 1.5, execute: 0.8}</code>, 1.0 = as designed, 0 = harmless; an attack left out counts 1.0) and phase 3 perks (<code>phase3: [damage, armor, speed]</code>; pick from damage, sunder, armor, heal50 and speed). What each class adds under <code>classes</code>: armor, <code>armor-toughness</code>, health and <code>damage</code>. Every attack is a fixed percent of the boss\'s <code>damage</code> (20 by default). Also how far a boss may stray from its spawn point before it walks home (<code>spawn-point-leash</code>, 64 by default), and the square of dry solid ground a boss needs where it appears (<code>spawn-patch-size</code>, 10 by default, 0 = no check), whether a boss left alone heals (<code>natural-regen</code>, off by default), and whether a boss\'s hits wear down players\' armor and shields (<code>boss-damages-gear</code>, off by default: nobody\'s gear breaks in a boss fight). <i>reload</i>'],
       ['drops.yml', 'Who gets loot (the minimum damage share, 5% by default) and the drop chances for each class: Enchantment Stones, boss materials, Heartstones and Socket Stones. <code>guaranteed-drop: false</code> gives nothing to a player whose rolls all miss (default <code>true</code>: they get one random boss material of that boss, never a stone or Heartstone). <code>potential-reset-shard</code> is the chance of a Potential Reset Shard in percent for each class (1 everywhere). Loot waits <code>loot-lifetime-minutes</code> (30) where the boss fell, then goes to the owner\'s loot record; an offline player\'s loot goes there right away. <i>reload</i>'],
       ['refine.yml', 'What each Refine attempt costs: <code>recipe-material</code> (how many of the item\'s own material, 1 by default, 0 for none) and <code>extra</code>, more items for reaching a given level, such as <code>6: {heartstone: 1}</code> and <code>12: {heartstone: 1}</code> (the defaults). Takes loot names and vanilla item names. <i>reload</i>'],
-      ['forge.yml', 'Combine Forge odds and prices: <code>socket-unlock-chance</code> (30), <code>stone-upgrade-cost</code> and <code>socket-stone-upgrade-cost</code> (20), <code>socket-stone-split-count</code> (3: how many Socket Stones of the tier below one split Socket Stone makes), <code>material-exchange-cost</code> (3), <code>refine.success</code> and <code>refine.break</code> per level, <code>refine.safe-extra-materials</code> (1) and <code>repair-diamonds-per-level</code> (1) and <code>swap.cost</code> (what each swapped item takes besides the item: a list of loot or item names with amounts, default <code>heartstone: 1</code>; <code>{}</code> makes swapping free) and <code>swap.socket-stones</code> (true: each swapped item also takes one Socket Stone per socket, of that socket\'s tier; false: no Socket Stones). <code>potentials</code> has the lowest and highest percentage and the step of each of the four potentials (at most 10 for damage taken); items keep what they rolled when you change it. <i>reload</i>'],
-      ['tuning.yml', 'Balance multipliers, 1.0 = as shipped: <code>attack-damage</code>, and <code>skill-damage</code> and <code>cooldown</code> of the key skills cast with a weapon, under <code>all</code> for every item or under <code>items</code> by set and piece, such as <code>crownfire_helmet</code>. A player\'s gear is always updated when they join. Item texts keep showing the shipped numbers. <i>reload</i>, which also updates the gear online players carry.'],
+      ['forge.yml', 'Combine Forge odds and prices: <code>socket-unlock-chance</code> (30), <code>stone-upgrade-cost</code> and <code>socket-stone-upgrade-cost</code> (20), <code>socket-stone-split-count</code> (3: how many Socket Stones of the tier below one split Socket Stone makes), <code>material-exchange-cost</code> (3), <code>refine.success</code> and <code>refine.break</code> per level, <code>refine.safe-extra-materials</code> (1) and <code>repair-diamonds-per-level</code> (1) and <code>swap.cost</code> (what each swapped item takes besides the item: a list of loot or item names with amounts, default <code>heartstone: 1</code>; <code>{}</code> makes swapping free) and <code>swap.socket-stones</code> (true: each swapped item also takes one Socket Stone per socket, of that socket\'s tier; false: no Socket Stones). <code>potentials</code> has the lowest and highest percentage and the step of each of the four potentials for skills (at most 5 for damage taken), <code>element-potentials</code> those of element <code>damage</code> and <code>resist</code> (at most 5 for resist); items keep what they rolled when you change it. <i>reload</i>'],
+      ['tuning.yml', 'Balance multipliers, 1.0 = as shipped: <code>attack-damage</code>, and <code>skill-damage</code> and <code>cooldown</code> of the key skills cast with a weapon, under <code>all</code> for every item or under <code>items</code> by set and piece, such as <code>crownfire_helmet</code>. <code>elements</code> has how many percent more a boss takes from the element that beats its own (<code>boss-weak</code>, 25) and how many less from its own (<code>boss-same</code>, 25). A player\'s gear is always updated when they join. Item texts keep showing the shipped numbers. <i>reload</i>, which also updates the gear online players carry.'],
       ['summon_recipes.yml', 'The class catalysts and each boss\'s cauldron recipe. Also editable in game with <code>/af admin recipe</code>. <i>reload</i>'],
       ['helpdesk.yml', 'The Guild Help Desk: her name and skin, the free trials, the rental prices and times, and the Practice Dummy\'s price. <i>reload</i>'],
       ['practice_dummies.yml', 'Every Practice Dummy standing in the world, with its owner, set and stones. Saved by the plugin.'],
@@ -2200,7 +2251,7 @@ const ADMIN_GUIDE = [
     <p class="note">Gear has two names. <code>key</code> is the one players type, set and piece (<code>crownfire_helmet</code>); <code>id</code> is the one stored on the item, which for armor is an older name (<code>crownspark</code>). Every command takes both.</p>
     <p class="note">The loot record has no size limit and is safe on death, so it is an advantage over other players. That is why only admins can turn it on.</p>
     <h3>The replies</h3>
-    <p class="note">Each command answers its player with one extra line: <code>AF </code> followed by JSON. Every line has <code>v</code> (version, now 1), <code>cmd</code> and <code>ok</code>. A refusal has <code>error</code> (a fixed code) and <code>message</code> (for people). New fields may be added later, so ignore the ones you don't know.</p>
+    <p class="note">Each command answers its player with one extra line: <code>AF </code> followed by JSON. Every line has <code>v</code> (version, now 1), <code>cmd</code> and <code>ok</code>. A refusal has <code>error</code> (a fixed code) and <code>message</code> (for people). New fields may be added later, so ignore the ones you don't know. The reply to <code>/af gear</code> can be longer than 4096 characters with ten or more pieces; some chat libraries (mineflayer's among them) cut a line there, so read the raw packet or keep less gear on the bot.</p>
     <pre class="panel" style="overflow:auto;padding:14px">AF {"v":1,"cmd":"craft","ok":true,"id":"crownspark","key":"crownfire_helmet","slot":"12"}
 AF {"v":1,"cmd":"craft","ok":false,"error":"missing","message":"...","id":"crownspark","missing":{"halo_crystal":1}}
 AF {"v":1,"cmd":"boss_loot","ok":true,"boss":"kragmar","class":"D","share":61.2,"to":"record","items":{"heartstone":1}}</pre>
@@ -2208,13 +2259,13 @@ AF {"v":1,"cmd":"boss_loot","ok":true,"boss":"kragmar","class":"D","share":61.2,
       ['recipe', 'With a piece named: <code>id</code>, <code>key</code>, <code>base</code>, <code>base_have</code>, <code>ingredients</code> (<code>key</code>, <code>need</code>, <code>bag</code>, <code>record</code>, <code>vanilla</code>), <code>ready</code>. Without: <code>ready</code> and <code>loot_ready</code> id lists.'],
       ['craft', '<code>id</code>, <code>key</code>, the <code>slot</code> the new gear is in and its <code>potentials</code> (a list of <code>stat</code> and <code>value</code>).'],
       ['gear', '<code>gear</code>: <code>slot</code>, <code>id</code>, <code>key</code>, <code>name</code>, <code>refine</code>, <code>sockets</code>, <code>stones</code>, <code>potentials</code>, <code>broken</code>, <code>loan</code>.'],
-      ['forge', '<code>action</code>, <code>used</code> (an item name; for refine and stone_exchange an object of item name to amount), <code>success</code> (unlock and refine can fail), <code>got</code> (a stone made), <code>gear</code> (as above); for potential also <code>before</code> and <code>potentials</code>, and for gear in a vault <code>slot</code> is <code>vault</code> with the number in <code>vault</code>. A refine or stone exchange refused for a shortage can carry <code>missing</code> (item name to amount short).'],
+      ['forge', '<code>action</code>, <code>used</code> (an item name; for refine and stone_exchange an object of item name to amount), <code>success</code> (unlock and refine can fail), <code>got</code> (a stone made), <code>gear</code> (as above); for potential and transfer also <code>before</code> and <code>potentials</code>, and for gear in a vault <code>slot</code> is <code>vault</code> with the number in <code>vault</code>. A refine or stone exchange refused for a shortage can carry <code>missing</code> (item name to amount short). A transfer without <code>confirm</code> has <code>done</code> false and changes nothing; with it <code>done</code> is true, <code>used</code> is the item that is gone and <code>returned</code> the stones that came back.'],
       ['potential', '<code>/af potential</code> alone: <code>shards</code> (<code>bag</code>, <code>record</code>, <code>vault</code>) and <code>gear</code> (as above). A new roll answers with <code>forge</code>.'],
       ['loot', '<code>mode</code> (record or drop) and <code>items</code>; for withdraw and deposit, what moved.'],
       ['boss_loot', 'Sent when a boss you fought dies: your <code>share</code> in percent, <code>to</code> (record, ground, or none if below the minimum) and <code>items</code>.']
     ])}
     <p class="note">Other plugins can hand out seals with <code>ApexforgeApi.createRefineSeal(amount)</code> and check for them with <code>isRefineSeal</code>, or run <code>af admin give item &lt;player&gt; forgemaster_seal</code> from the console. For Potential Reset Shards it is <code>createPotentialResetShard(amount)</code>, <code>isPotentialResetShard</code> and <code>potential_reset_shard</code>. A refine reply also carries <code>broke</code>, <code>safe</code> and <code>sealed</code>; with <code>to +N</code> it is one reply with <code>attempts</code>, <code>target</code> and the total <code>used</code>, and <code>success</code> means the target was reached. An unlock reply carries <code>attempts</code>. Players with replies on get no chat buttons.</p>
-    <p class="note">Error codes: usage, unknown_id, unknown_item, unknown_stat, not_found, missing, bad_base, broken, not_broken, full, wrong_item, wrong_material, max, empty, loan, stacked, ambiguous, no_potentials, no_recipe, no_space, not_allowed, dead.</p>`],
+    <p class="note">Error codes: usage, unknown_id, unknown_item, unknown_stat, not_found, missing, bad_base, broken, not_broken, full, wrong_item, wrong_material, max, empty, loan, stacked, ambiguous, same, cannot_transfer, no_potentials, no_recipe, no_space, not_allowed, dead.</p>`],
   ['helpdesk', 'The Guild Help Desk', () => `
     <p class="note" style="margin-top:0">A receptionist who lends new players boss gear for free and rents it out to everyone. A good place is your spawn.</p>
     <div class="steps">
@@ -2335,7 +2386,7 @@ AF {"v":1,"cmd":"boss_loot","ok":true,"boss":"kragmar","class":"D","share":61.2,
 const GUIDE_GROUPS = [
   ['First steps', ['start', 'commands', 'helpdesk']],
   ['Bosses', ['summoning', 'classes', 'wandering', 'fighting', 'rank']],
-  ['Gear', ['crafting', 'sets', 'elytra', 'potentials']],
+  ['Gear', ['crafting', 'sets', 'elements', 'elytra', 'potentials']],
   ['Skills and stats', ['keyskills', 'power', 'stones']],
   ['Combine Forge', ['forge', 'refine']]
 ];
@@ -2348,7 +2399,7 @@ const ADMIN_GROUPS = [
 const GUIDE_ABOUT = {
   start: 'What Apexforge adds, and every command.', commands: 'Craft, refine and trade by typing.', helpdesk: 'Try boss gear for free, or rent it.',
   summoning: 'Cauldron recipes and catalysts.', classes: 'How strong D to S are, and what they drop.', wandering: 'Bosses that live at fixed spots.', fighting: 'Phases, and who gets what loot.',
-  rank: 'Your record, points and rank.', crafting: 'From boss materials to gear.', sets: 'Roles, set bonuses and weapons.', elytra: 'Wings on your chestplate.', potentials: 'Two random lines on every piece.',
+  rank: 'Your record, points and rank.', crafting: 'From boss materials to gear.', sets: 'Roles, set bonuses and weapons.', elytra: 'Wings on your chestplate.', potentials: 'Four random lines on every piece.', elements: 'What beats what, on bosses and gear.',
   keyskills: 'Take, cast and charge skills.', power: 'How skill damage is worked out.', stones: 'Stats you socket.', forge: 'Sockets, stones, trades and repairs.', refine: 'Odds, breaking and safe refine.'
 };
 /** Other words players look for: the search finds the section by them. */
@@ -2356,9 +2407,9 @@ const GUIDE_WORDS = {
   start: 'help begin new beginner tutorial command list', commands: 'chat text type bot', helpdesk: 'mirelle rent hire borrow try trial free dummy practice receptionist',
   summoning: 'summon spawn call cauldron recipe craft item catalyst', classes: 'drop chance chances odds rate loot difficulty strength level tier damage health', wandering: 'spawn point location where natural find',
   fighting: 'loot drop drops reward phase enrage dodge stagger poise share damage', rank: 'points record leaderboard novice kills', crafting: 'craft recipe make material cost table',
-  sets: 'armor bonus role offensive balanced defensive hybrid pieces', elytra: 'wings fly glide rocket', potentials: 'reroll reset shard random lines roll',
+  sets: 'armor bonus role offensive balanced defensive hybrid pieces', elytra: 'wings fly glide rocket', potentials: 'reroll reset transfer move shard random lines roll', elements: 'fire ice frost nature earth wind storm lightning void element elemental weakness weak strong resist',
   keyskills: 'skill spell ability cast cooldown charge hotbar key class ultimate stun root heal', power: 'damage resist physical magic calculate formula stats armor protection',
-  stones: 'socket gem enchantment stat', forge: 'combine socket unlock swap repair upgrade exchange trade split remove stone', refine: 'upgrade enhance chance odds rate break breaking fail safe seal cost price plus'
+  stones: 'socket gem enchantment stat', forge: 'combine transfer potentials socket unlock swap repair upgrade exchange trade split remove stone', refine: 'upgrade enhance chance odds rate break breaking fail safe seal cost price plus'
 };
 function grouped(list, groups) {
   const rest = list.map(x => x[0]).filter(id => !groups.some(g => g[1].includes(id)));
@@ -2407,10 +2458,10 @@ function buildIndex() {
     ...NAV.map(([id, n, d, img]) => ({ t: n, k: 'Pages', d, img, pic: id === 'bosses', h: '#/' + id, kw: { sets: 'armor armour', gear: 'armory', elytra: 'wings', skills: 'classes class spells abilities', stones: 'gems enchantment', materials: 'drops', guide: 'help wiki' }[id] || '' })),
     ...[['Swords', 'sword'], ['Axes', 'axe'], ['Spears', 'spear'], ['Maces', 'mace'], ['Staffs', 'staff'], ['Bows & crossbows', 'ranged', 'bow'], ['Tools', 'tool', 'pickaxe']].map(([n, type, word]) => ({ t: n, k: 'Pages', d: 'All of them, with filters', img: `images/gear/crownfire_${word || type}.webp`, h: '#/gear?type=' + type, kw: `weapon ${type === 'ranged' ? 'bow crossbow' : type === 'tool' ? 'pickaxe shovel hoe' : type}` })),
     { t: 'All commands', k: 'Pages', d: 'What each /af command does', h: '#/guide/start/commands', kw: 'command list' },
-    ...BOSSES.map(b => ({ t: b.name, k: 'Bosses', d: b.epithet, img: bossImg(b.id), pic: 1, h: '#/boss/' + b.id, kw: 'boss ' + b.epithet })),
+    ...BOSSES.map(b => ({ t: b.name, k: 'Bosses', d: b.epithet, img: bossImg(b.id), pic: 1, h: '#/boss/' + b.id, kw: `boss ${b.epithet} ${ELEMENT_OF(b.id).n}` })),
     ...BOSSES.map(b => ({ t: b.summon.name, k: 'Bosses', d: 'Summons ' + b.name, img: itemImg(b.summon.id), h: `#/boss/${b.id}/summon`, kw: 'summon item recipe cauldron ' + b.name })),
     ...BOSSES.flatMap(b => b.attacks.map(a => ({ t: a.n, k: 'Bosses', d: 'Move of ' + b.name, img: bossImg(b.id), pic: 1, h: `#/boss/${b.id}/moves`, kw: 'attack move', x: a.d, low: 1 }))),
-    ...DATA.sets.map(s => ({ t: s.name + ' set', k: 'Gear sets', d: `${s.arch}, ${s.power} Power, from ${BOSS[s.boss].name}`, img: GEAR[s.pieces[1]].img, h: '#/set/' + s.id, kw: `armor ${s.arch} ${s.power} ${s.bonus.name} ${BOSS[s.boss].name}`, x: s.bonus.text })),
+    ...DATA.sets.map(s => ({ t: s.name + ' set', k: 'Gear sets', d: `${s.arch}, ${s.power} Power, ${ELEMENT_OF(s.boss).n}, from ${BOSS[s.boss].name}`, img: GEAR[s.pieces[1]].img, h: '#/set/' + s.id, kw: `armor ${s.arch} ${s.power} ${s.bonus.name} ${BOSS[s.boss].name}`, x: s.bonus.text })),
     ...KEY_SKILLS.map(s => ({ t: s.name, k: 'Skills', d: `${SKILL_CLASSES[s.cls][0]}, ${s.type}${s.ult ? ' ultimate' : ''}`, img: `images/skills/${s.id}.png`, h: `#/skills/${s.cls}/${s.id}`, kw: `skill spell ability ${SKILL_CLASSES[s.cls].join(' ')} ${s.type} ${s.ult ? 'ultimate' : ''}`, x: s.t })),
     ...Object.entries(SKILL_CLASSES).map(([id, [n, w]]) => ({ t: n, k: 'Skills', d: `Class, skills with the ${w}`, img: classImg(id), h: '#/skills?class=' + id, kw: 'class skills ' + w })),
     ...DATA.gear.map(g => ({ t: g.name, k: 'Weapons, armor and tools', d: `${mainStats(g)}, from ${BOSS[g.boss].name}`, img: g.img, h: '#/item/' + g.id, kw: `${typeLabel(g)} ${g.set} ${g.arch} ${BOSS[g.boss].name} ${classNames(g)}` })),
@@ -2713,7 +2764,7 @@ document.getElementById('menuin').innerHTML = `${NAV.map(n => `<a href="#/${n[0]
 document.getElementById('fcols').innerHTML = [
   ['Codex', NAV.slice(0, 7).map(n => [n[0], n[1]])],
   ['Play', [['guide/start', 'Getting started'], ['guide/summoning', 'Summoning a boss'], ['guide/fighting', 'Fighting and loot'], ['guide/crafting', 'Crafting gear'], ['guide/keyskills', 'Key skills'], ['guide', 'All guide topics']]],
-  ['Upgrade', [['guide/forge', 'Combine Forge'], ['guide/refine', 'Refine odds'], ['guide/potentials', 'Potentials'], ['guide/power', 'Power and Resist'], ['guide/rank', 'Hunter Rank']]],
+  ['Upgrade', [['guide/forge', 'Combine Forge'], ['guide/refine', 'Refine odds'], ['guide/potentials', 'Potentials'], ['guide/elements', 'Elements'], ['guide/power', 'Power and Resist'], ['guide/rank', 'Hunter Rank']]],
   ['More', [['changes', "What's new"], ['guide/commands', 'Playing by command'], ['admin', 'Admin guide']]]
 ].map(([t, l]) => `<div><h2>${t}</h2>${l.map(([h, n]) => `<a href="#/${h}">${esc(n)}</a>`).join('')}</div>`).join('');
 
@@ -2723,21 +2774,24 @@ document.getElementById('fcols').innerHTML = [
 // server owners.
 const PLATFORMS = { paper: 'Paper' };
 const RELEASES = [
-  { platform: 'paper', mc: '26.3', name: 'Beta 0.2.0', ver: '0.2.0', channel: 'Beta', date: '2026-12-27',
-    summary: '36 new gear sets, three for every boss, with spears, staffs, maces and wings on your chestplate, replace all gear there was before; 48 skills on a key for eight classes; a seventh to a twelfth boss, the Tri-Headed Wyrm, the Umbral Regent, Rimehorn, Barkmask, Hexwood and Oculith; bosses get a last stand, two new attacks each and real collision; four new stones, stone upgrades and material exchange, refining that can break gear, quicker forge commands; a new resource pack; rental crates.',
+  { platform: 'paper', mc: '26.3', name: 'Beta 0.2.0', ver: '0.2.0', channel: 'Beta', date: '2026-12-29',
+    summary: '36 new gear sets, three for every boss, with spears, staffs, maces and wings on your chestplate, replace all gear there was before; 48 skills on a key for eight classes; six elements on bosses and gear; a seventh to a twelfth boss, the Tri-Headed Wyrm, the Umbral Regent, Rimehorn, Barkmask, Hexwood and Oculith; bosses get a last stand, two new attacks each and real collision; four new stones, stone upgrades and material exchange, refining that can break gear, quicker forge commands; a new resource pack; rental crates.',
     notes: [
       '36 new gear sets, three for every boss: an Offensive, a Balanced and a Defensive one. Each has four armor pieces, a sword, an axe, a spear, a bow, a crossbow, a staff, a mace, a pickaxe, a shovel, a hoe and an elytra, and every piece has a look of its own. They replace all gear, elytra skins and tools there were before.',
       'Every boss has a set bonus of its own, which its three sets share: harder skills, shorter cooldowns, bigger areas, more reach, more health and so on. Three values in a text are those at Refine 0 / 6 / 12.',
       'New weapon: the spear. It reaches 2 to 4.5 blocks, hits everyone in line.',
-      'New weapon: the staff, for mages. A swing throws a bolt of magic up to 16 blocks, one every 0.8 seconds. It gives full Magic Power whichever boss it is from. You craft it from a stick.',
+      'New weapon: the staff, for mages. A swing throws a bolt of magic up to 16 blocks, one every 0.8 seconds. You craft it from a stick.',
       'New weapon: the mace, for the Templar. It hits for 1 more than the sword, 1.4 times a second, and has no smash. You craft it from a netherite axe, whose enchantments it keeps.',
       'Sets are balanced for PvP and close to netherite: a full set with its sword is 14 Attack Damage and 20 Armor (Offensive), 13 and 21 (Balanced) or 12 and 22 (Defensive). In Protection IV against Sharpness V a kill takes 6 to 10 critical hits, and the three roles are even against each other.',
       'Physical and Magic Power: key skills deal a percentage of them. Physical and Magic Resist take a part of the skill damage off, by Armor, Protection levels and the armor of a set. /af stats shows all four.',
-      'Potentials: every weapon and armor piece you craft gets two lines, each rolled by itself: 1 to 4% more physical or magic skill damage dealt, or 1 to 4% less of it taken. Both lines can be the same. A Potential Reset Shard, which every boss drops in 1% of all cases, rolls both anew in the Combine Forge or with /af potential, even on gear in your vaults. Gear you already have gets its two when you join.',
+      'Elements: every boss is Fire, Ice, Nature, Earth, Storm or Void, and so is its gear. Fire beats Ice, Ice beats Nature, Nature beats Earth, Earth beats Storm, Storm beats Void and Void beats Fire. A boss takes 25% more from a weapon or skill of the element that beats its own and 25% less from its own. The armor of a set takes 12, 20 or 28% (Offensive, Balanced, Defensive) off hits of its element, from bosses and from players.',
+      'Potentials: every weapon and armor piece you craft gets four lines, each rolled by itself. Two are for skills: 1 to 4% more physical or magic skill damage dealt, or 1 to 4% less of it taken. Two are for elements: 1 to 4% more damage of one, or as much Resist to one. Equal lines add up. A Potential Reset Shard, which every boss drops in 1% of all cases, rolls all four anew in the Combine Forge or with /af potential, even on gear in your vaults. Gear you already have gets the lines it misses when you join.',
+      'Combine Forge: Transfer Potentials moves all potentials of one item to another of the same kind (helmet to helmet, sword to sword, of any set). The item that gives them is used up, its stones come back. By command: /af potential transfer.',
+      'Every weapon of a set gives both Powers in full, so any weapon can cast skills of either kind well.',
       'The sets of Oculith make you a hybrid: the weaker of your Physical and Magic Power becomes as high as the stronger one.',
       'No set gives Resistance, Absorption or immunity, pierces armor or reflects damage.',
       'Bows and crossbows have an Arrow Damage stat, and so does every armor piece. A crossbow waits 1 second after each shot; Draw Speed stones shorten that to 0.5 seconds.',
-      'Refine: a level gives weapons +0.1 Attack or Arrow Damage and +0.1 Power, armor pieces +0.05 Armor and +0.1 Magic Resist.',
+      'Refine: a level gives weapons +0.1 Attack or Arrow Damage and +0.1 of both Powers, armor pieces +0.05 Armor and +0.1 Magic Resist.',
       'A set takes the materials of its own boss only. Every boss drops exactly three materials (21 new ones, 36 in all). Weapons take 4, armor pieces and elytra 3, tools 2.',
       'Elytra are not worn any more. The elytra of a set lies in the loadout (/af elytra, nine fit) and gives the chestplate of that set wings: you fly in full armor. /af wings, or sneak and right-click with a rocket, switches between off, looks only and flying.',
       'Every tool, and every axe, has Telekinesis: what you mine goes straight to your inventory.',
@@ -2813,7 +2867,7 @@ const RELEASES = [
       '/af admin boss phase3 drops the nearest enraged boss to 20% health and starts its last stand, for testing.',
       '/af admin boss spawn <boss> [class] [world x y z] [instant] [despawn:never|<blocks>] [origin:admin|summoned|natural] [summoner:<player>] [yaw:<deg>] [checkground] starts a boss anywhere, from the console or another plugin. Other plugins can also listen to the new BossSpawnEvent (cancel, change class or despawn) and BossDefeatEvent.',
       'Apexforge no longer edits spigot.yml, and if it fails to load it disables only itself instead of stopping the server.',
-      'drops.yml has potential-reset-shard (the drop chance in percent for each class, 1) and forge.yml has potentials (the lowest and highest value of each). Both are written into the files you have, and nothing else in them changes.',
+      'drops.yml has potential-reset-shard (the drop chance in percent for each class, 1) forge.yml has potentials and element-potentials (the lowest and highest value of each) and tuning.yml has elements (how much more or less a boss takes). All are written into the files you have, and nothing else in them changes.',
       'gear_settings.yml has a new cooldown-board setting (default true; a file without the line uses true). It no longer uses no-death-gear-break-worlds.',
       'New forge.yml (forge odds and prices) and tuning.yml (balance multipliers for gear). /af admin reload applies both and updates the gear online players carry.',
       'Bots and scripts: /af refine can now break gear unless it adds safe, and repairs cost Diamonds.',
@@ -2825,8 +2879,8 @@ const RELEASES = [
       'All gear, elytra and tools from before this version are gone. Copies players still have stay in their inventories as items without skills; there is no conversion or refund.',
       'gear_settings.yml has a new thorns-immunity setting (default true; a file without the line uses true). helpdesk.yml has rentals.spear and no elytra rental any more. tuning.yml takes the new gear by set and piece, such as crownfire_helmet.',
       'New key_skills.yml has every number of the key skills: cooldown, damage, range, area, seconds. It also sets how much more damage mobs and bosses take from skills than players, what breaks a charge, how many skills a player can have with them and how much Power the game\'s own weapons give, and /af admin reload applies it.',
-      'The resource pack has changed: switch to Apexforge-ResourcePack-0.2.0-mc26.3.zip together with the plugin, because the Lite look needs both. With a shader pack such as those for Iris, worn armor and wings of the full look show painted flat instead of in 3D; helmets, weapons and tools stay in 3D.',
-      'Everyone starts with the plain Lite look of the 36 sets, which is easy on weaker PCs and has armor close to the skin, and switches with /af pack full and /af pack lite. The new default-look in resourcepack.yml (lite) sets what players start with; the line is written into the file you have.',
+      'The resource pack has changed: switch to Apexforge-ResourcePack-0.2.0-mc26.3.zip together with the plugin, because the Lite look needs both. With a shader pack such as those for Iris, worn armor and wings of the full look show in 3D for players who also have the mods Entity Model Features and Entity Texture Features, and painted flat for the others.',
+      'Everyone starts with the Lite look of the 36 sets, which is easy on weaker PCs and has armor with open arms and helmets with shapes but no particles or animations, and switches with /af pack full and /af pack lite. The new default-look in resourcepack.yml (lite) sets what players start with; the line is written into the file you have.',
       'New for servers with Geyser: Apexforge-Bedrock-0.2.0-mc26.3.zip shows Bedrock players the 36 sets in plain colours and the icons of materials, stones, summon items and key skills. Unpack it into the Geyser folder and restart.'] },
   { platform: 'paper', mc: '26.3', name: 'Beta 0.1.0', ver: '0.1.0', channel: 'Beta', date: '2026-12-07',
     summary: 'The first beta: six bosses, their gear, the Combine Forge and the Guild Help Desk.',
