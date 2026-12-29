@@ -1181,11 +1181,11 @@ const KEY_SKILLS = [
 {"id":"fire_pillar","cls":"fire_mage","ult":false,"type":"magic","name":"Fire Pillar","color":"#FFC95A","cd":"11","t":"0.8 s after the ground glows where you point, up to 36 blocks away, a pillar of fire shoots out of it: 102% of your Magic Power in a round 4 blocks wide, and enemies are thrown 2 blocks up. Bosses stay on the ground.","el":"FIRE","up":["AREA","RANGE","CHARGE"]},
 {"id":"meteor","cls":"fire_mage","ult":true,"type":"magic","name":"Meteor","color":"#E8502A","cd":"45","t":"A burning rock falls where you point, up to 56 blocks away, after 2 s: 217.5% of your Magic Power in 9x9 blocks. The ground burns for 4 s, 10.5% 2 times a second.","el":"FIRE","up":["AREA","RANGE","CHARGE","DURATION"]},
 {"id":"phoenix","cls":"fire_mage","ult":true,"type":"magic","name":"Phoenix","color":"#FFD35C","cd":"40","t":"Gather for 0.5 s, then send off a bird of fire. It flies 52 blocks to where you point, 5 wide, through everyone: 172.5% of your Magic Power, and they burn for 9% a second for 4 s.","el":"FIRE","w":"Focused: 3 hearts of damage, a throw, a stun or a root breaks it off.","up":["AREA","RANGE","CHARGE","CHARGED_SKILLS","FLIGHT"]},
-{"id":"healing_ward","cls":"templar","ult":false,"type":"magic","name":"Healing Ward","color":"#8CE07A","cd":"22","t":"Set up a ward of light up to 20 blocks away for 8 s. Within 5 blocks you, and every player you can't hurt, get back 6% of your Magic Power as health every second. Several wards don't add up.","up":["AREA","RANGE","HEALING","DURATION"]},
+{"id":"healing_ward","cls":"templar","ult":false,"type":"magic","name":"Healing Ward","color":"#8CE07A","cd":"22","t":"Set up a ward of light up to 20 blocks away for 8 s. Within 5 blocks you, and every player you can't hurt, get back 25% of your Magic Power as health every second. Several wards don't add up.","up":["AREA","RANGE","HEALING","DURATION"]},
 {"id":"wrath_ward","cls":"templar","ult":false,"type":"magic","name":"Wrath Ward","color":"#FF7A4C","cd":"14","t":"Set up a ward of wrath up to 28 blocks away for 6 s. Enemies within 4.5 blocks take 14% of your Magic Power 2 times a second and are slowed.","up":["AREA","RANGE","HOLD","DURATION"]},
 {"id":"hammer_throw","cls":"templar","ult":false,"type":"physical","name":"Hammer Throw","color":"#E8D3A8","cd":"11","t":"Throw your mace up to 28 blocks: 69% of your Physical Power to the first enemy, which can neither move nor attack for 0.8 s. Bosses only take the damage. The mace comes back by itself.","up":["RANGE","HOLD","FLIGHT"]},
 {"id":"holy_smash","cls":"templar","ult":false,"type":"physical","name":"Holy Smash","color":"#FFE08A","cd":"10","t":"Raise your mace for 0.4 s and bring it down in front of you: 99% of your Physical Power within 4 blocks of where it lands, and enemies are pushed 2 blocks away.","w":"Braced: meanwhile you take 40% less damage and can't be thrown. Only a stun or a root breaks it off.","up":["AREA","CHARGE","CHARGED_SKILLS"]},
-{"id":"twin_wards","cls":"templar","ult":true,"type":"magic","name":"Twin Wards","color":"#FFE9A0","cd":"50","t":"Both wards in one, up to 20 blocks away for 14 s: within 7 blocks you, and every player you can't hurt, get back 7% of your Magic Power as health every second, and enemies take 10% 2 times a second and are slowed.","up":["AREA","RANGE","HOLD","HEALING","DURATION"]},
+{"id":"twin_wards","cls":"templar","ult":true,"type":"magic","name":"Twin Wards","color":"#FFE9A0","cd":"50","t":"Both wards in one, up to 20 blocks away for 14 s: within 7 blocks you, and every player you can't hurt, get back 25% of your Magic Power as health every second, and enemies take 10% 2 times a second and are slowed.","up":["AREA","RANGE","HOLD","HEALING","DURATION"]},
 {"id":"judgement","cls":"templar","ult":true,"type":"physical","name":"Judgement","color":"#FFC94F","cd":"45","t":"Call down 3 giant maces, one every 0.9 s, each to where you point then, up to 40 blocks away. It lands after 0.8 s: 110% of your Physical Power in 6x6 blocks. The last one stuns for 1 s; bosses only take the damage.","w":"Braced: meanwhile you take 20% less damage and can't be thrown. Only a stun or a root breaks it off.","up":["AREA","RANGE","CHARGE","HOLD"]}
 ];
 const STAFF_BOLT = {"name":"Staff Bolt","cd":"0.8","t":"Swing your staff: a bolt of magic flies up to 16 blocks to where you point. It deals 18% of your Magic Power to a player and 45% to a mob or boss. One every 0.8 s."};
@@ -1834,14 +1834,18 @@ const PAGE_CHANGES = {
     { v: '0.2.0', n: 'Rental kinds are sword, axe, spear, bow, staff, mace and set.' }
   ],
   'admin/pack': [
+    { v: '0.2.0', n: 'The resource pack holds only the Lite look and has 6 MB instead of 70. The full 3D look, with its models, textures and heavy shader, is a pack of its own, Apexforge-FullLook-0.2.0-mc26.3.zip, which only players with /af pack full load (full-look-pack in resourcepack.yml). Everyone else joins faster, needs far less memory and gets more frames next to other players and on ghasts.' },
     { v: '0.2.0', n: 'The pack works together with the ServerGear pack. With several packs, send the Apexforge pack last, so that it lies on top.' },
     { v: '0.2.0', n: 'Players with a shader pack see worn armor and wings of the full look in 3D if they also have the mods Entity Model Features and Entity Texture Features.' },
-    { v: '0.2.0', n: 'The pack has a Lite look of the 36 sets for weaker PCs: flat items, armor with open arms that sits close to the skin, thin wings and helmets with the shapes of each set, without particles or animations. Everyone starts with it and switches with /af pack full and /af pack lite; default-look in resourcepack.yml sets what players start with.' },
+    { v: '0.2.0', n: 'The pack shows the 36 sets in a Lite look for weaker PCs: flat items, also in skills, armor with open arms that sits close to the skin, thin wings and helmets with the shapes of each set, without particles or animations. Everyone starts with it and switches with /af pack full and /af pack lite; default-look in resourcepack.yml sets what players start with.' },
     { v: '0.2.0', n: 'Bedrock players can see the 36 sets in their own colours and the icons of materials, emblems, summon items and key skills, with a small pack for Geyser.' }
   ],
   'admin/config': [
     { v: '0.2.0', n: 'dodge.yml has allow-in-air, off by default: players dodge only from the ground.' },
     { v: '0.2.0', n: 'gear_settings.yml has thorns-immunity. key_skills.yml is new. drops.yml has potential-reset-shard and emblem, emblems.yml is new, forge.yml has potentials and element-potentials, and tuning.yml has elements.' }
+  ],
+  'guide/looks': [
+    { v: '0.2.0', n: 'Lite and full look of the 36 sets, and the two mods that show the full look with a shader pack.', isNew: true }
   ],
   'guide/refine': [
     { v: '0.2.0', n: 'A level gives weapons +0.1 Attack or Arrow Damage and +0.1 of both Powers, armor pieces +0.05 Armor and +0.1 Magic Resist. Armor pieces at +6 or +12 make the set bonus stronger.' }
@@ -2114,6 +2118,23 @@ const GUIDE = [
       ['/af skills use &lt;skill&gt;', 'Casts a skill you have taken.'],
       ['/af skills camera', 'How you see your own skills when you leap, spin or charge. Each time you type it, it goes on to the next of three: from behind; with your own camera behind the figure, for players who play in third person; or through your eyes.']
     ])}`],
+  ['looks', 'Lite, full and shader packs', () => `
+    <p class="note" style="margin-top:0">The 36 gear sets have two looks, and you pick yours. It changes only what you see: other players see the look they picked themselves. Bosses look the same in both.</p>
+    <div class="steps">
+      <div class="panel step"><b>Lite</b><p>What everyone starts with. Flat weapons and tools, painted armor, thin wings, and helmets with the horns and crowns of each set. Nothing moves, so it is the look for weaker PCs. <code>/af pack lite</code> brings you back to it.</p></div>
+      <div class="panel step"><b>Full</b><p>Type <code>/af pack full</code> for the 3D models with their particles and animations. The first time your game downloads them (about 65 MB) and then stands still for a few seconds while it loads. Until then you see Lite. The server remembers your choice.</p></div>
+      <div class="panel step"><b>If your game gets slow</b><p>Type <code>/af pack lite</code>. The full look draws the armor of everyone you see in 3D, so it costs the most next to many players.</p></div>
+      <div class="panel step"><b>If the download fails</b><p>You stay on Lite and get a line in chat with a button to try again.</p></div>
+    </div>
+    <h3>With a shader pack</h3>
+    <p class="note">A shader pack replaces the part of the full look that draws armor and wings in 3D, so they show painted flat. Two more mods bring them back. Helmets, weapons and tools of the full look and all bosses are in 3D either way.</p>
+    <div class="steps">
+      <div class="panel step"><b>1. The mods for shader packs</b><p>Play Minecraft 26.3 with Fabric, and put <b>Iris</b> and <b>Sodium</b> into your <code>mods</code> folder. If your shader pack works already, you have them.</p></div>
+      <div class="panel step"><b>2. Two more mods</b><p>Add <b>Entity Model Features</b> and <b>Entity Texture Features</b>, in the versions for Minecraft 26.3. You need both, one alone is not enough.</p></div>
+      <div class="panel step"><b>3. Turn on the full look</b><p>Start the game, turn on your shader pack, join the server and type <code>/af pack full</code>.</p></div>
+      <div class="panel step"><b>4. Check it</b><p>Put on the armor of a set and press F5. The shoulders stand out from the arms. If they are painted flat, one of the two mods is missing or is for another Minecraft version.</p></div>
+    </div>
+    <p class="note">Without a shader pack you need none of these mods. With one, the 3D armor costs frames in big crowds, not with a few players.</p>`],
   ['helpdesk', 'Free trial & rentals', () => `
     <div class="steps">
       <div class="panel step"><b>The Guild Help Desk</b><p>Look for Mirelle, the guild receptionist, behind her desk with a <b style="color:var(--text);display:inline">FREE TRIAL + RENTALS</b> sign on each side. Right-click her or her desk.</p></div>
@@ -2185,7 +2206,7 @@ const ADMIN_GUIDE = [
       <div class="panel step"><b>Next</b><p>Set up the <a href="#/admin/pack">resource pack</a>, then place a few <a href="#/admin/overview">boss spawn areas</a> and a <a href="#/admin/helpdesk">help desk</a>.</p></div>
     </div>`],
   ['pack', 'The resource pack', () => `
-    <p class="note" style="margin-top:0">Boss models, gear, wings and item icons come from the Apexforge resource pack, a separate download next to the plugin. The plugin doesn't host or send it; pick one of these:</p>
+    <p class="note" style="margin-top:0">Boss models, gear, wings and item icons come from the Apexforge resource pack, a separate download next to the plugin. The plugin doesn't host or send it; pick one of these. (The full 3D look is a second pack, see below.)</p>
     <div class="steps">
       <div class="panel step"><b>server.properties</b><p>Upload the pack zip somewhere with a direct download link, then set <code>resource-pack</code> to that link and <code>resource-pack-sha1</code> to the zip's SHA-1. Set <code>require-resource-pack=true</code> to make it required.</p></div>
       <div class="panel step"><b>A pack plugin</b><p>Plugins such as ForcePack send it for you, also through a Velocity proxy.</p></div>
@@ -2193,16 +2214,17 @@ const ADMIN_GUIDE = [
       <div class="panel step"><b>Several packs</b><p>If the server sends other packs too, send the Apexforge pack last, so that it lies on top. In ForcePack that is the last entry of both <code>urls</code> and <code>hashes</code>. If armor of the sets looks flat without a shader pack, another pack with its own armor shader lies above it. The ServerGear pack works together with it in this order.</p></div>
     </div>
     <h3>Lite and full look</h3>
-    <p class="note">The pack holds two looks of the 36 sets, and every player picks one. Bosses, materials and skills look the same in both.</p>
+    <p class="note">The 36 sets have two looks, and every player picks one. Bosses, materials and icons look the same in both. The Apexforge pack holds only Lite, so that weaker PCs don't have to load the rest.</p>
     <div class="steps">
-      <div class="panel step"><b>Lite</b><p>Flat items, painted armor with open arms, thin wings and helmets with the horns, crowns and antlers of each set, without particles or animations, for weaker PCs. The armor sits close to the skin. Everyone sees the sets like this until they choose, and is told once after joining that there is a 3D look.</p></div>
-      <div class="panel step"><b>Full</b><p>The 3D models with their particles and animations. Players switch with <code>/af pack full</code> and <code>/af pack lite</code>, at once and without loading the pack again. The server remembers the choice.</p></div>
+      <div class="panel step"><b>Lite</b><p>Flat items, also in the hands of a player who uses a skill, painted armor with open arms, thin wings and helmets with the horns, crowns and antlers of each set, without particles or animations, for weaker PCs. The armor sits close to the skin. Everyone sees the sets like this until they choose, and is told once after joining that there is a 3D look.</p></div>
+      <div class="panel step"><b>Full</b><p>The 3D models with their particles and animations. Players switch with <code>/af pack full</code> and <code>/af pack lite</code>, and the server remembers the choice. The game downloads the 3D models the first time (about 65 MB) and loads its packs again for a few seconds; until then they see Lite.</p></div>
+      <div class="panel step"><b>The pack of the full look</b><p>The 3D models, their textures and the heavy shader of the 3D armor are in a pack of their own, <code>Apexforge-FullLook-0.2.0-mc26.3.zip</code> (about 65 MB), and only players with the full look load it. Put it on a website and write its direct link and SHA-1 into <code>full-look-pack</code> in <code>resourcepack.yml</code>, then restart: the plugin has their game load it after all other packs. Without a link everyone keeps Lite, except for players who have the Apexforge pack in their own <code>resourcepacks</code> folder and put this one above it. Change link and SHA-1 with every new version of the pack.</p></div>
       <div class="panel step"><b>What players start with</b><p><code>default-look: lite</code> or <code>full</code> in <code>resourcepack.yml</code>. It counts for everyone who has not chosen. Restart after a change.</p></div>
-      <div class="panel step"><b>Creative mode</b><p>In creative mode players see the 3D models in their own inventory and on themselves, whichever look they chose.</p></div>
+      <div class="panel step"><b>Creative mode</b><p>It makes no difference: players see the look they chose.</p></div>
     </div>
     <h3>Players with a shader pack</h3>
     <div class="steps">
-      <div class="panel step"><b>Armor and wings</b><p>With a shader pack such as those for Iris, a player sees worn armor and wings of the full look in 3D if they also have the mods <b>Entity Model Features</b> and <b>Entity Texture Features</b>. Without the two mods armor and wings show painted flat. Helmets, weapons, tools and bosses are in 3D either way. The server needs nothing for it, and without a shader pack the mods are not needed. Armor and wings of the Lite look are as thick as vanilla ones with a shader pack.</p></div>
+      <div class="panel step"><b>Armor and wings</b><p>With a shader pack such as those for Iris, a player sees worn armor and wings of the full look in 3D if they also have the mods <b>Entity Model Features</b> and <b>Entity Texture Features</b>. Without the two mods armor and wings show painted flat. Helmets, weapons and tools of the full look and all bosses are in 3D either way. The models for it are in the pack of the full look, and without a shader pack the mods are not needed. The steps for players are in the <a href="#/guide/looks">player guide</a>. Armor and wings of the Lite look are as thick as vanilla ones with a shader pack.</p></div>
     </div>
     <h3>Players without the pack</h3>
     <div class="steps">
@@ -2235,7 +2257,7 @@ const ADMIN_GUIDE = [
       ['dodge.yml', 'The dodge on F: distance, charges, recharge and perfect dodges. Players dodge only from the ground; <code>allow-in-air: true</code> lets them dodge while they jump or fall too. With <code>on-by-default: false</code> dodge is off until a player turns it on with <code>/af dodge</code>; a player\'s own choice is kept, and names on <code>special-list</code> (bots) stay on. <i>reload</i>'],
       ['key_skills.yml', 'Key skills: every number of every skill (cooldown, damage, range, area, seconds, speed and more), how many normal skills and ultimates a player can have with them (<code>equipped</code>, 2 and 1), <code>camera</code>, which shows players their own skills from behind, and <code>enabled</code>. <code>focus</code> and <code>guard</code> at a skill say what breaks its charge and how much less damage the player takes meanwhile, <code>casting</code> how much of the cooldown comes back (<code>refund</code>, 50%). Whom skills may hurt is up to the server: the world\'s PvP setting, friendly fire of teams, and plugins that protect claims or regions, for which skill damage is a hit by the player. <code>damage-to</code> is how many times the damage counts for <code>mobs</code> and for <code>bosses</code> (3 and 3); with 2 for bosses a fight takes about a quarter longer. <code>staff_bolt</code> is the swing of a staff. <code>vanilla-weapons</code> is the Power the game\'s own weapons give; with <code>enabled: false</code> there, only set weapons cast skills. Damage is in percent of the player\'s Physical or Magic Power. The texts in the game follow the numbers. <i>reload</i>'],
       ['gear_settings.yml', '<code>cooldown-board: false</code> turns off the players\' cooldown sidebar. That sidebar never replaces another: it hides while a scoreboard plugin or <code>/scoreboard</code> has one showing. <code>thorns-immunity: false</code> lets Thorns hurt a player who hits another player with a set weapon (default <code>true</code>: it does not); it still never counts as a hit by its wearer. Restart.'],
-      ['resourcepack.yml', 'The look players start with (Lite or full) and the vanilla look for players without the pack. See <a href="#/admin/pack">the resource pack</a>. Restart.'],
+      ['resourcepack.yml', 'The look players start with (Lite or full), the address of the pack for the full look, and the vanilla look for players without the pack. See <a href="#/admin/pack">the resource pack</a>. Restart.'],
       ['spawn_points.yml', 'Boss spawn areas and their cooldown. Written by the plugin; change them in game. <i>reload</i>'],
       ['dynamic_spawns.yml', 'Hunter Rank and dynamic spawn points: who decides the class (range), the clear share, the points each rank needs (<code>ranks</code>), the solo share, whether summoned bosses count, deaths before struggling and the points a death costs. <i>reload</i>'],
       ['boss_records.yml', 'Every player\'s boss record. Written by the plugin; reset a player with <code>/af admin record &lt;player&gt; reset</code>.'],
@@ -2432,7 +2454,7 @@ AF {"v":1,"cmd":"boss_loot","ok":true,"boss":"kragmar","class":"D","share":61.2,
 ];
 /** The guide and the admin guide in groups. A section that is in none of them is listed under "More". */
 const GUIDE_GROUPS = [
-  ['First steps', ['start', 'commands', 'helpdesk']],
+  ['First steps', ['start', 'commands', 'looks', 'helpdesk']],
   ['Bosses', ['summoning', 'classes', 'wandering', 'fighting', 'rank']],
   ['Gear', ['crafting', 'sets', 'elements', 'elytra', 'potentials']],
   ['Skills and stats', ['keyskills', 'power', 'emblems']],
@@ -2445,14 +2467,14 @@ const ADMIN_GROUPS = [
 ];
 /** What a section answers, shown on the overview and in the search. */
 const GUIDE_ABOUT = {
-  start: 'What Apexforge adds, and every command.', commands: 'Craft, refine and trade by typing.', helpdesk: 'Try boss gear for free, or rent it.',
+  start: 'What Apexforge adds, and every command.', commands: 'Craft, refine and trade by typing.', looks: 'Plain gear for weak PCs, or 3D, also with shaders.', helpdesk: 'Try boss gear for free, or rent it.',
   summoning: 'Cauldron recipes and catalysts.', classes: 'How strong D to S are, and what they drop.', wandering: 'Bosses that live at fixed spots.', fighting: 'Phases, and who gets what loot.',
   rank: 'Your record, points and rank.', crafting: 'From boss materials to gear.', sets: 'Set bonuses, mixing two sets, and weapons.', elytra: 'Wings on your chestplate.', potentials: 'Four random lines on every piece.', elements: 'What beats what, on bosses and gear.',
   keyskills: 'Take, cast and charge skills.', power: 'How skill damage is worked out.', emblems: 'Rare drops for slots of your own.', forge: 'Potentials, swaps, trades and repairs.', refine: 'Odds, breaking and safe refine.'
 };
 /** Other words players look for: the search finds the section by them. */
 const GUIDE_WORDS = {
-  start: 'help begin new beginner tutorial command list', commands: 'chat text type bot', helpdesk: 'mirelle rent hire borrow try trial free dummy practice receptionist',
+  start: 'help begin new beginner tutorial command list', commands: 'chat text type bot', looks: 'lag laggy slow fps frames performance lite full 3d look texture resource pack shader shaders iris sodium emf etf entity model texture features flat armor download', helpdesk: 'mirelle rent hire borrow try trial free dummy practice receptionist',
   summoning: 'summon spawn call cauldron recipe craft item catalyst', classes: 'drop chance chances odds rate loot difficulty strength level tier damage health', wandering: 'spawn point location where natural find',
   fighting: 'loot drop drops reward phase enrage dodge stagger poise share damage', rank: 'points record leaderboard novice kills', crafting: 'craft recipe make material cost table',
   sets: 'armor bonus unique build pieces mix two four', elytra: 'wings fly glide rocket', potentials: 'reroll reset transfer move shard random lines roll', elements: 'fire ice frost nature earth wind storm lightning void element elemental weakness weak strong resist',
@@ -2891,7 +2913,7 @@ const RELEASES = [
       'The game\'s own weapons cast skills too: any sword, axe, spear, bow, crossbow or mace, and a plain stick is a staff. They give less Power than the weapons of a set.',
       'On servers with GriefPrevention, a staff of a set no longer works as the claim stick, and neither does a plain stick while you have a mage skill with you.',
       'Charging a skill: focused skills are broken off by damage and by being thrown, braced ones take less damage and can\'t be thrown, and a stun or root breaks both. A dodge ends a charge. You get half the cooldown back.',
-      'The Templar heals: a Healing Ward gives you and every player you can\'t hurt health back, Twin Wards also hurts enemies.',
+      'The Templar heals: a Healing Ward gives you and every player you can\'t hurt 25% of your Magic Power as health each second, more than one attacker takes from a player in a full set. Twin Wards also hurts enemies.',
       'Cooldown board: a sidebar shows whether the skills in your hotbar are ready or how many seconds are left. It hides while the server\'s own sidebar is showing, and /af cooldowns turns it off.',
       'Boss warnings: /af hints decal|particles chooses red ground shapes or lighter red dots for you. Only attacks that could surprise you are marked now: projectiles (route, landing, blast), flame jets, breath, clouds, beams and lingering patches are not, since you can see them coming. A swing\'s red slice no longer points away from the boss.',
       'Rented gear comes in a Rental Crate, and its rental time starts when you open it. Rented gear has Unbreaking V plus Sharpness V, Power V or Protection IV.',
@@ -2924,8 +2946,9 @@ const RELEASES = [
       'All gear, elytra and tools from before this version are gone. Copies players still have stay in their inventories as items without skills; there is no conversion or refund.',
       'gear_settings.yml has a new thorns-immunity setting (default true; a file without the line uses true). helpdesk.yml has rentals.spear and no elytra rental any more. tuning.yml takes the new gear by set and piece, such as crownfire_helmet.',
       'New key_skills.yml has every number of the key skills: cooldown, damage, range, area, seconds. It also sets how much more damage mobs and bosses take from skills than players, what breaks a charge, how many skills a player can have with them and how much Power the game\'s own weapons give, and /af admin reload applies it.',
-      'The resource pack has changed: switch to Apexforge-ResourcePack-0.2.0-mc26.3.zip together with the plugin, because the Lite look needs both. With a shader pack such as those for Iris, worn armor and wings of the full look show in 3D for players who also have the mods Entity Model Features and Entity Texture Features, and painted flat for the others.',
+      'The resource pack has changed: switch to Apexforge-ResourcePack-0.2.0-mc26.3.zip together with the plugin, because the Lite look needs both. It has 6 MB instead of 70: the full 3D look is a second pack. With a shader pack such as those for Iris, worn armor and wings of the full look show in 3D for players who also have the mods Entity Model Features and Entity Texture Features, and painted flat for the others.',
       'Everyone starts with the Lite look of the 36 sets, which is easy on weaker PCs and has armor with open arms and helmets with shapes but no particles or animations, and switches with /af pack full and /af pack lite. The new default-look in resourcepack.yml (lite) sets what players start with; the line is written into the file you have.',
+      'Less lag and faster joining: the full 3D look, with its models, textures and heavy shader, is now in a second pack, Apexforge-FullLook-0.2.0-mc26.3.zip (about 65 MB), which only players with /af pack full load. Put it on a website and name it under full-look-pack in resourcepack.yml, and the plugin has their game load it. Without that everyone keeps Lite.',
       'New for servers with Geyser: Apexforge-Bedrock-0.2.0-mc26.3.zip shows Bedrock players the 36 sets in plain colours and the icons of materials, emblems, summon items and key skills. Unpack it into the Geyser folder and restart.'] },
   { platform: 'paper', mc: '26.3', name: 'Beta 0.1.0', ver: '0.1.0', channel: 'Beta', date: '2026-12-07',
     summary: 'The first beta: six bosses, their gear, the Combine Forge and the Guild Help Desk.',
