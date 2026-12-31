@@ -277,6 +277,9 @@ table.two.cards td + td { margin-top: .4rem; }
 .phases { display: grid; gap: .85rem; }
 .phase { display: grid; gap: 1.1rem; }
 .phase img { width: 100%; border-radius: .65rem; aspect-ratio: 16/10; object-fit: cover; }
+.squadpic { margin: 0; padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+.squadpic img { display: block; width: 100%; height: auto; }
+.squadpic figcaption { padding: .7rem 1rem .8rem; color: var(--muted); font-size: .9rem; }
 @media (min-width: 40em) { .phase.pic { grid-template-columns: 13rem minmax(0, 1fr); align-items: center; } .phase.pic img { aspect-ratio: 1; } }
 .phase h3 { font: 700 1.35rem/1.25 var(--display); margin: .1rem 0 .4rem; }
 .phase p { margin: 0; color: var(--muted); }
@@ -809,7 +812,7 @@ const BOSSES = [
       { n: 'Shield Charge', k: 'Ranged', d: 'It raises its shield and barrels forward. Hits from the front glance off the shield, so go around it. Anyone it runs down is thrown aside; anyone with a wall right behind them is pinned against it for a heavier hit and Slowness IV.', dmg: ['8 thrown, 13 pinned', '10 / 16 enraged'] },
       { n: 'Execution', k: 'Last stand only', p3: true, d: 'It marks the weakest player within 12 blocks and raises its cleaver in both hands. A red circle follows that player, then locks in place a second before the cleaver falls: get out of it. Wither II for 5 seconds.', dmg: ['24 + Wither II'] }
     ],
-    enrage: 'At half health it roars, its skin darkens with glowing red veins, its war paint turns crimson, and it moves and attacks faster. It also calls its warband, once a fight: 8 to 12 Grunts and 2 or 3 Tusk Captains, depending on the class, climb out of the ground around it. Any key skill kills a Grunt. A Captain\'s shield stops 75% of every hit from the front, so go round it or wait until it strikes; its own blow shows a red slice first. While a Captain lives, Kragmar takes half damage, and the boss bar shows how many are left. With the last Captain the Grunts fall apart. Dead ones never come back and give nothing, but damage to the Captains counts for your share of the loot.',
+    enrage: 'At half health it roars, its skin darkens with glowing red veins, its war paint turns crimson, and it moves and attacks faster.',
     onhit: 'Weakness I for 3 seconds.',
     p3: 'At 20% health it fights for its life: three random perks apply and it gains Execution.',
     gallery: [['idle', 'Idle'], ['walk', 'Walk'], ['cleave', 'Cleave'], ['whirlwind', 'Whirlwind'], ['warcry', 'War Cry'], ['leap', 'Warleap'], ['phase2', 'Bloodrage'], ['death', 'Defeat']]
@@ -1122,6 +1125,22 @@ const EMBLEM_RULES = {"chance": 5, "after": 100, "trade": 3, "fight": 10, "pages
 /* end of EMBLEMS */
 
 /** The attacks that are physical; every other one is magic ({@code physical(type)} of each boss class). */
+/* The squad each boss calls when it enrages (boss/MinionKinds; how many in bosses.yml `squads`). Damage is per hit at class D, before armor. */
+const SQUAD_SIZE = { D: [8, 2], C: [9, 2], B: [10, 2], A: [11, 2], S: [12, 3] };
+const SQUADS = {
+  cinder_sovereign: { small: ['Ashling', 'Ashlings'], leader: ['Cinder Knight', 'Cinder Knights'], how: 'Brings both gauntlets down on a red circle right in front of it. Step out of the circle.', dmg: ['22 slam'], kind: 'phys' },
+  gravemaw: { small: ['Rubbling', 'Rubblings'], leader: ['Gravel Brute', 'Gravel Brutes'], how: 'Pounds the ground and hits everyone within about 4 blocks, on every side. Back away until you are outside the red ring.', dmg: ['27 ground slam'], kind: 'phys' },
+  kragmar: { small: ['Grunt', 'Grunts'], leader: ['Tusk Captain', 'Tusk Captains'], how: 'Swings its axe across a red slice in front of it. Its shield stops 75% of every hit from the front, so go round it or wait until it strikes.', dmg: ['20 axe'], kind: 'phys' },
+  nythera: { small: ['Spellbound', 'Spellbound'], leader: ['Rune Sentinel', 'Rune Sentinels'], about: 'They come in four colours, one for each of her elements: Fire, Ice, Storm and Void. Their hits have that element.', how: 'Strikes the ground with its staff and sends a shock down a red lane 9 blocks long. Step to the side.', dmg: ['25 shock'], kind: 'mag', extra: 'Nythera makes no Mirror Images while a Rune Sentinel lives.' },
+  scorchrot: { small: ['Rotling', 'Rotlings'], leader: ['Bloater', 'Bloaters'], how: 'Swings both arms across a red slice in front of it. When you kill it, it swells up and bursts 1.4 seconds later: leave the red ring, about 4 blocks wide on every side.', dmg: ['20 swing', '27 burst (magic)'], kind: 'phys' },
+  vesskar: { small: ['Nymph', 'Nymphs'], leader: ['Brood Reaper', 'Brood Reapers'], how: 'Lunges 6 blocks down a red lane with both scythes. Step to the side.', dmg: ['20 lunge'], kind: 'phys' },
+  tri_headed_wyrm: { small: ['Hatchling', 'Hatchlings'], leader: ['Drake', 'Drakes'], how: 'Breathes fire over a red slice 5 to 6 blocks long for more than a second and sets you on fire for 2 seconds. Get beside or behind it.', dmg: ['14, up to 3 times'], kind: 'mag' },
+  umbral_regent: { small: ['Crawling Hand', 'Crawling Hands'], leader: ['Hollow Courtier', 'Hollow Courtiers'], how: 'Sweeps its glaive wide, far round both of its sides. Only right behind it or more than 5 blocks away are you safe.', dmg: ['25 sweep'], kind: 'phys' },
+  rimehorn: { small: ['Frost Calf', 'Frost Calves'], leader: ['Icehorn', 'Icehorns'], how: 'Charges up to 10 blocks down a red lane. Step to the side. Walls stop it.', dmg: ['25 charge'], kind: 'phys' },
+  barkmask: { small: ['Sporeling', 'Sporelings'], leader: ['Stump Warden', 'Stump Wardens'], how: 'Sends roots along a red lane 9 blocks long. They slow you (Slowness III) for 2 seconds. Step to the side.', dmg: ['22 roots'], kind: 'mag' },
+  hexwood: { small: ['Twigling', 'Twiglings'], leader: ['Rune Stag', 'Rune Stags'], how: 'Charges up to 12 blocks down a narrow red lane. Step to the side. Walls stop it.', dmg: ['22 charge'], kind: 'phys' },
+  oculith: { small: ['Peeper', 'Peepers'], leader: ['Watchstone', 'Watchstones'], how: 'Swings its stone fists one after the other across a red slice in front of it. Stay out until the second one is done.', dmg: ['20 per fist'], kind: 'phys' }
+};
 const PHYSICAL = {
   cinder_sovereign: ['Crown Dive', 'Gauntlet Slam'],
   gravemaw: ['Pounce', 'Cleave', 'Ground Slam', 'Charge', 'Leap', 'Boulder Toss', 'Avalanche'],
@@ -1393,7 +1412,7 @@ function pageHome() {
 
 function pageBosses() {
   return `<div class="page-head"><h1>Bosses</h1>
-    <p class="lead">Each boss has its own moves, a second phase at half health and a last stand at 20%. You can fight every one at any class from D to S, and its materials make its three gear sets.</p></div>
+    <p class="lead">Each boss has its own moves, a second phase at half health, in which it calls a squad of minions, and a last stand at 20%. You can fight every one at any class from D to S, and its materials make its three gear sets.</p></div>
     <div class="grid" style="--min:23rem">${BOSSES.map(b => `
       <a class="panel boss-card" style="--bc:${b.accent}" href="#/boss/${b.id}">
         <span class="pic"><img src="${bossImg(b.id)}" alt="" loading="lazy"></span>
@@ -1413,6 +1432,26 @@ function classTable(b) {
       <td class="num">${b ? num(b.hp + c.hp) : '+' + num(c.hp)}</td><td class="num">${b ? Math.min(50, b.armor + c.armor) : '+' + c.armor}</td><td class="num">${b && b.tough != null ? b.tough + c.tough : '+' + c.tough}</td><td class="num">+${c.dmg}</td>
       <td class="num">${c.mat}%${c.c === 'S' ? ', 1-2' : ''}</td><td class="num">${c.core}%</td><td class="num">${EMBLEM_RULES.chance}%, grade ${c.c}</td></tr>`).join('')}
     </tbody></table></div>`;
+}
+
+/** The minions a boss calls at half health: what they look like, what they do, and how they change the fight. */
+function squadPart(b) {
+  const s = SQUADS[b.id], sizes = Object.entries(SQUAD_SIZE), [low, high] = [sizes[0][1], sizes[sizes.length - 1][1]];
+  const tag = k => k === 'phys' ? '<span class="tag phys">Physical</span>' : '<span class="tag mag">Magic</span>';
+  return `<p>Once a fight, when ${esc(b.name)} enrages at half health, ${low[0]} to ${high[0]} ${esc(s.small[1])} and ${low[1]} or ${high[1]} ${esc(s.leader[1])} climb out of the ground around it. They walk, they never fly, and dead ones never come back.</p>
+  <div class="grid" style="--min:20rem">
+    <figure class="panel squadpic"><img src="images/bosses/${b.id}/squad.webp" alt="${esc(s.small[1])} and a ${esc(s.leader[0])} next to a figure of a player's size" width="870" height="592" loading="lazy"><figcaption>${esc(s.small[1])} and a ${esc(s.leader[0])}, next to a figure as tall as a player</figcaption></figure>
+    <div class="panel atk"><h3>${esc(s.small[0])} <span class="tag">Small</span>${tag('phys')}</h3><p>${s.about ? esc(s.about) + ' ' : ''}Any key skill kills it, whatever your gear or the class. Normal hits and the staff's bolt take 1 to 3. It hits like any mob, without a red mark, and any number of them can attack you at once.</p><div class="dmg"><span>10 per hit</span></div></div>
+    <div class="panel atk"><h3>${esc(s.leader[0])} <span class="tag p3">Leader</span>${tag(s.kind)}</h3><p>${esc(s.how)}</p><div class="dmg">${s.dmg.map(d => `<span>${esc(d)}</span>`).join('')}</div></div>
+  </div>
+  <div class="steps" style="margin-top:.85rem">${[
+    ['Kill the leaders first', `While a ${esc(s.leader[0])} lives, ${esc(b.name)} takes half damage. The boss bar shows how many are left. When the last one falls, the ${esc(s.small[1])} fall apart too.${s.extra ? ' ' + esc(s.extra) : ''}`],
+    ['How tough they are', `A leader has 5% of the boss's health, at least 100, and its armor. A small one has 1% and no armor.`],
+    ['How many come', sizes.map(([c, [n, l]]) => `Class ${c}: ${n} and ${l}`).join(', ') + '. A server can change that or turn squads off.'],
+    ['Nothing to farm', `They give no loot, experience or points. Damage to the leaders counts for your share of ${esc(b.name)}'s loot, damage to the small ones doesn't.`],
+    ['Only players hurt them', `${esc(b.name)}'s own attacks, falls, lava and other mobs do nothing to them. A leader you lure away goes back to its boss.`],
+    ['Leaving changes nothing', 'A boss from a spawn point that you leave, or that a restart interrupts, comes back with the same minions still alive.']
+  ].map(([t, d]) => `<div class="panel step"><b>${t}</b><p>${d}</p></div>`).join('')}</div>`;
 }
 
 /** The links to the parts of a long page; the part in view is marked while scrolling. */
@@ -1443,7 +1482,7 @@ function pageBoss(id) {
       ${verHistory('boss/' + id)}
     </div>
   </section>
-  ${subnav('#/boss/' + id, [['summon', 'Summon'], ['classes', 'Classes'], ['moves', 'Moves'], ['phases', 'Phases'], ['tips', 'Tips'], ['drops', 'Drops'], ['gear', 'Gear'], ['gallery', 'Pictures']])}
+  ${subnav('#/boss/' + id, [['summon', 'Summon'], ['classes', 'Classes'], ['moves', 'Moves'], ['phases', 'Phases'], ['squad', 'Squad'], ['tips', 'Tips'], ['drops', 'Drops'], ['gear', 'Gear'], ['gallery', 'Pictures']])}
 
   ${h2('summon', 'How to summon it')}
   <div class="panel summon">
@@ -1467,11 +1506,14 @@ function pageBoss(id) {
   ${h2('phases', 'Phases')}
   <div class="phases">
     <div class="panel phase pic"><img src="${bossImg(id, 'phase2')}" alt="${esc(b.name)} in its second phase" loading="lazy">
-      <div><span class="note">Phase 2, at 50% health</span><h3 style="color:color-mix(in srgb, ${b.p2} 75%, #fff)">${esc(b.p2name)}</h3><p>${esc(b.enrage)}</p></div></div>
+      <div><span class="note">Phase 2, at 50% health</span><h3 style="color:color-mix(in srgb, ${b.p2} 75%, #fff)">${esc(b.p2name)}</h3><p>${esc(b.enrage)} It also calls <a href="#/boss/${id}/squad">its squad</a>.</p></div></div>
     <div class="panel phase"><div><span class="note">Phase 3, at 20% health</span><h3 style="color:#ffdc75">Last Stand</h3><p>${esc(b.p3)}</p>
       <p style="margin-top:.6rem">It rolls three of these perks at random each time it spawns:</p><ul>${Object.values(P3_PERKS).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
       <p class="note">A server can fix a boss's perks in <code>bosses.yml</code> instead.</p></div></div>
   </div>
+
+  ${h2('squad', 'Its squad')}
+  ${squadPart(b)}
 
   ${h2('tips', 'Know before you fight')}
   <div class="steps">${[
@@ -1480,7 +1522,7 @@ function pageBoss(id) {
     ['Hard to hurt', 'Explosions, fire, lava, falling, freezing, lightning, suffocation and drowning do no damage. Only real hits count.'],
     ['Shield breaker', 'Shields block hits as normal, but blocking a heavy hit knocks your shield down for 5 seconds, like an axe.'],
     ['Wounds stay', 'A boss you leave does not heal, unless the server turns natural regeneration on: then it heals 1% of its health per second after 15 seconds without damage, never above 50% once enraged.'],
-    ['Hits everything', 'Its attacks hit every living thing nearby: players, pets, villagers and mobs. No mob ever targets it.'],
+    ['Hits everything', 'Its attacks hit every living thing nearby except its own squad: players, pets, villagers and mobs. No mob ever targets it.'],
     ['No cheese', "It can't be hurt during its entrance or while it enrages. A summoned boss leaves if nobody stays within 64 blocks for 10 seconds."]
   ].map(([t, d]) => `<div class="panel step"><b>${t}</b><p>${d}</p></div>`).join('')}</div>
 
@@ -1830,9 +1872,6 @@ const P3_PERKS = {
   speed: 'Speed II: walks 40% faster.'
 };
 const PAGE_CHANGES = {
-  'boss/kragmar': [
-    { v: '0.2.0', n: 'Kragmar calls a squad of Grunts and Tusk Captains when it enrages, and takes half damage until the Captains fall.' }
-  ],
   'admin/helpdesk': [
     { v: '0.2.0', n: 'Rental kinds are sword, axe, spear, bow, staff, mace and set.' }
   ],
@@ -1888,6 +1927,7 @@ const PAGE_CHANGES = {
     { v: '0.2.0', n: 'Skills on a key: 48 skills for eight classes, what happens while you charge one, and what you are told when one can\'t be cast.', isNew: true }
   ],
 };
+for (const b of BOSSES) (PAGE_CHANGES['boss/' + b.id] ??= []).unshift({ v: '0.2.0', n: `${b.name} calls a squad of ${SQUADS[b.id].small[1]} and ${SQUADS[b.id].leader[1]} when it enrages, and takes half damage until the ${SQUADS[b.id].leader[1]} fall.` });
 /** The "New in vX" badge for a page or section, linking to What's new. What changed in one that is not new stands in verHistory. */
 function verBadge(key) {
   const c = PAGE_CHANGES[key];
@@ -2250,7 +2290,7 @@ const ADMIN_GUIDE = [
   ['config', 'Config files', () => `
     <p class="note" style="margin-top:0">Everything lives in <code>plugins/Apexforge</code>. Files marked <i>reload</i> apply with <code>/af admin reload</code>; the rest need a restart. Bosses already alive keep their stats until they're gone.</p>
     ${cmdRows([
-      ['bosses.yml', 'Each boss\'s base health, armor, armor toughness, damage, experience and damage per attack (<code>skill-damage: {cleave: 1.5, execute: 0.8}</code>, 1.0 = as designed, 0 = harmless; an attack left out counts 1.0) and phase 3 perks (<code>phase3: [damage, armor, speed]</code>; pick from damage, sunder, armor, heal50 and speed). What each class adds under <code>classes</code>: armor, <code>armor-toughness</code>, health and <code>damage</code>. Every attack is a fixed percent of the boss\'s <code>damage</code> (20 by default). Also how far a boss may stray from its spawn point before it walks home (<code>spawn-point-leash</code>, 64 by default), and the square of dry solid ground a boss needs where it appears (<code>spawn-patch-size</code>, 10 by default, 0 = no check), whether a boss left alone heals (<code>natural-regen</code>, off by default), and whether a boss\'s hits wear down players\' armor and shields (<code>boss-damages-gear</code>, off by default: nobody\'s gear breaks in a boss fight), and the worlds where summon items work (<code>summon-worlds</code>: with <code>allow: [arenas]</code> only there, with <code>ban: [world]</code> everywhere else; both are empty by default, which allows every world; admin commands and spawn points don\'t go by it). <code>squads</code> is about the minions a boss calls when it enrages (so far only Kragmar): <code>enabled</code>, <code>guard</code> (percent less damage the boss takes while a leader lives, 50 by default) and how many <code>small</code> ones and <code>leaders</code> each class calls. <i>reload</i>'],
+      ['bosses.yml', 'Each boss\'s base health, armor, armor toughness, damage, experience and damage per attack (<code>skill-damage: {cleave: 1.5, execute: 0.8}</code>, 1.0 = as designed, 0 = harmless; an attack left out counts 1.0) and phase 3 perks (<code>phase3: [damage, armor, speed]</code>; pick from damage, sunder, armor, heal50 and speed). What each class adds under <code>classes</code>: armor, <code>armor-toughness</code>, health and <code>damage</code>. Every attack is a fixed percent of the boss\'s <code>damage</code> (20 by default). Also how far a boss may stray from its spawn point before it walks home (<code>spawn-point-leash</code>, 64 by default), and the square of dry solid ground a boss needs where it appears (<code>spawn-patch-size</code>, 10 by default, 0 = no check), whether a boss left alone heals (<code>natural-regen</code>, off by default), and whether a boss\'s hits wear down players\' armor and shields (<code>boss-damages-gear</code>, off by default: nobody\'s gear breaks in a boss fight), and the worlds where summon items work (<code>summon-worlds</code>: with <code>allow: [arenas]</code> only there, with <code>ban: [world]</code> everywhere else; both are empty by default, which allows every world; admin commands and spawn points don\'t go by it). <code>squads</code> is about the minions a boss calls when it enrages: <code>enabled</code>, <code>guard</code> (percent less damage the boss takes while a leader lives, 50 by default) and how many <code>small</code> ones and <code>leaders</code> each class calls. <i>reload</i>'],
       ['drops.yml', 'Who gets loot (the minimum damage share, 5% by default) and the drop chances for each class: boss materials and Heartstones. <code>guaranteed-drop: false</code> gives nothing to a player whose rolls all miss (default <code>true</code>: they get one random boss material of that boss, never a Heartstone). <code>potential-reset-shard</code> is the chance of a Potential Reset Shard in percent for each class (1 everywhere). <code>emblem</code> has the <code>chance</code> of an emblem in percent for each class (5 everywhere) and <code>guaranteed-after</code>, the kill of a class that gives one for certain when those before gave none (100, 0 = never). Loot waits <code>loot-lifetime-minutes</code> (30) where the boss fell, then goes to the owner\'s loot record; an offline player\'s loot goes there right away. <i>reload</i>'],
       ['refine.yml', 'What each Refine attempt costs: <code>recipe-material</code> (how many of the item\'s own material, 1 by default, 0 for none) and <code>extra</code>, more items for reaching a given level, such as <code>6: {heartstone: 1}</code> and <code>12: {heartstone: 1}</code> (the defaults). Takes loot names and vanilla item names. <i>reload</i>'],
       ['emblems.yml', 'What each emblem gives, for the grades D to S (<code>values</code>), the names of the three <code>pages</code>, how many emblems make one of choice (<code>trade-cost</code>, 3) and for how many seconds after a fight nobody can change emblems (<code>fight-seconds</code>, 10, 0 = always allowed). Emblems players have change with it. <i>reload</i>'],
@@ -2538,6 +2578,7 @@ function buildIndex() {
     ...BOSSES.map(b => ({ t: b.name, k: 'Bosses', d: b.epithet, img: bossImg(b.id), pic: 1, h: '#/boss/' + b.id, kw: `boss ${b.epithet} ${ELEMENT_OF(b.id).n}` })),
     ...BOSSES.map(b => ({ t: b.summon.name, k: 'Bosses', d: 'Summons ' + b.name, img: itemImg(b.summon.id), h: `#/boss/${b.id}/summon`, kw: 'summon item recipe cauldron ' + b.name })),
     ...BOSSES.flatMap(b => b.attacks.map(a => ({ t: a.n, k: 'Bosses', d: 'Move of ' + b.name, img: bossImg(b.id), pic: 1, h: `#/boss/${b.id}/moves`, kw: 'attack move', x: a.d, low: 1 }))),
+    ...BOSSES.flatMap(b => [['small', 'Minion of '], ['leader', 'Leads the squad of ']].map(([w, d]) => ({ t: SQUADS[b.id][w][0], k: 'Bosses', d: d + b.name, img: bossImg(b.id), pic: 1, h: `#/boss/${b.id}/squad`, kw: `minion squad summon ${w} ${SQUADS[b.id][w][1]}`, x: w === 'leader' ? SQUADS[b.id].how : '', low: 1 }))),
     ...DATA.sets.map(s => ({ t: s.name + ' set', k: 'Gear sets', d: `${ELEMENT_OF(s.boss).n}, from ${BOSS[s.boss].name}`, img: GEAR[s.pieces[1]].img, h: '#/set/' + s.id, kw: `armor set bonus ${BOSS[s.boss].name}`, x: s.bonus.text })),
     ...KEY_SKILLS.map(s => ({ t: s.name, k: 'Skills', d: `${SKILL_CLASSES[s.cls][0]}, ${s.type}${s.ult ? ' ultimate' : ''}`, img: `images/skills/${s.id}.png`, h: `#/skills/${s.cls}/${s.id}`, kw: `skill spell ability ${SKILL_CLASSES[s.cls].join(' ')} ${s.type} ${s.ult ? 'ultimate' : ''}`, x: s.t })),
     ...Object.entries(SKILL_CLASSES).map(([id, [n, w]]) => ({ t: n, k: 'Skills', d: `Class, skills with the ${w}`, img: classImg(id), h: '#/skills?class=' + id, kw: 'class skills ' + w })),
@@ -2851,8 +2892,8 @@ document.getElementById('fcols').innerHTML = [
 // server owners.
 const PLATFORMS = { paper: 'Paper' };
 const RELEASES = [
-  { platform: 'paper', mc: '26.3', name: 'Beta 0.2.0', ver: '0.2.0', channel: 'Beta', date: '2026-12-30',
-    summary: '36 new gear sets, three for every boss and each with a bonus of its own, with spears, staffs, maces and wings on your chestplate, replace all gear there was before; 48 skills on a key for eight classes; six elements on bosses and gear; a seventh to a twelfth boss, the Tri-Headed Wyrm, the Umbral Regent, Rimehorn, Barkmask, Hexwood and Oculith; bosses get a last stand, two new attacks each and real collision; emblems in place of all stones and sockets, material exchange, refining that can break gear, quicker forge commands; a new resource pack; rental crates.',
+  { platform: 'paper', mc: '26.3', name: 'Beta 0.2.0', ver: '0.2.0', channel: 'Beta', date: '2026-12-31',
+    summary: '36 new gear sets, three for every boss and each with a bonus of its own, with spears, staffs, maces and wings on your chestplate, replace all gear there was before; 48 skills on a key for eight classes; six elements on bosses and gear; a seventh to a twelfth boss, the Tri-Headed Wyrm, the Umbral Regent, Rimehorn, Barkmask, Hexwood and Oculith; bosses get a squad of minions, a last stand, two new attacks each and real collision; emblems in place of all stones and sockets, material exchange, refining that can break gear, quicker forge commands; a new resource pack; rental crates.',
     notes: [
       '36 new gear sets, three for every boss. Each has four armor pieces, a sword, an axe, a spear, a bow, a crossbow, a staff, a mace, a pickaxe, a shovel, a hoe and an elytra, and every piece has a look of its own. They replace all gear, elytra skins and tools there were before.',
       'Every one of the 36 sets has a bonus of its own, and all of them have the same stats, so you choose by how you like to fight: more damage from behind, while you sprint, to enemies who are almost dead or slowed, to bosses, with your ultimate or your normal hits, or shorter cooldowns, bigger areas, more reach, longer slows and roots, stronger healing and so on. Four armor pieces give the whole bonus, two or three give 55% of it, so two pieces each of two sets work too. Three values in a text are those at Refine 0 / 6 / 12.',
@@ -2897,7 +2938,7 @@ const RELEASES = [
       'New boss: Rimehorn, a four-legged glacier in blue ice plate with one long horn. It trudges in circles round you, skates down a lane in Glacier Slide, leaps onto the group in Icefall Leap, turns blows from the front aside in Glacier Guard, breathes freezing air, throws ice spines and in its last stand lets go the cold of the whole glacier in Absolute Zero. Every blow is marked in red first. Summon it with a Glacier Heart.',
       'New boss: Barkmask, a hulking moss-green shaman in a beaked wooden mask and a mane of leaves, with a gnarled staff. It lumbers in circles round you, hauls itself across the arena on a vine in Vine Haul, snares you with roots, fills the air with spores and brambles, and in its last stand makes the whole ground erupt in Verdant Wrath. At half health its leaves turn to autumn. Every blow is marked in red first. Summon it with a Heartwood Seed.',
       'New boss: Hexwood, a hooded wraith in an antlered wooden mask with a ring of runes at its back. It floats and drifts in circles round you, lays rune traps that go off when stepped on, throws thorns and shards, drops its rune ring on the ground like a hammer, and frays into leaves to step out of a marked ring somewhere else in Rune Gate. Enraged it sends spirit stags down marked lanes and spins its ring into a web; in its last stand the ring fills the room and only the ground right next to it is safe. Every blow is marked in red first. Summon it with a Rune Totem.',
-      'Kragmar calls a squad when he enrages: Grunts that die to any key skill, and shielded Tusk Captains. He takes half damage until the Captains fall. They never come back in the same fight.',
+      'Every boss calls a squad of its own when it enrages at half health: 8 to 12 small minions that die to any key skill, and 2 or 3 tough leaders with an attack of their own. The boss takes half damage until the leaders fall. Dead ones never come back in the same fight.',
       'New boss: Oculith, a hunched colossus of moss, slate and bone whose whole face is one giant eye. It is a sentinel: Glare and Stonegaze strike everyone who has its eye on screen, so you look away or slip round behind it, where it can only swat with its long bone arm. It rolls itself into a boulder that steers after you and ricochets once off a wall, grabs and slams, and enraged it bursts slate lanes and blooms moss pods; in its last stand it brings both fists down in an Earthbreaker. Every blow is marked in red first. Summon it with an Unblinking Eye.',
       'Every boss dies its own way, and none just shrinks away: Cinder Sovereign burns down to its core, which swells and detonates; Gravemaw falls apart into rubble; Kragmar kneels by his axe, a war horn sounds and he turns to ash from the head down; Nythera\'s last blink fails and she flickers out in a spill of void; Scorchrot\'s tank bursts and the rest melts into slag; Vesskar rolls onto its back, twitches and dries to dust; the Wyrm\'s heads go out one by one and the fire eats the rest; the Umbral Regent\'s throne lets go of its claws, branches and skulls and sinks; Rimehorn freezes solid and shatters; Barkmask\'s staff sprouts and the grove takes it back; Hexwood\'s runes break loose and its empty robe falls in on itself.',
       'Every boss makes a last stand at 20% health: three perks (stronger hits, healing, armor, speed and more, rolled at random for each boss) and one more attack. The Damage perk adds 20%, and Sunder makes its hits count your armor and your armor toughness as 20% lower (it replaces Regen).',
@@ -2935,7 +2976,7 @@ const RELEASES = [
       'bosses.yml has a new phase3 list per boss (damage, sunder, armor, heal50, speed). A boss without the list rolls three at random, so existing config files keep working.',
       'bosses.yml has spawn-patch-size: the side of the square of dry solid ground a boss needs where it appears (10 by default, 0 = no check, at most 32; a file without the line uses 10).',
       'bosses.yml has spawn-point-leash: how far a boss may stray from its spawn point before it walks home (64 by default, at least 16; a file without the line uses 64).',
-      'bosses.yml has squads: whether bosses call minions when they enrage (so far only Kragmar does), how many for each class, and how much less damage a boss takes while one of their leaders lives.',
+      'bosses.yml has squads: whether bosses call minions when they enrage, how many for each class, and how much less damage a boss takes while one of their leaders lives.',
       'bosses.yml has natural-regen: whether a boss heals 1% per second after 15 seconds without damage (false by default, a file without the line uses false).',
       'bosses.yml: damage-multiplier is now damage (20 by default), and damage under classes is added to it. Classes also add armor-toughness now (D 0, C 5, B 10, A 20, S 30), and boss-damages-gear (false) decides whether boss hits wear armor and shields. Delete an older bosses.yml so it is written again.',
       'Spawn points can be dynamic: /af admin spawn mode <id> dynamic, with optional class limits (/af admin spawn limits <id> D B). The points each rank needs are in the new dynamic_spawns.yml; records are saved in boss_records.yml (/af admin record <player> [reset]). Existing points stay fixed.',
